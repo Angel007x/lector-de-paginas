@@ -1,0 +1,868 @@
+[
+    {
+        "FI": "202407731",
+        "partido": "Denmark v Norway",
+        "local": "Denmark",
+        "visitante": "Norway",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.55,
+            "cuota_empate": 4.1,
+            "cuota_visitante": 2.375,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407734",
+        "partido": "Wales v Portugal",
+        "local": "Wales",
+        "visitante": "Portugal",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 7.0,
+            "cuota_empate": 5.0,
+            "cuota_visitante": 1.4,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407714",
+        "partido": "Bosnia-Herzegovina v Romania",
+        "local": "Bosnia-Herzegovina",
+        "visitante": "Romania",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.05,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 3.3,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407736",
+        "partido": "Hungary v Northern Ireland",
+        "local": "Hungary",
+        "visitante": "Northern Ireland",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 1.9,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 4.1,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407707",
+        "partido": "Israel v Austria",
+        "local": "Israel",
+        "visitante": "Austria",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 3.9,
+            "cuota_empate": 3.9,
+            "cuota_visitante": 1.8,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407739",
+        "partido": "Poland v Sweden",
+        "local": "Poland",
+        "visitante": "Sweden",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.15,
+            "cuota_empate": 3.75,
+            "cuota_visitante": 3.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407763",
+        "partido": "Rep of Ireland v Kosovo",
+        "local": "Rep of Ireland",
+        "visitante": "Kosovo",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 1.95,
+            "cuota_empate": 3.25,
+            "cuota_visitante": 4.1,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202407724",
+        "partido": "Ucrania v Georgia",
+        "local": "Ucrania",
+        "visitante": "Georgia",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.05,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 3.8,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": 2.07,
+            "cuota_empate": 3.24,
+            "cuota_visitante": 4.1,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Ucrania o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.25,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Georgia",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.727,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Ucrania o Georgia",
+                "etiqueta": "12",
+                "cuota_decimal": 1.364,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204628487",
+        "partido": "Jordania v Australia",
+        "local": "Jordania",
+        "visitante": "Australia",
+        "fecha": "20261117160000",
+        "resultado_partido": {
+            "cuota_local": 4.5,
+            "cuota_empate": 3.7,
+            "cuota_visitante": 1.65,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204675634",
+        "partido": "Irak v Irán",
+        "local": "Irak",
+        "visitante": "Irán",
+        "fecha": "20261117161500",
+        "resultado_partido": {
+            "cuota_local": 3.75,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 1.9,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Irak o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.8,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Irán",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.222,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Irak o Irán",
+                "etiqueta": "12",
+                "cuota_decimal": 1.333,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204627736",
+        "partido": "Kuwait v Honduras",
+        "local": "Kuwait",
+        "visitante": "Honduras",
+        "fecha": "20261117163000",
+        "resultado_partido": {
+            "cuota_local": 3.9,
+            "cuota_empate": 3.3,
+            "cuota_visitante": 1.8,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Kuwait o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.909,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Honduras",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.2,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Kuwait o Honduras",
+                "etiqueta": "12",
+                "cuota_decimal": 1.286,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204625324",
+        "partido": "Argentina v Costa Rica",
+        "local": "Argentina",
+        "visitante": "Costa Rica",
+        "fecha": "20261117230000",
+        "resultado_partido": {
+            "cuota_local": 1.071,
+            "cuota_empate": 10.0,
+            "cuota_visitante": 29.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204628508",
+        "partido": "Chile v Colombia",
+        "local": "Chile",
+        "visitante": "Colombia",
+        "fecha": "20261117230000",
+        "resultado_partido": {
+            "cuota_local": 3.5,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 2.05,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204627723",
+        "partido": "Ecuador v Bolivia",
+        "local": "Ecuador",
+        "visitante": "Bolivia",
+        "fecha": "20261117233000",
+        "resultado_partido": {
+            "cuota_local": 1.143,
+            "cuota_empate": 8.0,
+            "cuota_visitante": 15.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Ecuador o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.03,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Bolivia",
+                "etiqueta": "X2",
+                "cuota_decimal": 5.5,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Ecuador o Bolivia",
+                "etiqueta": "12",
+                "cuota_decimal": 1.083,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204627767",
+        "partido": "Uruguay v Dominican Republic",
+        "local": "Uruguay",
+        "visitante": "Dominican Republic",
+        "fecha": "20261117233000",
+        "resultado_partido": {
+            "cuota_local": 1.091,
+            "cuota_empate": 9.0,
+            "cuota_visitante": 21.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "202804461",
+        "partido": "BK Hacken (F) v Man City (F)",
+        "local": "BK Hacken (F)",
+        "visitante": "Man City (F)",
+        "fecha": "20261118174500",
+        "resultado_partido": {
+            "cuota_local": 7.5,
+            "cuota_empate": 5.75,
+            "cuota_visitante": 1.3,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": 8.6,
+            "cuota_empate": 5.95,
+            "cuota_visitante": 1.31,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "BK Hacken (F) o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 3.4,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Man City (F)",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.071,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "BK Hacken (F) o Man City (F)",
+                "etiqueta": "12",
+                "cuota_decimal": 1.125,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "202804465",
+        "partido": "Real Madrid (F) v Inter de Milán (F)",
+        "local": "Real Madrid (F)",
+        "visitante": "Inter de Milán (F)",
+        "fecha": "20261118174500",
+        "resultado_partido": {
+            "cuota_local": 1.25,
+            "cuota_empate": 6.0,
+            "cuota_visitante": 9.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Real Madrid (F) o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.04,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Inter de Milán (F)",
+                "etiqueta": "X2",
+                "cuota_decimal": 3.75,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Real Madrid (F) o Inter de Milán (F)",
+                "etiqueta": "12",
+                "cuota_decimal": 1.111,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "202804473",
+        "partido": "Chelsea (F) v Paris Saint Germain (F)",
+        "local": "Chelsea (F)",
+        "visitante": "Paris Saint Germain (F)",
+        "fecha": "20261118200000",
+        "resultado_partido": {
+            "cuota_local": 1.333,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 8.5,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Chelsea (F) o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.05,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Paris Saint Germain (F)",
+                "etiqueta": "X2",
+                "cuota_decimal": 3.25,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Chelsea (F) o Paris Saint Germain (F)",
+                "etiqueta": "12",
+                "cuota_decimal": 1.167,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "202804475",
+        "partido": "Juventus (F) v OH Leuven (F)",
+        "local": "Juventus (F)",
+        "visitante": "OH Leuven (F)",
+        "fecha": "20261118200000",
+        "resultado_partido": {
+            "cuota_local": 1.222,
+            "cuota_empate": 5.75,
+            "cuota_visitante": 11.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204628523",
+        "partido": "Belice v Sint Maarten",
+        "local": "Belice",
+        "visitante": "Sint Maarten",
+        "fecha": "20261117190000",
+        "resultado_partido": {
+            "cuota_local": 1.85,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 3.7,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204635257",
+        "partido": "Dominica v Islas Caimán",
+        "local": "Dominica",
+        "visitante": "Islas Caimán",
+        "fecha": "20261117190000",
+        "resultado_partido": {
+            "cuota_local": 1.364,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 6.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Dominica o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.111,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Islas Caimán",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.75,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Dominica o Islas Caimán",
+                "etiqueta": "12",
+                "cuota_decimal": 1.167,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204634420",
+        "partido": "San Cristóbal y Nieves v Bonaire",
+        "local": "San Cristóbal y Nieves",
+        "visitante": "Bonaire",
+        "fecha": "20261117190000",
+        "resultado_partido": {
+            "cuota_local": 2.6,
+            "cuota_empate": 4.1,
+            "cuota_visitante": 2.05,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204635261",
+        "partido": "St. Lucia v Barbados",
+        "local": "St. Lucia",
+        "visitante": "Barbados",
+        "fecha": "20261117190000",
+        "resultado_partido": {
+            "cuota_local": 1.65,
+            "cuota_empate": 4.1,
+            "cuota_visitante": 4.1,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204618038",
+        "partido": "Estados Unidos v Haití",
+        "local": "Estados Unidos",
+        "visitante": "Haití",
+        "fecha": "20261118000000",
+        "resultado_partido": {
+            "cuota_local": 1.071,
+            "cuota_empate": 11.0,
+            "cuota_visitante": 23.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Estados Unidos o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.012,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Haití",
+                "etiqueta": "X2",
+                "cuota_decimal": 9.0,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Estados Unidos o Haití",
+                "etiqueta": "12",
+                "cuota_decimal": 1.05,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204675402",
+        "partido": "Guayana Francesa v San Vicente y las Granadinas",
+        "local": "Guayana Francesa",
+        "visitante": "San Vicente y las Granadinas",
+        "fecha": "20261118000000",
+        "resultado_partido": {
+            "cuota_local": 2.875,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 2.25,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Guayana Francesa o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.615,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o San Vicente y las Granadinas",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.4,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Guayana Francesa o San Vicente y las Granadinas",
+                "etiqueta": "12",
+                "cuota_decimal": 1.3,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204675404",
+        "partido": "El Salvador v Saint Martin",
+        "local": "El Salvador",
+        "visitante": "Saint Martin",
+        "fecha": "20261118010000",
+        "resultado_partido": {
+            "cuota_local": 1.3,
+            "cuota_empate": 4.333,
+            "cuota_visitante": 9.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "El Salvador o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.062,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Saint Martin",
+                "etiqueta": "X2",
+                "cuota_decimal": 3.25,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "El Salvador o Saint Martin",
+                "etiqueta": "12",
+                "cuota_decimal": 1.182,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204618042",
+        "partido": "México v Jamaica",
+        "local": "México",
+        "visitante": "Jamaica",
+        "fecha": "20261118023000",
+        "resultado_partido": {
+            "cuota_local": 1.111,
+            "cuota_empate": 8.0,
+            "cuota_visitante": 19.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "México o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.02,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Jamaica",
+                "etiqueta": "X2",
+                "cuota_decimal": 6.5,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "México o Jamaica",
+                "etiqueta": "12",
+                "cuota_decimal": 1.083,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204675400",
+        "partido": "Nicaragua v Montserrat",
+        "local": "Nicaragua",
+        "visitante": "Montserrat",
+        "fecha": "20261118030000",
+        "resultado_partido": {
+            "cuota_local": 1.2,
+            "cuota_empate": 5.5,
+            "cuota_visitante": 10.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Nicaragua o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.05,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Montserrat",
+                "etiqueta": "X2",
+                "cuota_decimal": 4.0,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Nicaragua o Montserrat",
+                "etiqueta": "12",
+                "cuota_decimal": 1.125,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "204627149",
+        "partido": "Países Bajos - Sub-21 v Dinamarca - Sub-21",
+        "local": "Países Bajos - Sub-21",
+        "visitante": "Dinamarca - Sub-21",
+        "fecha": "20261117173000",
+        "resultado_partido": {
+            "cuota_local": 1.5,
+            "cuota_empate": 4.0,
+            "cuota_visitante": 5.0,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204627700",
+        "partido": "Rep. de Irlanda - Sub-21 v Finlandia - Sub-21",
+        "local": "Rep. de Irlanda - Sub-21",
+        "visitante": "Finlandia - Sub-21",
+        "fecha": "20261117174500",
+        "resultado_partido": {
+            "cuota_local": 2.4,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 2.45,
+            "estado": "Disponible"
+        },
+        "resultado_final_cuotas_mejoradas": {
+            "cuota_local": null,
+            "cuota_empate": null,
+            "cuota_visitante": null,
+            "estado": "No disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Rep. de Irlanda - Sub-21 o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.533,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Finlandia - Sub-21",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.4,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Rep. de Irlanda - Sub-21 o Finlandia - Sub-21",
+                "etiqueta": "12",
+                "cuota_decimal": 1.222,
+                "estado": "Disponible"
+            }
+        ]
+    }
+]

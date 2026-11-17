@@ -21,7 +21,7 @@ URL = (
 
 TIMEZONE = ZoneInfo("America/Lima")
 
-OUTPUT_FILE = "cuotas_api_rapida_2.json"
+OUTPUT_FILE = "./data/apuesta_total.json"
 
 EVENTS_ENDPOINT = "api/pulse/snapshot/events"
 

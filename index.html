@@ -11,259 +11,628 @@
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .market-value { font-variant-numeric: tabular-nums; }
     </style>
 </head>
+
 <body class="h-full font-sans antialiased flex flex-col overflow-hidden bg-slate-950 text-xs">
 
-    <!-- Top Header / Bar -->
+    <!-- HEADER -->
     <header class="h-12 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 shrink-0">
         <div class="flex items-center gap-3">
             <div class="flex items-center gap-2 font-bold text-sm tracking-wide text-blue-400">
-                <i class="fa-solid me-1 fa-chart-line"></i>
+                <i class="fa-solid fa-chart-line"></i>
                 <span>SUREBET<span class="text-slate-100">PRO</span></span>
             </div>
-            <span class="bg-blue-500/10 text-blue-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-blue-500/20">LIVE RADAR</span>
+            <span class="bg-blue-500/10 text-blue-400 text-[10px] font-semibold px-2 py-0.5 rounded border border-blue-500/20">
+                LIVE RADAR
+            </span>
+            <span id="header-scanner-badge" class="bg-slate-800 text-slate-300 text-[10px] font-medium px-2.5 py-0.5 rounded border border-slate-700 flex items-center gap-1.5">
+                <i class="fa-solid fa-clock text-blue-400"></i>
+                <span id="header-scanner-text">A la espera de la siguiente ejecución...</span>
+            </span>
         </div>
 
         <div class="flex items-center gap-6">
             <div class="flex items-center gap-2">
                 <span class="text-slate-400 font-medium">Presupuesto Total (S/):</span>
-                <input type="number" id="bankroll" value="500" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-emerald-400 font-bold focus:outline-none focus:border-blue-500">
+                <input
+                    type="number"
+                    id="bankroll"
+                    value="500"
+                    min="1"
+                    step="0.01"
+                    class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-right text-emerald-400 font-bold focus:outline-none focus:border-blue-500"
+                >
             </div>
-            <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span id="connection-status" class="text-emerald-400 font-semibold">Conectado CDP</span>
+
+            <div class="flex items-center gap-2" title="Indica si la página está enlazada en tiempo real con el servidor Python">
+                <span id="connection-indicator" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                <span id="connection-status" class="text-slate-400 font-semibold">
+                    Conectando...
+                </span>
             </div>
         </div>
     </header>
 
-    <!-- Main Workspace -->
+    <!-- WORKSPACE -->
     <div class="flex-1 flex overflow-hidden">
 
-        <!-- Left Sidebar: Filters & Controls -->
+        <!-- LEFT SIDEBAR -->
         <aside class="w-56 bg-slate-900/60 border-r border-slate-800 flex flex-col p-3 gap-4 shrink-0">
+
             <div>
-                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Filtros de Mercado</h3>
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                    Deportes
+                </h3>
                 <div class="space-y-1.5">
                     <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
                         <span>Fútbol</span>
-                        <input type="checkbox" checked class="rounded border-slate-700 text-blue-600 focus:ring-0 bg-slate-950">
-                    </label>
-                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
-                        <span>Baloncesto</span>
-                        <input type="checkbox" checked class="rounded border-slate-700 text-blue-600 focus:ring-0 bg-slate-950">
-                    </label>
-                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
-                        <span>Tenis</span>
-                        <input type="checkbox" checked class="rounded border-slate-700 text-blue-600 focus:ring-0 bg-slate-950">
+                        <input type="checkbox" checked disabled class="rounded bg-slate-950">
                     </label>
                 </div>
             </div>
 
+            <!-- MARKET FILTERS -->
             <div>
-                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Casas de Apuestas</h3>
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                    Mercados Visibles
+                </h3>
+                <div class="space-y-1.5">
+                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
+                        <span>Resultado (1X2)</span>
+                        <input type="checkbox" id="filter-1x2" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
+                    </label>
+                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
+                        <span>Doble Oportunidad</span>
+                        <input type="checkbox" id="filter-dc" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
+                    </label>
+                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
+                        <span class="text-amber-300 font-medium">⚡ Supercuota / Mejorada</span>
+                        <input type="checkbox" id="filter-sc" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
+                    </label>
+                </div>
+            </div>
+
+            <!-- BOOKMAKER FILTERS -->
+            <div>
+                <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                    Casas de Apuestas
+                </h3>
                 <div class="space-y-1.5">
                     <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
                         <span class="font-semibold text-amber-400">Apuesta Total</span>
-                        <input type="checkbox" checked class="rounded border-slate-700 text-blue-600 focus:ring-0 bg-slate-950">
+                        <input type="checkbox" id="filter-at" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
                     </label>
                     <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
-                        <span class="font-semibold text-emerald-400">bet365</span>
-                        <input type="checkbox" checked class="rounded border-slate-700 text-blue-600 focus:ring-0 bg-slate-950">
+                        <span class="font-semibold text-emerald-400">Bet365</span>
+                        <input type="checkbox" id="filter-b365" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
                     </label>
                 </div>
             </div>
 
             <div class="mt-auto bg-slate-950/80 border border-slate-800 rounded p-2.5">
-                <span class="text-slate-400 block mb-1">Alertas Sonoras:</span>
-                <button class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-1 rounded font-medium text-center transition">
-                    <i class="fa-solid fa-volume-high me-1 text-blue-400"></i> Activa
-                </button>
+                <span class="text-slate-400 block mb-1">Estado del Escáner:</span>
+                <span id="scanner-status" class="text-blue-400 font-semibold block leading-relaxed">
+                    A la espera de la siguiente ejecución...
+                </span>
             </div>
+
         </aside>
 
-        <!-- Center Panel: Feed List (BetBurger Style) -->
-        <main class="w-96 border-r border-slate-800 bg-slate-950 flex flex-col overflow-hidden shrink-0">
-            <div class="p-2.5 bg-slate-900/40 border-b border-slate-800 flex items-center justify-between font-semibold text-slate-400">
-                <span>Oportunidades en Vivo</span>
-                <span id="surebet-count" class="bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">0</span>
+        <!-- CENTER PANEL -->
+        <main class="w-[460px] border-r border-slate-800 bg-slate-950 flex flex-col overflow-hidden shrink-0">
+
+            <!-- TABS -->
+            <div class="flex border-b border-slate-800 bg-slate-900/60">
+                <button
+                    onclick="switchTab('surebets')"
+                    id="tab-surebets"
+                    class="flex-1 py-2.5 font-bold text-center text-blue-400 border-b-2 border-blue-500 transition">
+                    ⚡ Surebets (<span id="surebet-count">0</span>)
+                </button>
+
+                <button
+                    onclick="switchTab('general')"
+                    id="tab-general"
+                    class="flex-1 py-2.5 font-semibold text-center text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition">
+                    📋 Partidos (<span id="general-count">0</span>)
+                </button>
             </div>
 
-            <!-- List Container -->
-            <div id="surebets-list" class="flex-1 overflow-y-auto divide-y divide-slate-800/60">
-                <!-- Se poblará dinámicamente desde el WebSocket -->
+            <!-- SUREBET FEED -->
+            <div id="feed-surebets" class="flex-1 overflow-y-auto divide-y divide-slate-800/60">
                 <div class="p-8 text-center text-slate-500 flex flex-col items-center justify-center gap-2">
                     <i class="fa-solid fa-spinner animate-spin text-lg text-blue-500"></i>
-                    <span>Escaneando pestañas activas...</span>
+                    <span>Cargando oportunidades...</span>
                 </div>
             </div>
+
+            <!-- GENERAL FEED -->
+            <div id="feed-general" class="flex-1 overflow-y-auto divide-y divide-slate-800/60 hidden">
+                <div class="p-8 text-center text-slate-500 flex flex-col items-center justify-center gap-2">
+                    <i class="fa-solid fa-spinner animate-spin text-lg text-blue-500"></i>
+                    <span>Cargando partidos coincidentes...</span>
+                </div>
+            </div>
+
         </main>
 
-        <!-- Right Panel: Detailed Calculator & Stake Breakdown -->
+        <!-- RIGHT PANEL -->
         <section class="flex-1 bg-slate-900/20 flex flex-col overflow-y-auto p-4 gap-4">
-            
-            <!-- Selected Surebet Header -->
-            <div id="calculator-card" class="bg-slate-900 border border-slate-800 rounded-lg p-4">
+
+            <!-- EMPTY STATE -->
+            <div id="calculator-empty" class="flex-1 flex flex-col items-center justify-center text-slate-500 gap-3">
+                <i class="fa-solid fa-calculator text-4xl text-slate-700"></i>
+                <div class="text-center">
+                    <div class="font-bold text-slate-300 mb-1">
+                        Calculadora de arbitraje
+                    </div>
+                    <div>
+                        Selecciona una oportunidad rentable para ver sus detalles.
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALCULATOR -->
+            <div id="calculator-card" class="bg-slate-900 border border-slate-800 rounded-lg p-4 hidden">
+
                 <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
                     <div>
-                        <span id="selected-sport" class="text-blue-400 font-bold uppercase tracking-wider text-[10px]">Fútbol / Internacional</span>
-                        <h2 id="selected-match" class="text-base font-bold text-slate-100">Selecciona una Surebet del Feed</h2>
+                        <span id="selected-sport" class="text-blue-400 font-bold uppercase tracking-wider text-[10px]"></span>
+                        <h2 id="selected-match" class="text-base font-bold text-slate-100"></h2>
                     </div>
+
                     <div class="text-right">
                         <span class="text-slate-400 block text-[10px]">ROI Garantizado</span>
-                        <span id="selected-roi" class="text-lg font-black text-emerald-400">+0.00%</span>
+                        <span id="selected-roi" class="text-lg font-black text-emerald-400"></span>
                     </div>
                 </div>
 
-                <!-- Breakdown Table -->
+                <!-- STAKES TABLE -->
                 <div class="overflow-x-auto mb-4">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-800 text-slate-400">
-                                <th class="pb-2 font-semibold">Casa de Apuestas</th>
+                                <th class="pb-2 font-semibold">Casa</th>
                                 <th class="pb-2 font-semibold">Mercado / Opción</th>
                                 <th class="pb-2 font-semibold text-center">Cuota</th>
-                                <th class="pb-2 font-semibold text-right">Stake Recomendado</th>
-                                <th class="pb-2 font-semibold text-right">Retorno Estimado</th>
+                                <th class="pb-2 font-semibold text-right">Apuesta</th>
+                                <th class="pb-2 font-semibold text-right">Retorno</th>
                             </tr>
                         </thead>
                         <tbody id="stakes-table-body" class="divide-y divide-slate-800/40 text-slate-200">
-                            <tr>
-                                <td colspan="5" class="py-6 text-center text-slate-500">Haz clic en una oportunidad para ver la distribución exacta del presupuesto.</td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- Summary Bar -->
-                <div class="bg-slate-950 border border-slate-800 rounded p-3 flex items-center justify-between">
-                    <div class="flex gap-6">
+                <!-- SCENARIOS -->
+                <div id="scenarios-container" class="hidden mb-4"></div>
+
+                <!-- SUMMARY -->
+                <div class="bg-slate-950 border border-slate-800 rounded p-3">
+                    <div class="grid grid-cols-2 gap-4 mb-3">
                         <div>
                             <span class="text-slate-400 block">Total Invertido:</span>
-                            <span id="total-invested" class="font-bold text-slate-200">S/ 0.00</span>
+                            <span id="total-invested" class="font-bold text-slate-200"></span>
                         </div>
                         <div>
                             <span class="text-slate-400 block">Retorno Mínimo:</span>
-                            <span id="min-return" class="font-bold text-slate-200">S/ 0.00</span>
+                            <span id="min-return" class="font-bold text-slate-200"></span>
                         </div>
                     </div>
-                    <div class="text-right">
-                        <span class="text-slate-400 block">Ganancia Neta Garantizada:</span>
-                        <span id="net-profit" class="text-base font-black text-emerald-400">S/ 0.00</span>
+
+                    <div class="border-t border-slate-800 pt-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-slate-400 block">Ganancia Neta Garantizada:</span>
+                            <span id="net-profit" class="text-base font-black text-emerald-400"></span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-slate-400 block">ROI</span>
+                            <span id="summary-roi" class="font-bold text-emerald-400"></span>
+                        </div>
                     </div>
                 </div>
+
+                <div class="mt-3 text-[10px] text-slate-500">
+                    Los cálculos son estimaciones basadas en las cuotas recibidas.
+                    Verifica las cuotas y los límites antes de apostar.
+                </div>
+
             </div>
 
         </section>
 
     </div>
 
-    <!-- WebSocket Logic -->
     <script>
-        const ws = new WebSocket("ws://" + window.location.host + "/ws/surebets");
+        let ws = null;
         let activeSurebets = [];
+        let allMatches = [];
+        let currentTab = "surebets";
         let currentSelectedId = null;
 
-        ws.onopen = () => {
-            document.getElementById('connection-status').innerText = 'Conectado CDP';
-            document.getElementById('connection-status').className = 'text-emerald-400 font-semibold';
-        };
+        const bankrollInput = document.getElementById("bankroll");
 
-        ws.onclose = () => {
-            document.getElementById('connection-status').innerText = 'Desconectado';
-            document.getElementById('connection-status').className = 'text-rose-500 font-semibold';
-        };
+        function connectWebSocket() {
+            const wsProtocol = location.protocol === "https:" ? "wss:" : "ws:";
+            ws = new WebSocket(`${wsProtocol}//${location.host}/ws/surebets`);
 
-        ws.onmessage = (event) => {
-            const data = JSON.parse(event.data);
-            updateSurebetList(data);
-        };
+            ws.onopen = () => {
+                const status = document.getElementById("connection-status");
+                const indicator = document.getElementById("connection-indicator");
+                status.textContent = "Conectado";
+                status.className = "text-emerald-400 font-semibold";
+                indicator.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse";
+            };
 
-        function updateSurebetList(surebet) {
-            // Reemplazar o agregar surebet recibida
-            const index = activeSurebets.findIndex(s => s.event_id === surebet.event_id);
-            if (index !== -1) {
-                activeSurebets[index] = surebet;
+            ws.onclose = () => {
+                const status = document.getElementById("connection-status");
+                const indicator = document.getElementById("connection-indicator");
+                status.textContent = "Reconectando...";
+                status.className = "text-amber-400 font-semibold";
+                indicator.className = "w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping";
+
+                // Reintentar conexión automáticamente cada 2 segundos
+                setTimeout(connectWebSocket, 2000);
+            };
+
+            ws.onerror = () => {
+                ws.close();
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const message = JSON.parse(event.data);
+
+                    if (message.type === "init_state") {
+                        const state = message.data || {};
+                        allMatches = Array.isArray(state.all_matches) ? state.all_matches : [];
+                        activeSurebets = Array.isArray(state.surebets) ? state.surebets : [];
+
+                        if (state.scanner_status) {
+                            updateScannerStatus(state.scanner_status);
+                        }
+
+                        document.getElementById("general-count").textContent = allMatches.length;
+                        document.getElementById("surebet-count").textContent = activeSurebets.length;
+
+                        renderFeed();
+                        renderGeneralFeed();
+                    }
+
+                    if (message.type === "status") {
+                        const info = message.data || {};
+                        if (info.scanner_status) {
+                            updateScannerStatus(info.scanner_status);
+                        }
+                    }
+
+                    if (message.type === "surebet") {
+                        updateSurebetList(message.data);
+                    }
+
+                    if (message.type === "all_matches") {
+                        allMatches = Array.isArray(message.data) ? message.data : [];
+                        document.getElementById("general-count").textContent = allMatches.length;
+                        renderGeneralFeed();
+                    }
+
+                } catch (error) {
+                    console.error("Error procesando mensaje:", error);
+                }
+            };
+        }
+
+        function updateScannerStatus(text) {
+            document.getElementById("scanner-status").textContent = text;
+            document.getElementById("header-scanner-text").textContent = text;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+
+            const surebetTab = document.getElementById("tab-surebets");
+            const generalTab = document.getElementById("tab-general");
+            const surebetFeed = document.getElementById("feed-surebets");
+            const generalFeed = document.getElementById("feed-general");
+
+            if (tab === "surebets") {
+                surebetTab.className = "flex-1 py-2.5 font-bold text-center text-blue-400 border-b-2 border-blue-500";
+                generalTab.className = "flex-1 py-2.5 font-semibold text-center text-slate-400 border-b-2 border-transparent";
+                surebetFeed.classList.remove("hidden");
+                generalFeed.classList.add("hidden");
+                renderFeed();
             } else {
-                activeSurebets.unshift(surebet);
+                generalTab.className = "flex-1 py-2.5 font-bold text-center text-blue-400 border-b-2 border-blue-500";
+                surebetTab.className = "flex-1 py-2.5 font-semibold text-center text-slate-400 border-b-2 border-transparent";
+                generalFeed.classList.remove("hidden");
+                surebetFeed.classList.add("hidden");
+                renderGeneralFeed();
+            }
+        }
+
+        function updateSurebetList(sb) {
+            if (!sb || !sb.event_id) return;
+
+            const index = activeSurebets.findIndex(item => item.event_id === sb.event_id);
+            if (index >= 0) {
+                activeSurebets[index] = sb;
+            } else {
+                activeSurebets.unshift(sb);
             }
 
+            document.getElementById("surebet-count").textContent = activeSurebets.length;
             renderFeed();
+
+            if (currentSelectedId === sb.event_id) {
+                renderSelectedSurebet();
+            }
         }
 
         function renderFeed() {
-            const container = document.getElementById('surebets-list');
-            document.getElementById('surebet-count').innerText = activeSurebets.length;
+            const container = document.getElementById("feed-surebets");
+            document.getElementById("surebet-count").textContent = activeSurebets.length;
 
-            if (activeSurebets.length === 0) return;
+            if (!activeSurebets.length) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-slate-500 flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-chart text-2xl text-slate-700"></i>
+                        <div>No hay surebets activas en este ciclo.</div>
+                        <div class="text-[11px] text-blue-400/80">A la espera de la siguiente ejecución...</div>
+                    </div>
+                `;
+                return;
+            }
 
-            container.innerHTML = activeSurebets.map((sb, idx) => `
-                <div onclick="selectSurebet('${sb.event_id}')" class="p-3 hover:bg-slate-900 cursor-pointer transition border-l-2 ${currentSelectedId === sb.event_id ? 'border-blue-500 bg-slate-900/80' : 'border-transparent'}">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="bg-emerald-500/10 text-emerald-400 font-bold px-1.5 py-0.5 rounded text-[11px] border border-emerald-500/20">
-                            +${sb.roi.toFixed(2)}%
+            container.innerHTML = activeSurebets.map(sb => `
+                <div
+                    onclick="selectSurebet('${escapeHtml(sb.event_id)}')"
+                    class="p-3 hover:bg-slate-900 cursor-pointer transition border-l-2
+                    ${currentSelectedId === sb.event_id
+                        ? "border-blue-500 bg-slate-900/80"
+                        : "border-transparent"}">
+
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-emerald-400 font-bold">
+                            +${number(sb.roi).toFixed(2)}% ROI
                         </span>
-                        <span class="text-slate-400 text-[10px]">${sb.sport}</span>
+                        <span class="text-slate-400 text-[10px]">
+                            ${escapeHtml(sb.sport || "Fútbol")}
+                        </span>
                     </div>
-                    <div class="font-bold text-slate-200 mb-2 truncate">${sb.match_name}</div>
-                    <div class="space-y-1">
-                        ${sb.outcomes.map(o => `
-                            <div class="flex items-center justify-between text-slate-400 bg-slate-950/60 px-2 py-1 rounded">
-                                <span class="font-semibold text-slate-300">${o.bookmaker}</span>
-                                <div>
-                                    <span class="text-slate-400 me-2">${o.option_name}</span>
-                                    <span class="font-bold text-amber-400">${o.odds.toFixed(2)}</span>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
 
-            if (!currentSelectedId && activeSurebets.length > 0) {
+                    <div class="font-bold text-slate-200 mb-2">
+                        ${escapeHtml(sb.match_name || "Partido")}
+                    </div>
+
+                    ${(sb.outcomes || []).map(o => `
+                        <div class="flex justify-between bg-slate-950/60 px-2 py-1 rounded mb-1">
+                            <span class="text-slate-300">
+                                ${escapeHtml(o.bookmaker)} <span class="text-slate-500">(${escapeHtml(o.option_name || "")})</span>
+                            </span>
+                            <span class="text-amber-400 font-bold market-value">
+                                ${number(o.odds).toFixed(3)}
+                            </span>
+                        </div>
+                    `).join("")}
+                </div>
+            `).join("");
+
+            if (!currentSelectedId && activeSurebets.length) {
                 selectSurebet(activeSurebets[0].event_id);
             }
         }
 
-        function selectSurebet(eventId) {
-            currentSelectedId = eventId;
-            const sb = activeSurebets.find(s => s.event_id === eventId);
-            if (!sb) return;
+        function renderGeneralFeed() {
+            const container = document.getElementById("feed-general");
 
-            renderFeed();
+            if (!allMatches.length) {
+                container.innerHTML = `
+                    <div class="p-8 text-center text-slate-500 flex flex-col items-center gap-2">
+                        <i class="fa-solid fa-clock text-2xl text-slate-700"></i>
+                        <div>Sin partidos cargados aún.</div>
+                        <div class="text-[11px] text-blue-400/80">A la espera de la siguiente ejecución...</div>
+                    </div>
+                `;
+                return;
+            }
 
-            document.getElementById('selected-sport').innerText = sb.sport;
-            document.getElementById('selected-match').innerText = sb.match_name;
-            document.getElementById('selected-roi').innerText = `+${sb.roi.toFixed(2)}%`;
+            const show1x2 = document.getElementById("filter-1x2").checked;
+            const showDC = document.getElementById("filter-dc").checked;
+            const showSC = document.getElementById("filter-sc").checked;
+            const showAT = document.getElementById("filter-at").checked;
+            const showB365 = document.getElementById("filter-b365").checked;
 
-            const tbody = document.getElementById('stakes-table-body');
-            const totalStake = parseFloat(document.getElementById('bankroll').value) || 500;
+            container.innerHTML = allMatches.map(match => {
+                const bookmakers = match.bookmakers || {};
+                const emptyData = {
+                    "1x2": { "1": "-", "X": "-", "2": "-" },
+                    "doble_oportunidad": { "1X": "-", "12": "-", "X2": "-" },
+                    "supercuota": null
+                };
 
-            let totalInvested = 0;
-            let minReturn = Infinity;
+                const at = bookmakers["Apuesta Total"] || emptyData;
+                const b365 = bookmakers["Bet365"] || emptyData;
 
-            tbody.innerHTML = sb.outcomes.map(o => {
-                const stake = (totalStake * o.stake_ratio).toFixed(2);
-                const returnAmt = (stake * o.odds).toFixed(2);
-                totalInvested += parseFloat(stake);
-                if (parseFloat(returnAmt) < minReturn) minReturn = parseFloat(returnAmt);
+                function marketRow(title, data, keys) {
+                    return `
+                        <div class="flex justify-between gap-1 border-t border-slate-800 pt-1 text-slate-300 market-value">
+                            <span class="text-slate-500">${title}</span>
+                            ${keys.map(key => `
+                                <span>
+                                    ${key}: <b>${escapeHtml(data[key] ?? "-")}</b>
+                                </span>
+                            `).join("")}
+                        </div>
+                    `;
+                }
+
+                function bookmakerCard(name, data, color, titleSc) {
+                    return `
+                        <div class="bg-slate-900/80 p-2 rounded border border-slate-800 space-y-2">
+                            <div class="font-bold ${color}">${name}</div>
+                            ${show1x2 ? marketRow("1X2", data["1x2"], ["1", "X", "2"]) : ""}
+                            ${showDC ? marketRow("DO", data.doble_oportunidad, ["1X", "12", "X2"]) : ""}
+                            ${showSC ? renderSupercuota(data.supercuota, titleSc) : ""}
+                        </div>
+                    `;
+                }
+
+                const cols = (showAT && showB365) ? "grid-cols-2" : "grid-cols-1";
 
                 return `
-                    <tr>
-                        <td class="py-2.5 font-bold text-slate-200">${o.bookmaker}</td>
-                        <td class="py-2.5 text-slate-300">${sb.market_type} - <span class="text-blue-400">${o.option_name}</span></td>
-                        <td class="py-2.5 text-center font-black text-amber-400">${o.odds.toFixed(2)}</td>
-                        <td class="py-2.5 text-right font-bold text-emerald-400">S/ ${stake}</td>
-                        <td class="py-2.5 text-right text-slate-200 font-semibold">S/ ${returnAmt}</td>
+                    <div class="p-3 border-b border-slate-800">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-slate-200">${escapeHtml(match.match_name)}</span>
+                            <span class="text-[10px] text-slate-500">${escapeHtml(match.sport || "Fútbol")}</span>
+                        </div>
+                        <div class="grid ${cols} gap-2">
+                            ${showAT ? bookmakerCard("Apuesta Total", at, "text-amber-400", "⚡ Supercuota (AT)") : ""}
+                            ${showB365 ? bookmakerCard("Bet365", b365, "text-emerald-400", "⚡ Mejorada (Bet365)") : ""}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderSupercuota(data, label) {
+            if (!data) return "";
+
+            return `
+                <div class="border-t border-slate-800 pt-1 market-value">
+                    <div class="text-amber-300 font-bold mb-1">${label}</div>
+                    <div class="flex justify-between text-slate-300">
+                        ${["1", "X", "2"].map(key => `
+                            <span>${key}: <b>${escapeHtml(data[key] ?? "-")}</b></span>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSurebet(eventId) {
+            currentSelectedId = eventId;
+            renderSelectedSurebet();
+            renderFeed();
+        }
+
+        function renderSelectedSurebet() {
+            const sb = activeSurebets.find(item => item.event_id === currentSelectedId);
+            if (!sb) return;
+
+            document.getElementById("calculator-empty").classList.add("hidden");
+            document.getElementById("calculator-card").classList.remove("hidden");
+
+            document.getElementById("selected-sport").textContent = sb.sport || "Fútbol";
+            document.getElementById("selected-match").textContent = sb.match_name || "Partido";
+            document.getElementById("selected-roi").textContent = `+${number(sb.roi).toFixed(2)}%`;
+            document.getElementById("summary-roi").textContent = `+${number(sb.roi).toFixed(2)}%`;
+
+            const outcomes = sb.outcomes || [];
+            const bankroll = Math.max(0, number(bankrollInput.value));
+            const tbody = document.getElementById("stakes-table-body");
+
+            let invested = 0;
+            let minimumReturn = Infinity;
+
+            tbody.innerHTML = outcomes.map(o => {
+                const odds = number(o.odds);
+                const ratio = number(o.stake_ratio);
+                if (odds <= 1 || ratio <= 0) return "";
+
+                const stake = bankroll * ratio;
+                const returned = stake * odds;
+
+                invested += stake;
+                minimumReturn = Math.min(minimumReturn, returned);
+
+                return `
+                    <tr class="market-value">
+                        <td class="py-2 font-bold">${escapeHtml(o.bookmaker)}</td>
+                        <td class="py-2">
+                            ${escapeHtml(o.market_name || "")}
+                            <span class="text-blue-400">${escapeHtml(o.option_name || "")}</span>
+                        </td>
+                        <td class="text-center text-amber-400 font-bold">${odds.toFixed(3)}</td>
+                        <td class="text-right text-emerald-400 font-bold">S/ ${stake.toFixed(2)}</td>
+                        <td class="text-right">S/ ${returned.toFixed(2)}</td>
                     </tr>
                 `;
-            }).join('');
+            }).join("");
 
-            const netProfit = (minReturn - totalInvested).toFixed(2);
-            document.getElementById('total-invested').innerText = `S/ ${totalInvested.toFixed(2)}`;
-            document.getElementById('min-return').innerText = `S/ ${minReturn.toFixed(2)}`;
-            document.getElementById('net-profit').innerText = `S/ ${netProfit}`;
+            if (!Number.isFinite(minimumReturn)) minimumReturn = 0;
+
+            const profit = minimumReturn - invested;
+
+            document.getElementById("total-invested").textContent = `S/ ${invested.toFixed(2)}`;
+            document.getElementById("min-return").textContent = `S/ ${minimumReturn.toFixed(2)}`;
+            document.getElementById("net-profit").textContent = `S/ ${profit.toFixed(2)}`;
+
+            const profitElement = document.getElementById("net-profit");
+            profitElement.className = profit >= 0
+                ? "text-base font-black text-emerald-400"
+                : "text-base font-black text-rose-400";
+
+            renderScenarios(sb, bankroll);
         }
+
+        function renderScenarios(sb, bankroll) {
+            const container = document.getElementById("scenarios-container");
+            if (!container) return;
+
+            const scenarios = sb.returns || sb.scenario_returns || {};
+            const entries = Object.entries(scenarios);
+
+            if (!entries.length) {
+                container.classList.add("hidden");
+                container.innerHTML = "";
+                return;
+            }
+
+            const defaultStake = number(sb.total_stake) || 500;
+            const scale = defaultStake > 0 ? (bankroll / defaultStake) : 1;
+
+            container.classList.remove("hidden");
+            container.innerHTML = `
+                <div class="border-t border-slate-800 pt-3 mt-3">
+                    <h3 class="font-bold text-slate-300 mb-2">Retornos por escenario</h3>
+                    <div class="grid grid-cols-3 gap-2 market-value">
+                        ${entries.map(([name, value]) => `
+                            <div class="bg-slate-950 rounded p-2 border border-slate-800/80">
+                                <span class="text-slate-500 block text-[10px]">Resultado ${escapeHtml(name)}</span>
+                                <b class="text-emerald-400">S/ ${(number(value) * scale).toFixed(2)}</b>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function number(value) {
+            const result = Number(value);
+            return Number.isFinite(result) ? result : 0;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        bankrollInput.addEventListener("input", () => {
+            if (currentSelectedId) {
+                renderSelectedSurebet();
+            }
+        });
+
+        // Iniciar conexión WebSocket al cargar la página
+        connectWebSocket();
     </script>
+
 </body>
 </html>

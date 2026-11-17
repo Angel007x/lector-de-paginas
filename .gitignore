@@ -1,3 +1,17 @@
 venr/
 __pycache__/
 .vscode/
+# Perfil del navegador
+perfil_bet365/
+
+# Variables de entorno
+.env
+.env.*
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc

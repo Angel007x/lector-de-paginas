@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 URL_UPCOMING = (
     "https://www.bet365.pe/#/AC/B1/C1/"
-    "D1002/G40/J99/Q1/F%5E2001/"
+    "D1002/G40/J99/Q1/F%5E2002/"
 )
 
 RUTAS_BRAVE = [
@@ -27,12 +27,13 @@ BRAVE = next(
     None
 )
 
-ARCHIVO_JSON_SALIDA = Path("cuotas_partidos.json")
+ARCHIVO_JSON_SALIDA = Path("./data/bet365.json")
 
 TIEMPO_UPCOMING = 20
 TIEMPO_DETALLE = 15
 TIEMPO_REINTENTO = 2
-
+TIMEOUT_RECARGA = 60000
+TIEMPO_UPCOMING = 20
 MERCADOS_OBJETIVO = {
     "40": "Resultado del partido",
     "10114": "Doble oportunidad"
@@ -55,64 +56,142 @@ contenidos_upcoming = []
 fi_actual = None
 contenido_detalle = None
 url_detalle = None
+respuestas_upcoming_eventos = []
+competicion_en_proceso = None
+
+nombres_competiciones_por_id = {}
+
+partidos_por_competicion = {}
 
 
+def escuchar_solicitudes(request):
+
+    global competicion_en_proceso
+    global nombres_competiciones_por_id
+
+    url = request.url
+
+    if "matchmarketscontentapi/soccerupcomingmatches" not in url:
+        return
+
+    url_decodificada = unquote(url)
+    coincidencia = re.search(r"#E(\d+)#", url_decodificada)
+
+    id_competicion = (
+        coincidencia.group(1) if coincidencia else "GENERAL"
+    )
+
+    if id_competicion != "GENERAL" and competicion_en_proceso:
+        nombres_competiciones_por_id[id_competicion] = competicion_en_proceso
+
+    print("\n[REQUEST UPCOMING]")
+    print(f"Competición: {competicion_en_proceso or 'GENERAL'}")
+    print(f"ID: {id_competicion}")
+    print("Método:", request.method)
 # ==================================================
 # ESCUCHAR RESPUESTAS DE BET365
 # ==================================================
+
+
 
 def escuchar_respuestas(response):
 
     global contenido_upcoming
     global contenidos_upcoming
     global contenido_detalle
-    global url_detalle
+    global url_detalle  
+    global respuestas_upcoming_eventos
 
     url = response.url
 
+    # UPCOMING DE COMPETICIONES
+    if "matchmarketscontentapi/soccerupcomingmatches" in url:
+
+        url_decodificada = unquote(url)
+        coincidencia = re.search(r"#E(\d+)#", url_decodificada)
+        id_competicion = coincidencia.group(1) if coincidencia else "GENERAL"
+
+        contenido = ""
+
+        try:
+            if response.status == 200:
+                contenido = response.text()
+        except Exception as error:
+            print("[ERROR LEYENDO UPCOMING]", repr(error))
+
+        respuestas_upcoming_eventos.append({
+            "id": id_competicion,
+            "status": response.status,
+            "contenido": contenido,
+            "url": url
+        })
+
+        cantidad = len(contenido)
+        partidos = extraer_partidos(contenido) if contenido else []
+
+        print(
+            f"[UPCOMING] ID={id_competicion} | "
+            f"HTTP={response.status} | "
+            f"{cantidad:,} caracteres | "
+            f"{len(partidos)} eventos"
+        )
+
+        # Guardar partidos asociados a su competición
+        if (
+            id_competicion != "GENERAL"
+            and response.status == 200
+            and partidos
+        ):
+
+            if id_competicion not in partidos_por_competicion:
+                partidos_por_competicion[id_competicion] = {}
+
+            for partido in partidos:
+                partidos_por_competicion[id_competicion][partido["FI"]] = partido
+
+        if response.status == 200 and cantidad > 100:
+
+            contenido_upcoming = contenido
+
+            if contenido not in contenidos_upcoming:
+                contenidos_upcoming.append(contenido)
+
+        return
+
+    # DETALLE DEL PARTIDO
     if response.status != 200:
         return
 
-    # UPCOMING: GUARDAR TODAS LAS RESPUESTAS
-    if "matchmarketscontentapi/soccerupcomingmatches" in url:
-        try:
-            contenido = response.text()
-            if contenido and len(contenido) > 100:
-                contenido_upcoming = contenido
-                if contenido not in contenidos_upcoming:
-                    contenidos_upcoming.append(contenido)
-                    print(
-                        f"[UPCOMING] Nueva respuesta capturada: "
-                        f"{len(contenido):,} caracteres"
-                    )
-        except Exception as error:
-            print("[ERROR UPCOMING]", error)
-
-    # DETALLE DEL PARTIDO
     if "matchbettingcontentapi/coupon" in url:
+
         if not fi_actual:
             return
 
         url_decodificada = unquote(url)
+
         if f"E{fi_actual}#" not in url_decodificada:
             return
 
         try:
             contenido = response.text()
+
             if contenido:
                 contenido_detalle = contenido
                 url_detalle = url
+
                 print(
                     f"[DETALLE] FI={fi_actual} | "
                     f"{len(contenido):,} caracteres"
                 )
+
         except Exception as error:
-            print("[ERROR DETALLE]", error)
+            print("[ERROR DETALLE]", repr(error))
 
 
 # ==================================================
 # ESPERAR RESPUESTA (POLLING ADAPTATIVO)
 # ==================================================
+
 
 def esperar_respuesta(pagina, tipo, timeout=5):
 
@@ -120,20 +199,19 @@ def esperar_respuesta(pagina, tipo, timeout=5):
     global contenido_detalle
 
     inicio = time.monotonic()
-    intervalo = 0.05
 
     while time.monotonic() - inicio < timeout:
+
         if tipo == "upcoming":
             if contenido_upcoming and len(contenido_upcoming) > 1000:
                 return True
+
         elif tipo == "detalle":
             if contenido_detalle and len(contenido_detalle) > 1000:
                 if "|EV;" in contenido_detalle and "|MG;" in contenido_detalle:
                     return True
 
-        pagina.wait_for_timeout(int(intervalo * 1000))
-        if intervalo < 0.2:
-            intervalo += 0.02
+        pagina.wait_for_timeout(100)
 
     return False
 
@@ -157,148 +235,403 @@ def esperar_nuevo_upcoming(pagina, cantidad_anterior, timeout=3.0):
 # DETECTAR Y DESPLEGAR COMPETICIONES
 # ==================================================
 
+
+def esperar_competiciones(pagina, timeout=30):
+
+    print("[ESPERA] Buscando encabezados de competiciones...")
+
+    inicio = time.monotonic()
+
+    while time.monotonic() - inicio < timeout:
+
+        try:
+
+            cantidad = pagina.locator(".rrc-5f8").count()
+
+            if cantidad > 0:
+
+                print(
+                    f"[OK] DOM preparado. "
+                    f"{cantidad} competiciones detectadas."
+                )
+
+                return True
+
+        except Exception:
+            pass
+
+        pagina.wait_for_timeout(300)
+
+    print("[ERROR] No aparecieron los encabezados de competiciones.")
+
+    return False
+
+
+def imprimir_resumen_competiciones():
+
+    print("\n" + "=" * 75)
+    print("INFORME FINAL: PARTIDOS POR COMPETICION")
+    print("=" * 75)
+
+    total_partidos = 0
+
+    for id_competicion, partidos_dict in partidos_por_competicion.items():
+
+        nombre = nombres_competiciones_por_id.get(
+            id_competicion,
+            "Competición desconocida"
+        )
+
+        partidos = list(partidos_dict.values())
+
+        print(f"\nCOMPETICION: {nombre}")
+        print(f"ID: {id_competicion}")
+        print(f"Partidos recuperados: {len(partidos)}")
+        print("-" * 65)
+
+        for partido in partidos:
+
+            print(
+                f"FI: {partido['FI']} | "
+                f"{partido['Partido']}"
+            )
+
+        total_partidos += len(partidos)
+
+    print("\n" + "=" * 75)
+    print(f"COMPETICIONES CON PARTIDOS: {len(partidos_por_competicion)}")
+    print(f"TOTAL DE PARTIDOS RECUPERADOS: {total_partidos}")
+    print("=" * 75)
+
+
 def desplegar_competiciones(pagina):
+
+    print("\n" + "=" * 65)
+    print("DESPLIEGUE AUTOMATICO DE COMPETICIONES")
+    print("=" * 65)
+
+    if not esperar_competiciones(pagina, timeout=30):
+
+        print("[ERROR] No se puede iniciar el despliegue.")
+        return
+
+    selector = ".rrc-5f8"
+
+    nombres = pagina.locator(selector).evaluate_all("""
+        elementos => elementos.map(el =>
+            el.querySelector('.rrc-4e3')?.innerText.trim() || ''
+        ).filter(Boolean)
+    """)
+
+    print(f"\nCompeticiones detectadas: {len(nombres)}")
+
+    # Identificar las competiciones que están cerradas
+    cerradas = []
+
+    for nombre in nombres:
+
+        estado = obtener_estado_competicion(pagina, nombre)
+
+        if estado is None:
+            print(f"[AVISO] No se pudo identificar: {nombre}")
+            continue
+
+        if not estado["abierta"]:
+            cerradas.append(nombre)
+
+    print(f"Competiciones inicialmente cerradas: {len(cerradas)}")
+
+    abiertas = 0
+    fallidas = 0
+
+    # Recorrer exclusivamente las competiciones inicialmente cerradas
+    for indice, nombre in enumerate(cerradas, 1):
+
+        print("\n" + "-" * 65)
+        print(f"[{indice}/{len(cerradas)}] COMPETICION: {nombre}")
+        print("-" * 65)
+
+        try:
+
+            # Intentar desplegar
+            exito, cantidad = abrir_competicion(
+                pagina, nombre
+            )
+
+            if exito:
+
+                print(
+                    f"[OK] {nombre} | ABIERTA | "
+                    f"{cantidad} partidos"
+                )
+
+                abiertas += 1
+
+            else:
+
+                print(f"[FALLO] {nombre}")
+                fallidas += 1
+
+                print("[RECUPERACION] Recargando Bet365...")
+
+                if recuperar_pagina(pagina):
+
+                    print(
+                        "[RECUPERACION] Página recuperada. "
+                        "Continuando con la siguiente competición."
+                    )
+
+                else:
+
+                    print(
+                        "[ERROR] No se pudo recuperar la página. "
+                        "Se continuará con el siguiente intento."
+                    )
+
+            pagina.wait_for_timeout(300)
+
+        except Exception as error:
+
+            print(f"[ERROR GENERAL] {nombre}: {repr(error)}")
+
+            fallidas += 1
+
+            print("[RECUPERACION] Recargando Bet365...")
+
+            recuperar_pagina(pagina)
+            imprimir_resumen_competiciones()
+    print("\n" + "=" * 65)
+    print("DESPLIEGUE FINALIZADO")
+    print("=" * 65)
+
+    print(f"Competiciones detectadas: {len(nombres)}")
+    print(f"Inicialmente cerradas: {len(cerradas)}")
+    print(f"Abiertas correctamente: {abiertas}")
+    print(f"Fallidas: {fallidas}")
+    print(f"Respuestas upcoming acumuladas: {len(contenidos_upcoming)}")
+
+    print("=" * 65)
+
+
+
+def recuperar_pagina(pagina):
 
     global contenido_upcoming
 
-    print("\n" + "=" * 65)
-    print("DETECTANDO Y DESPLEGANDO COMPETICIONES")
-    print("=" * 65)
+    print("[RECUPERACION] Recargando Bet365...")
 
-    selector = ".rrc-d5"
+    contenido_upcoming = None
 
-    def recuperar_pagina():
-        global contenido_upcoming
-        print("\n[RECUPERACION] La página se congeló o falló. Recargando Bet365...")
-        try:
-            contenido_upcoming = None
-            pagina.reload(wait_until="domcontentloaded", timeout=30000)
-            inicio = time.monotonic()
-            intervalo = 0.05
-            while time.monotonic() - inicio < 15:
-                if pagina.locator(selector).count() > 0:
-                    break
-                pagina.wait_for_timeout(int(intervalo * 1000))
-                if intervalo < 0.2:
-                    intervalo += 0.02
-            esperar_respuesta(pagina, "upcoming", timeout=8)
-            cantidad_actual = pagina.locator(selector).count()
-            if cantidad_actual > 0:
-                print(f"[RECUPERACION OK] Competiciones: {cantidad_actual}")
-                return True
-            return False
-        except Exception as error:
-            print("[ERROR RECUPERACION]", error)
-            return False
+    try:
+        pagina.reload(
+            wait_until="domcontentloaded",
+            timeout=TIMEOUT_RECARGA
+        )
+
+        pagina.locator(".rrc-5f8").first.wait_for(
+            state="attached",
+            timeout=25000
+        )
+
+        esperar_respuesta(
+            pagina,
+            "upcoming",
+            TIEMPO_UPCOMING
+        )
+
+        pagina.wait_for_timeout(1000)
+
+        print("[RECUPERACION] Página recuperada.")
+        return True
+
+    except Exception as error:
+
+        print("[RECUPERACION] No se pudo recuperar:", repr(error))
+        return False
+
+
+
+def obtener_estado_competicion(pagina, nombre):
+
+    return pagina.evaluate("""
+        nombre => {
+            const bloques = [...document.querySelectorAll('.rrc-5f8')];
+
+            const bloque = bloques.find(el =>
+                el.querySelector('.rrc-4e3')?.innerText.trim() === nombre
+            );
+
+            if (!bloque) return null;
+
+            const contenido = bloque.parentElement?.nextElementSibling;
+
+            if (!contenido) {
+                return {
+                    abierta: false,
+                    partidos: 0
+                };
+            }
+
+            const partidos = contenido.querySelectorAll('.rrc-3a').length;
+
+            // Comprobar si el contenido está realmente visible
+            const estilo = window.getComputedStyle(contenido);
+
+            const visible =
+                estilo.display !== 'none' &&
+                estilo.visibility !== 'hidden' &&
+                contenido.getBoundingClientRect().height > 0;
+
+            return {
+                abierta: visible && partidos > 0,
+                partidos: partidos
+            };
+        }
+    """, nombre)
+
+def esperar_expansion(pagina, nombre, timeout=10):
 
     inicio = time.monotonic()
-    cantidad = 0
-    intervalo = 0.05
 
-    while time.monotonic() - inicio < 10:
-        cantidad = pagina.locator(selector).count()
-        if cantidad > 0:
-            break
-        pagina.wait_for_timeout(int(intervalo * 1000))
-        if intervalo < 0.2:
-            intervalo += 0.02
+    while time.monotonic() - inicio < timeout:
 
-    print(f"[INFO] Competiciones detectadas: {cantidad}")
-    if cantidad == 0:
-        return
+        estado = obtener_estado_competicion(pagina, nombre)
 
-    nombres_competiciones = []
-    bloques = pagina.locator(selector)
+        if estado and estado["abierta"]:
+            return estado
 
-    for indice in range(cantidad):
-        try:
-            nombre = bloques.nth(indice).locator(".rrc-74a").inner_text(timeout=3000).strip()
-            nombres_competiciones.append(nombre)
-        except Exception:
-            nombres_competiciones.append(f"Competicion_{indice + 1}")
+        pagina.wait_for_timeout(250)
 
-    desplegadas = 0
-    ya_abiertas = 0
-    sin_respuesta = 0
-    errores = 0
-    recuperaciones = 0
-    procesadas = set()
+    return obtener_estado_competicion(pagina, nombre)
 
-    for indice, nombre_guardado in enumerate(nombres_competiciones):
-        if indice in procesadas:
-            continue
 
-        print(f"\n[{indice + 1}/{cantidad}] Competición: {nombre_guardado}")
-        try:
-            bloques = pagina.locator(selector)
-            cantidad_actual = bloques.count()
 
-            if cantidad_actual <= indice:
-                recuperaciones += 1
-                if not recuperar_pagina():
-                    errores += 1
-                    continue
-                bloques = pagina.locator(selector)
-                cantidad_actual = bloques.count()
 
-            if cantidad_actual <= indice:
-                errores += 1
-                continue
+def esperar_respuesta_competicion(pagina, indice_anterior, timeout=15):
 
-            bloque = bloques.nth(indice)
-            encabezado = bloque.locator(".rrc-74a")
-            flecha = bloque.locator(".rrc-104")
+    inicio = time.monotonic()
 
-            if encabezado.count() == 0 or flecha.count() == 0:
-                errores += 1
-                continue
+    while time.monotonic() - inicio < timeout:
 
-            contenido = bloque.locator(":scope > div:last-child")
-            altura = contenido.evaluate("(el) => el.getBoundingClientRect().height")
+        if len(respuestas_upcoming_eventos) > indice_anterior:
 
-            if altura > 50:
-                ya_abiertas += 1
-                procesadas.add(indice)
-                continue
+            respuesta = respuestas_upcoming_eventos[indice_anterior]
 
-            cantidad_anterior = len(contenidos_upcoming)
-            try:
-                flecha.click(timeout=5000)
-            except Exception:
-                errores += 1
-                recuperaciones += 1
-                recuperar_pagina()
-                procesadas.add(indice)
-                continue
+            if respuesta["status"] != 200:
+                print(
+                    f"[ERROR HTTP] {respuesta['status']} | "
+                    f"ID={respuesta['id']}"
+                )
+                return False, 0
 
-            respuesta = esperar_nuevo_upcoming(pagina, cantidad_anterior, timeout=3.0)
-            if respuesta:
-                desplegadas += 1
-                procesadas.add(indice)
-                pagina.wait_for_timeout(200)
-            else:
-                sin_respuesta += 1
-                recuperaciones += 1
-                recuperar_pagina()
-                procesadas.add(indice)
-                continue
+            partidos = extraer_partidos(respuesta["contenido"])
 
-        except Exception:
-            errores += 1
-            recuperaciones += 1
-            recuperar_pagina()
-            procesadas.add(indice)
-            continue
+            if partidos:
+                return True, len(partidos)
+
+            print(
+                f"[RESPUESTA SIN EVENTOS] "
+                f"ID={respuesta['id']}"
+            )
+
+            return False, 0
+
+        # Importante: permite procesar eventos de Playwright
+        pagina.wait_for_timeout(100)
+
+    print("[TIMEOUT] No llegó ninguna respuesta upcoming.")
+
+    return False, 0
+
+
+
+def abrir_competicion(pagina, nombre):
+
+    global respuestas_upcoming_eventos
+    global competicion_en_proceso
+
+    estado = obtener_estado_competicion(pagina, nombre)
+
+    if estado is None:
+        return False, 0
+
+    if estado["abierta"]:
+        return True, estado["partidos"]
+
+    try:
+
+        indice = pagina.locator(".rrc-5f8").evaluate_all("""
+            (elementos, nombre) => elementos.findIndex(el =>
+                el.querySelector('.rrc-4e3')?.innerText.trim() === nombre
+            )
+        """, nombre)
+
+        if indice == -1:
+            print("[ERROR] Competición no encontrada.")
+            return False, 0
+
+        encabezado = (
+            pagina.locator(".rrc-5f8")
+            .nth(indice)
+            .locator(".rrc-4e3")
+        )
+
+        # Registrar respuestas antes del clic
+        cantidad_anterior = len(respuestas_upcoming_eventos)
+
+        # Identificar competición actual
+        competicion_en_proceso = nombre
+
+        print(f"[CLIC] Desplegando: {nombre}")
+
+        encabezado.click(timeout=5000)
+
+        # Esperar respuesta específica
+        exito, cantidad = esperar_respuesta_competicion(
+            pagina,
+            cantidad_anterior,
+            timeout=15
+        )
+
+        # Limpiar competición actual
+        competicion_en_proceso = None
+
+        if exito:
+
+            print(
+                f"[OK] {nombre} | "
+                f"{cantidad} eventos recibidos"
+            )
+
+            return True, cantidad
+
+        return False, 0
+
+    except Exception as error:
+
+        competicion_en_proceso = None
+
+        print(f"[ERROR ABRIENDO {nombre}]:", repr(error))
+
+        return False, 0
 
 
 def extraer_campos(bloque):
     campos = {}
+
     for coincidencia in REGEX_CAMPOS.finditer(bloque):
         clave = coincidencia.group(1)
         valor = coincidencia.group(2).strip()
-        campos[clave] = valor
-    return campos
 
+        # Corregir problemas de codificación UTF-8
+        try:
+            valor = valor.encode("latin1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+
+        campos[clave] = valor
+
+    return campos
 
 def extraer_partidos(texto):
     partidos = {}
@@ -420,7 +753,10 @@ def analizar_detalle(texto, fi_esperado, partido_upcoming):
 # ==================================================
 
 def main():
-
+    global respuestas_upcoming_eventos
+    global partidos_por_competicion
+    global nombres_competiciones_por_id
+    global competicion_en_proceso
     global contenido_upcoming
     global contenidos_upcoming
     global contenido_detalle
@@ -431,6 +767,11 @@ def main():
     print("BET365 - EXTRACCION A JSON ESTRUCTURADO")
     print("=" * 65)
 
+
+    respuestas_upcoming_eventos = []
+    partidos_por_competicion = {}
+    nombres_competiciones_por_id = {}
+    competicion_en_proceso = None
     tiempo_inicio_global = time.monotonic()
     partidos_json_final = []
     partidos_fallidos = []
@@ -447,6 +788,7 @@ def main():
         navegador = p.chromium.launch(**argumentos)
         contexto = navegador.new_context(viewport={"width": 1366, "height": 768})
         pagina = contexto.new_page()
+        pagina.on("request", escuchar_solicitudes)
         pagina.on("response", escuchar_respuestas)
 
         try:
@@ -514,7 +856,11 @@ def main():
                 url_detalle = None
 
                 try:
-                    pagina.goto(url_partido, wait_until="domcontentloaded", timeout=20000)
+                    pagina.goto(
+                        url_partido,
+                        wait_until="commit",
+                        timeout=12000
+                    )
                 except Exception as error:
                     print("[AVISO] Navegación:", error)
 

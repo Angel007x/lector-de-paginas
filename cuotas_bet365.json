@@ -1,1658 +1,870 @@
 [
-  {
-    "event_id": "202407189",
-    "partido": "Netherlands v Greece",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "148323648",
-          "nombre": "Netherlands",
-          "cuota": 1.55
+    {
+        "FI": "202407626",
+        "partido": "Germany v Netherlands",
+        "local": "Germany",
+        "visitante": "Netherlands",
+        "fecha": "20261116194500",
+        "resultado_partido": {
+            "cuota_local": 1.85,
+            "cuota_empate": 4.333,
+            "cuota_visitante": 3.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148323650",
-          "nombre": "Draw",
-          "cuota": 4.333
-        },
-        {
-          "selection_id": "148323651",
-          "nombre": "Greece",
-          "cuota": 5.5
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407191",
-    "partido": "Serbia v Alemania",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148323779",
-          "nombre": "Serbia",
-          "cuota": 8.5
+    {
+        "FI": "202407630",
+        "partido": "Greece v Serbia",
+        "local": "Greece",
+        "visitante": "Serbia",
+        "fecha": "20261116194500",
+        "resultado_partido": {
+            "cuota_local": 1.444,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 6.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148323782",
-          "nombre": "Empate",
-          "cuota": 6.0
-        },
-        {
-          "selection_id": "148323783",
-          "nombre": "Alemania",
-          "cuota": 1.3
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407309",
-    "partido": "Noruega v Gales",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114170000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340306",
-          "nombre": "Noruega",
-          "cuota": 1.222
+    {
+        "FI": "202407731",
+        "partido": "Denmark v Norway",
+        "local": "Denmark",
+        "visitante": "Norway",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.375,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 2.7,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340315",
-          "nombre": "Empate",
-          "cuota": 7.0
-        },
-        {
-          "selection_id": "148340321",
-          "nombre": "Gales",
-          "cuota": 10.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407474",
-    "partido": "BÃ©lgica v Italia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261115194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148363153",
-          "nombre": "BÃ©lgica",
-          "cuota": 2.2
+    {
+        "FI": "202407734",
+        "partido": "Gales v Portugal",
+        "local": "Gales",
+        "visitante": "Portugal",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 6.5,
+            "cuota_empate": 5.0,
+            "cuota_visitante": 1.42,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148363160",
-          "nombre": "Empate",
-          "cuota": 3.6
-        },
-        {
-          "selection_id": "148363161",
-          "nombre": "Italia",
-          "cuota": 3.2
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407480",
-    "partido": "Croacia v Chequia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261115194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148363795",
-          "nombre": "Croacia",
-          "cuota": 1.45
+    {
+        "FI": "202407638",
+        "partido": "North Macedonia v Slovenia",
+        "local": "North Macedonia",
+        "visitante": "Slovenia",
+        "fecha": "20261116194500",
+        "resultado_partido": {
+            "cuota_local": 7.0,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 1.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148363800",
-          "nombre": "Empate",
-          "cuota": 4.5
-        },
-        {
-          "selection_id": "148363802",
-          "nombre": "Chequia",
-          "cuota": 7.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407321",
-    "partido": "Portugal v Dinamarca",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340915",
-          "nombre": "Portugal",
-          "cuota": 1.5
+    {
+        "FI": "202407634",
+        "partido": "Switzerland v Scotland",
+        "local": "Switzerland",
+        "visitante": "Scotland",
+        "fecha": "20261116194500",
+        "resultado_partido": {
+            "cuota_local": 1.8,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 4.2,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340916",
-          "nombre": "Empate",
-          "cuota": 4.75
-        },
-        {
-          "selection_id": "148340917",
-          "nombre": "Dinamarca",
-          "cuota": 5.75
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407483",
-    "partido": "EspaÃ±a v Inglaterra",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261115194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148364177",
-          "nombre": "EspaÃ±a",
-          "cuota": 1.667
+    {
+        "FI": "202407714",
+        "partido": "Bosnia y Herzegovina v Rumanía",
+        "local": "Bosnia y Herzegovina",
+        "visitante": "Rumanía",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 1.8,
+            "cuota_empate": 3.75,
+            "cuota_visitante": 4.1,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148364182",
-          "nombre": "Empate",
-          "cuota": 4.1
-        },
-        {
-          "selection_id": "148364184",
-          "nombre": "Inglaterra",
-          "cuota": 4.75
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407307",
-    "partido": "Kosovo v Israel",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114140000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340264",
-          "nombre": "Kosovo",
-          "cuota": 1.8
+    {
+        "FI": "202407736",
+        "partido": "Hungría v Irlanda del Norte",
+        "local": "Hungría",
+        "visitante": "Irlanda del Norte",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 1.909,
+            "cuota_empate": 3.3,
+            "cuota_visitante": 4.2,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340265",
-          "nombre": "Empate",
-          "cuota": 3.7
-        },
-        {
-          "selection_id": "148340266",
-          "nombre": "Israel",
-          "cuota": 4.2
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407193",
-    "partido": "Scotland v North Macedonia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "148323912",
-          "nombre": "Scotland",
-          "cuota": 1.182
+    {
+        "FI": "202407707",
+        "partido": "Israel v Austria",
+        "local": "Israel",
+        "visitante": "Austria",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 4.2,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 1.75,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148323914",
-          "nombre": "Draw",
-          "cuota": 6.5
-        },
-        {
-          "selection_id": "148323915",
-          "nombre": "North Macedonia",
-          "cuota": 13.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407469",
-    "partido": "Francia v TurquÃ­a",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261115194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148362669",
-          "nombre": "Francia",
-          "cuota": 1.2
+    {
+        "FI": "202407739",
+        "partido": "Polonia v Suecia",
+        "local": "Polonia",
+        "visitante": "Suecia",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.2,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 3.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148362670",
-          "nombre": "Empate",
-          "cuota": 8.0
-        },
-        {
-          "selection_id": "148362671",
-          "nombre": "TurquÃ­a",
-          "cuota": 11.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407325",
-    "partido": "Irlanda del Norte v Ucrania",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148341248",
-          "nombre": "Irlanda del Norte",
-          "cuota": 2.45
+    {
+        "FI": "202407763",
+        "partido": "Irlanda v Kosovo",
+        "local": "Irlanda",
+        "visitante": "Kosovo",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.1,
+            "cuota_empate": 3.1,
+            "cuota_visitante": 3.7,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148341249",
-          "nombre": "Empate",
-          "cuota": 3.0
-        },
-        {
-          "selection_id": "148341250",
-          "nombre": "Ucrania",
-          "cuota": 3.2
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407312",
-    "partido": "Georgia v HungrÃ­a",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114170000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340635",
-          "nombre": "Georgia",
-          "cuota": 3.0
+    {
+        "FI": "202407724",
+        "partido": "Ucrania v Georgia",
+        "local": "Ucrania",
+        "visitante": "Georgia",
+        "fecha": "20261117194500",
+        "resultado_partido": {
+            "cuota_local": 2.15,
+            "cuota_empate": 3.25,
+            "cuota_visitante": 3.4,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340636",
-          "nombre": "Empate",
-          "cuota": 3.1
-        },
-        {
-          "selection_id": "148340638",
-          "nombre": "HungrÃ­a",
-          "cuota": 2.45
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407196",
-    "partido": "Slovenia v Switzerland",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "148324050",
-          "nombre": "Slovenia",
-          "cuota": 5.25
+    {
+        "FI": "202407607",
+        "partido": "Islas Feroe v Moldavia",
+        "local": "Islas Feroe",
+        "visitante": "Moldavia",
+        "fecha": "20261116150000",
+        "resultado_partido": {
+            "cuota_local": 1.85,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 4.333,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148324051",
-          "nombre": "Draw",
-          "cuota": 3.4
-        },
-        {
-          "selection_id": "148324052",
-          "nombre": "Switzerland",
-          "cuota": 1.7
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407168",
-    "partido": "Moldavia v KazajastÃ¡n",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113170000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148322010",
-          "nombre": "Moldavia",
-          "cuota": 2.7
+    {
+        "FI": "202407609",
+        "partido": "Kazakhstan v Slovakia",
+        "local": "Kazakhstan",
+        "visitante": "Slovakia",
+        "fecha": "20261116150000",
+        "resultado_partido": {
+            "cuota_local": 3.9,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 1.9,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148322011",
-          "nombre": "Empate",
-          "cuota": 2.9
-        },
-        {
-          "selection_id": "148322012",
-          "nombre": "KazajastÃ¡n",
-          "cuota": 2.8
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407318",
-    "partido": "RumanÃ­a v Polonia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340831",
-          "nombre": "RumanÃ­a",
-          "cuota": 3.9
+    {
+        "FI": "202407613",
+        "partido": "Estonia v Bulgaria",
+        "local": "Estonia",
+        "visitante": "Bulgaria",
+        "fecha": "20261116170000",
+        "resultado_partido": {
+            "cuota_local": 2.1,
+            "cuota_empate": 3.1,
+            "cuota_visitante": 3.8,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340832",
-          "nombre": "Empate",
-          "cuota": 4.0
-        },
-        {
-          "selection_id": "148340833",
-          "nombre": "Polonia",
-          "cuota": 1.833
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407323",
-    "partido": "Austria v Irlanda",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148341018",
-          "nombre": "Austria",
-          "cuota": 1.571
+    {
+        "FI": "202407611",
+        "partido": "Iceland v Luxembourg",
+        "local": "Iceland",
+        "visitante": "Luxembourg",
+        "fecha": "20261116170000",
+        "resultado_partido": {
+            "cuota_local": 1.182,
+            "cuota_empate": 6.25,
+            "cuota_visitante": 13.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148341020",
-          "nombre": "Empate",
-          "cuota": 3.9
-        },
-        {
-          "selection_id": "148341021",
-          "nombre": "Irlanda",
-          "cuota": 5.75
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407170",
-    "partido": "Eslovaquia v Islas Feroe",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148322048",
-          "nombre": "Eslovaquia",
-          "cuota": 1.333
+    {
+        "FI": "202407615",
+        "partido": "Lituania v Liechtenstein",
+        "local": "Lituania",
+        "visitante": "Liechtenstein",
+        "fecha": "20261116170000",
+        "resultado_partido": {
+            "cuota_local": 1.125,
+            "cuota_empate": 7.5,
+            "cuota_visitante": 21.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148322049",
-          "nombre": "Empate",
-          "cuota": 4.75
-        },
-        {
-          "selection_id": "148322050",
-          "nombre": "Islas Feroe",
-          "cuota": 9.5
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407316",
-    "partido": "Suecia v Bosnia y Herzegovina",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148340769",
-          "nombre": "Suecia",
-          "cuota": 1.5
+    {
+        "FI": "202407621",
+        "partido": "Gibraltar v Malta",
+        "local": "Gibraltar",
+        "visitante": "Malta",
+        "fecha": "20261116194500",
+        "resultado_partido": {
+            "cuota_local": 7.0,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 1.571,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148340770",
-          "nombre": "Empate",
-          "cuota": 4.333
-        },
-        {
-          "selection_id": "148340771",
-          "nombre": "Bosnia y Herzegovina",
-          "cuota": 6.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407178",
-    "partido": "Bulgaria v Islandia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148322450",
-          "nombre": "Bulgaria",
-          "cuota": 4.333
+    {
+        "FI": "204625522",
+        "partido": "Andorra v Azerbaiyán",
+        "local": "Andorra",
+        "visitante": "Azerbaiyán",
+        "fecha": "20261116180000",
+        "resultado_partido": {
+            "cuota_local": 4.2,
+            "cuota_empate": 3.3,
+            "cuota_visitante": 1.727,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148322459",
-          "nombre": "Empate",
-          "cuota": 3.5
-        },
-        {
-          "selection_id": "148322463",
-          "nombre": "Islandia",
-          "cuota": 1.833
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204350024",
-    "partido": "Singapur v Paraguay",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113120000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424105540",
-          "nombre": "Singapur",
-          "cuota": 29.0
+    {
+        "FI": "204628515",
+        "partido": "Singapur v Brasil",
+        "local": "Singapur",
+        "visitante": "Brasil",
+        "fecha": "20261117100000",
+        "resultado_partido": {
+            "cuota_local": 51.0,
+            "cuota_empate": 26.0,
+            "cuota_visitante": 1.012,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424105545",
-          "nombre": "Empate",
-          "cuota": 11.0
-        },
-        {
-          "selection_id": "424105547",
-          "nombre": "Paraguay",
-          "cuota": 1.062
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407174",
-    "partido": "Luxemburgo v Estonia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148322094",
-          "nombre": "Luxemburgo",
-          "cuota": 2.3
+    {
+        "FI": "204627718",
+        "partido": "RP China v Baréin",
+        "local": "RP China",
+        "visitante": "Baréin",
+        "fecha": "20261117120000",
+        "resultado_partido": {
+            "cuota_local": 1.85,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 4.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148322095",
-          "nombre": "Empate",
-          "cuota": 3.1
-        },
-        {
-          "selection_id": "148322096",
-          "nombre": "Estonia",
-          "cuota": 3.1
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407183",
-    "partido": "Andorra v Gibraltar",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148322852",
-          "nombre": "Andorra",
-          "cuota": 1.7
+    {
+        "FI": "204664490",
+        "partido": "Vietnam v Kirguistán",
+        "local": "Vietnam",
+        "visitante": "Kirguistán",
+        "fecha": "20261117120000",
+        "resultado_partido": {
+            "cuota_local": 2.7,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 2.4,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148322857",
-          "nombre": "Empate",
-          "cuota": 3.2
-        },
-        {
-          "selection_id": "148322859",
-          "nombre": "Gibraltar",
-          "cuota": 6.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204350020",
-    "partido": "Qatar v Australia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113144500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "424105253",
-          "nombre": "Qatar",
-          "cuota": 3.25
+    {
+        "FI": "204628512",
+        "partido": "Japón v Paraguay",
+        "local": "Japón",
+        "visitante": "Paraguay",
+        "fecha": "20261117131000",
+        "resultado_partido": {
+            "cuota_local": 1.6,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 5.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424105255",
-          "nombre": "Draw",
-          "cuota": 3.4
-        },
-        {
-          "selection_id": "424105258",
-          "nombre": "Australia",
-          "cuota": 2.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202407187",
-    "partido": "Liechtenstein v AzerbaiyÃ¡n",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113194500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "148323264",
-          "nombre": "Liechtenstein",
-          "cuota": 11.0
+    {
+        "FI": "204628499",
+        "partido": "Qatar v Corea del Sur",
+        "local": "Qatar",
+        "visitante": "Corea del Sur",
+        "fecha": "20261117140000",
+        "resultado_partido": {
+            "cuota_local": 7.0,
+            "cuota_empate": 4.0,
+            "cuota_visitante": 1.48,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "148323266",
-          "nombre": "Empate",
-          "cuota": 5.25
-        },
-        {
-          "selection_id": "148323268",
-          "nombre": "AzerbaiyÃ¡n",
-          "cuota": 1.27
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204350034",
-    "partido": "Emiratos Ãrabes Unidos v Honduras",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113141500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424106579",
-          "nombre": "Emiratos Ãrabes Unidos",
-          "cuota": 2.0
+    {
+        "FI": "204676834",
+        "partido": "Arabia Saudita v Uzbekistán",
+        "local": "Arabia Saudita",
+        "visitante": "Uzbekistán",
+        "fecha": "20261117153000",
+        "resultado_partido": {
+            "cuota_local": 2.4,
+            "cuota_empate": 3.25,
+            "cuota_visitante": 2.7,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424106583",
-          "nombre": "Empate",
-          "cuota": 3.4
-        },
-        {
-          "selection_id": "424106584",
-          "nombre": "Honduras",
-          "cuota": 3.1
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204401891",
-    "partido": "Colombia v Chile",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114000000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "431981660",
-          "nombre": "Colombia",
-          "cuota": 1.4
+    {
+        "FI": "204628487",
+        "partido": "Jordania v Australia",
+        "local": "Jordania",
+        "visitante": "Australia",
+        "fecha": "20261117160000",
+        "resultado_partido": {
+            "cuota_local": 4.2,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 1.75,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "431981663",
-          "nombre": "Empate",
-          "cuota": 4.333
-        },
-        {
-          "selection_id": "431981664",
-          "nombre": "Chile",
-          "cuota": 7.5
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204402825",
-    "partido": "Arabia Saudita v Corea del Sur",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113143000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "432128103",
-          "nombre": "Arabia Saudita",
-          "cuota": 3.6
+    {
+        "FI": "204675634",
+        "partido": "Irak v Irán",
+        "local": "Irak",
+        "visitante": "Irán",
+        "fecha": "20261117161500",
+        "resultado_partido": {
+            "cuota_local": 4.8,
+            "cuota_empate": 3.3,
+            "cuota_visitante": 1.667,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "432128107",
-          "nombre": "Empate",
-          "cuota": 3.6
-        },
-        {
-          "selection_id": "432128108",
-          "nombre": "Corea del Sur",
-          "cuota": 1.8
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204353280",
-    "partido": "Kuwait v Siria",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113163000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424749380",
-          "nombre": "Kuwait",
-          "cuota": 3.0
+    {
+        "FI": "204625324",
+        "partido": "Argentina v Costa Rica",
+        "local": "Argentina",
+        "visitante": "Costa Rica",
+        "fecha": "20261117230000",
+        "resultado_partido": {
+            "cuota_local": 1.091,
+            "cuota_empate": 8.5,
+            "cuota_visitante": 23.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424749384",
-          "nombre": "Empate",
-          "cuota": 3.4
-        },
-        {
-          "selection_id": "424749385",
-          "nombre": "Siria",
-          "cuota": 2.05
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204405567",
-    "partido": "OmÃ¡n v TayikistÃ¡n",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114090000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "432451012",
-          "nombre": "OmÃ¡n",
-          "cuota": 1.8
+    {
+        "FI": "204628508",
+        "partido": "Chile v Colombia",
+        "local": "Chile",
+        "visitante": "Colombia",
+        "fecha": "20261117230000",
+        "resultado_partido": {
+            "cuota_local": 3.8,
+            "cuota_empate": 3.25,
+            "cuota_visitante": 1.95,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "432451013",
-          "nombre": "Empate",
-          "cuota": 3.25
-        },
-        {
-          "selection_id": "432451015",
-          "nombre": "TayikistÃ¡n",
-          "cuota": 4.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204306570",
-    "partido": "Argentina v Uruguay",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113230000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "417839044",
-          "nombre": "Argentina",
-          "cuota": 1.55
+    {
+        "FI": "204627723",
+        "partido": "Ecuador v Bolivia",
+        "local": "Ecuador",
+        "visitante": "Bolivia",
+        "fecha": "20261117233000",
+        "resultado_partido": {
+            "cuota_local": 1.182,
+            "cuota_empate": 6.0,
+            "cuota_visitante": 15.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "417839046",
-          "nombre": "Draw",
-          "cuota": 4.0
-        },
-        {
-          "selection_id": "417839048",
-          "nombre": "Uruguay",
-          "cuota": 6.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204401894",
-    "partido": "Ecuador v Costa Rica",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114000000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "431981790",
-          "nombre": "Ecuador",
-          "cuota": 1.2
+    {
+        "FI": "204627767",
+        "partido": "Uruguay v República Dominicana",
+        "local": "Uruguay",
+        "visitante": "República Dominicana",
+        "fecha": "20261117233000",
+        "resultado_partido": {
+            "cuota_local": 1.091,
+            "cuota_empate": 8.5,
+            "cuota_visitante": 21.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "431981793",
-          "nombre": "Empate",
-          "cuota": 5.75
-        },
-        {
-          "selection_id": "431981795",
-          "nombre": "Costa Rica",
-          "cuota": 10.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204353278",
-    "partido": "Bermuda v St. Lucia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113190000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424748867",
-          "nombre": "Bermuda",
-          "cuota": 10.0
+    {
+        "FI": "203186591",
+        "partido": "Athletic Club v Espanyol",
+        "local": "Athletic Club",
+        "visitante": "Espanyol",
+        "fecha": "20261120200000",
+        "resultado_partido": {
+            "cuota_local": 1.45,
+            "cuota_empate": 4.1,
+            "cuota_visitante": 7.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424748874",
-          "nombre": "Empate",
-          "cuota": 6.0
-        },
-        {
-          "selection_id": "424748876",
-          "nombre": "St. Lucia",
-          "cuota": 1.25
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204401901",
-    "partido": "Peru v Bolivia",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114010000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Full Time Result",
-      "cuotas": [
-        {
-          "selection_id": "431982314",
-          "nombre": "Peru",
-          "cuota": 1.5
+    {
+        "FI": "203186313",
+        "partido": "Bayern München v Colonia",
+        "local": "Bayern München",
+        "visitante": "Colonia",
+        "fecha": "20261120193000",
+        "resultado_partido": {
+            "cuota_local": 1.071,
+            "cuota_empate": 11.0,
+            "cuota_visitante": 23.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "431982315",
-          "nombre": "Draw",
-          "cuota": 4.0
-        },
-        {
-          "selection_id": "431982316",
-          "nombre": "Bolivia",
-          "cuota": 5.5
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Double Chance",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204401903",
-    "partido": "JapÃ³n v Brasil",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114101500",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "431982354",
-          "nombre": "JapÃ³n",
-          "cuota": 3.7
+    {
+        "FI": "202804461",
+        "partido": "BK Hacken (F) v Man City (F)",
+        "local": "BK Hacken (F)",
+        "visitante": "Man City (F)",
+        "fecha": "20261118174500",
+        "resultado_partido": {
+            "cuota_local": 7.5,
+            "cuota_empate": 5.75,
+            "cuota_visitante": 1.3,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "431982358",
-          "nombre": "Empate",
-          "cuota": 3.6
-        },
-        {
-          "selection_id": "431982359",
-          "nombre": "Brasil",
-          "cuota": 1.9
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204352897",
-    "partido": "Saint Martin v El Salvador",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113230000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424662113",
-          "nombre": "Saint Martin",
-          "cuota": 11.0
+    {
+        "FI": "202804465",
+        "partido": "Real Madrid (F) v Inter de Milán (F)",
+        "local": "Real Madrid (F)",
+        "visitante": "Inter de Milán (F)",
+        "fecha": "20261118174500",
+        "resultado_partido": {
+            "cuota_local": 1.333,
+            "cuota_empate": 5.25,
+            "cuota_visitante": 7.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424662120",
-          "nombre": "Empate",
-          "cuota": 5.5
-        },
-        {
-          "selection_id": "424662121",
-          "nombre": "El Salvador",
-          "cuota": 1.25
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204402813",
-    "partido": "China TaipÃ©i v KirguistÃ¡n",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114120000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "432126383",
-          "nombre": "China TaipÃ©i",
-          "cuota": 9.0
+    {
+        "FI": "202804473",
+        "partido": "Chelsea (F) v Paris Saint Germain (F)",
+        "local": "Chelsea (F)",
+        "visitante": "Paris Saint Germain (F)",
+        "fecha": "20261118200000",
+        "resultado_partido": {
+            "cuota_local": 1.42,
+            "cuota_empate": 4.5,
+            "cuota_visitante": 6.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "432126396",
-          "nombre": "Empate",
-          "cuota": 6.5
-        },
-        {
-          "selection_id": "432126400",
-          "nombre": "KirguistÃ¡n",
-          "cuota": 1.2
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204353271",
-    "partido": "Puerto Rico v Dominica",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113190000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424748308",
-          "nombre": "Puerto Rico",
-          "cuota": 1.2
+    {
+        "FI": "202804475",
+        "partido": "Juventus (F) v OH Leuven (F)",
+        "local": "Juventus (F)",
+        "visitante": "OH Leuven (F)",
+        "fecha": "20261118200000",
+        "resultado_partido": {
+            "cuota_local": 1.333,
+            "cuota_empate": 5.0,
+            "cuota_visitante": 8.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424748313",
-          "nombre": "Empate",
-          "cuota": 6.25
-        },
-        {
-          "selection_id": "424748314",
-          "nombre": "Dominica",
-          "cuota": 12.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204459355",
-    "partido": "Jamaica v MÃ©xico",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261115010000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "439351988",
-          "nombre": "Jamaica",
-          "cuota": 5.75
+    {
+        "FI": "202804477",
+        "partido": "FK Austria Vienna (F) v Bayern München (F)",
+        "local": "FK Austria Vienna (F)",
+        "visitante": "Bayern München (F)",
+        "fecha": "20261119174500",
+        "resultado_partido": {
+            "cuota_local": 15.0,
+            "cuota_empate": 10.0,
+            "cuota_visitante": 1.1,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "439351989",
-          "nombre": "Empate",
-          "cuota": 4.1
-        },
-        {
-          "selection_id": "439351990",
-          "nombre": "MÃ©xico",
-          "cuota": 1.533
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204352894",
-    "partido": "Granada v San CristÃ³bal y Nieves",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113200000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "424661706",
-          "nombre": "Granada",
-          "cuota": 4.1
+    {
+        "FI": "202804479",
+        "partido": "Paris FC (F) v HB Koge (F)",
+        "local": "Paris FC (F)",
+        "visitante": "HB Koge (F)",
+        "fecha": "20261119174500",
+        "resultado_partido": {
+            "cuota_local": 1.667,
+            "cuota_empate": 4.2,
+            "cuota_visitante": 4.333,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "424661711",
-          "nombre": "Empate",
-          "cuota": 4.5
-        },
-        {
-          "selection_id": "424661712",
-          "nombre": "San CristÃ³bal y Nieves",
-          "cuota": 1.65
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204447534",
-    "partido": "Guatemala v CanadÃ¡",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114020000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "437763029",
-          "nombre": "Guatemala",
-          "cuota": 5.25
+    {
+        "FI": "202804481",
+        "partido": "Arsenal (F) v OL Lyonnes (F)",
+        "local": "Arsenal (F)",
+        "visitante": "OL Lyonnes (F)",
+        "fecha": "20261119200000",
+        "resultado_partido": {
+            "cuota_local": 2.7,
+            "cuota_empate": 4.0,
+            "cuota_visitante": 2.2,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "437763036",
-          "nombre": "Empate",
-          "cuota": 4.0
-        },
-        {
-          "selection_id": "437763039",
-          "nombre": "CanadÃ¡",
-          "cuota": 1.6
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204413918",
-    "partido": "HaitÃ­ v Estados Unidos",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114213000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "433626272",
-          "nombre": "HaitÃ­",
-          "cuota": 8.0
+    {
+        "FI": "202804490",
+        "partido": "Barcelona (F) v Servette FC Chenois (F)",
+        "local": "Barcelona (F)",
+        "visitante": "Servette FC Chenois (F)",
+        "fecha": "20261119200000",
+        "resultado_partido": {
+            "cuota_local": 1.012,
+            "cuota_empate": 23.0,
+            "cuota_visitante": 67.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "433626273",
-          "nombre": "Empate",
-          "cuota": 6.0
-        },
-        {
-          "selection_id": "433626275",
-          "nombre": "Estados Unidos",
-          "cuota": 1.3
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204492010",
-    "partido": "TurquÃ­a - Sub-21 v Chequia - Sub-21",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113160000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "443862869",
-          "nombre": "TurquÃ­a - Sub-21",
-          "cuota": 2.375
+    {
+        "FI": "202804492",
+        "partido": "Benfica (F) v Roma (F)",
+        "local": "Benfica (F)",
+        "visitante": "Roma (F)",
+        "fecha": "20261119200000",
+        "resultado_partido": {
+            "cuota_local": 1.95,
+            "cuota_empate": 3.9,
+            "cuota_visitante": 3.25,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "443862873",
-          "nombre": "Empate",
-          "cuota": 3.1
-        },
-        {
-          "selection_id": "443862874",
-          "nombre": "Chequia - Sub-21",
-          "cuota": 2.7
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "203186224",
-    "partido": "Mirassol v AtlÃ©tico Mineiro",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114213000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "257787751",
-          "nombre": "Mirassol",
-          "cuota": 1.95
+    {
+        "FI": "204625318",
+        "partido": "Cuba v Granada",
+        "local": "Cuba",
+        "visitante": "Granada",
+        "fecha": "20261116190000",
+        "resultado_partido": {
+            "cuota_local": 1.25,
+            "cuota_empate": 5.25,
+            "cuota_visitante": 8.5,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "257787757",
-          "nombre": "Empate",
-          "cuota": 3.6
-        },
-        {
-          "selection_id": "257787760",
-          "nombre": "AtlÃ©tico Mineiro",
-          "cuota": 3.8
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "203888824",
-    "partido": "Salamanca CF UDS v Celta de Vigo",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261113200000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "357868379",
-          "nombre": "Salamanca CF UDS",
-          "cuota": 10.0
+    {
+        "FI": "204625312",
+        "partido": "Guadeloupe v Bermuda",
+        "local": "Guadeloupe",
+        "visitante": "Bermuda",
+        "fecha": "20261116190000",
+        "resultado_partido": {
+            "cuota_local": 1.125,
+            "cuota_empate": 8.0,
+            "cuota_visitante": 15.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "357868380",
-          "nombre": "Empate",
-          "cuota": 5.5
-        },
-        {
-          "selection_id": "357868381",
-          "nombre": "Celta de Vigo",
-          "cuota": 1.27
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "202812380",
-    "partido": "QuerÃ©taro v Monterrey",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114230000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "204120691",
-          "nombre": "QuerÃ©taro",
-          "cuota": 3.6
+    {
+        "FI": "204625306",
+        "partido": "Guyana v Puerto Rico",
+        "local": "Guyana",
+        "visitante": "Puerto Rico",
+        "fecha": "20261116190000",
+        "resultado_partido": {
+            "cuota_local": 1.7,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 4.2,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "204120694",
-          "nombre": "Empate",
-          "cuota": 3.7
-        },
-        {
-          "selection_id": "204120696",
-          "nombre": "Monterrey",
-          "cuota": 2.0
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
-    }
-  },
-  {
-    "event_id": "204348372",
-    "partido": "Chapecoense v Vasco da Gama",
-    "deporte": "Fútbol",
-    "liga": null,
-    "fecha_inicio": "20261114233000",
-    "estado": "proximo",
-    "resultado_partido": {
-      "market_id": "40",
-      "market_type_id": "40",
-      "nombre": "Resultado final",
-      "cuotas": [
-        {
-          "selection_id": "423853586",
-          "nombre": "Chapecoense",
-          "cuota": 6.5
+    {
+        "FI": "204624601",
+        "partido": "Martinica v Aruba",
+        "local": "Martinica",
+        "visitante": "Aruba",
+        "fecha": "20261117000000",
+        "resultado_partido": {
+            "cuota_local": 1.182,
+            "cuota_empate": 5.75,
+            "cuota_visitante": 12.0,
+            "estado": "Disponible"
         },
-        {
-          "selection_id": "423853592",
-          "nombre": "Empate",
-          "cuota": 4.75
-        },
-        {
-          "selection_id": "423853594",
-          "nombre": "Vasco da Gama",
-          "cuota": 1.45
-        }
-      ]
+        "doble_oportunidad": []
     },
-    "doble_oportunidad": {
-      "market_id": "10114",
-      "market_type_id": "10114",
-      "nombre": "Doble oportunidad",
-      "cuotas": []
+    {
+        "FI": "204625320",
+        "partido": "Trinidad y Tobago v Antigua y Barbuda",
+        "local": "Trinidad y Tobago",
+        "visitante": "Antigua y Barbuda",
+        "fecha": "20261117000000",
+        "resultado_partido": {
+            "cuota_local": 1.182,
+            "cuota_empate": 7.0,
+            "cuota_visitante": 9.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204618032",
+        "partido": "Canadá v Guatemala",
+        "local": "Canadá",
+        "visitante": "Guatemala",
+        "fecha": "20261117010000",
+        "resultado_partido": {
+            "cuota_local": 1.143,
+            "cuota_empate": 8.0,
+            "cuota_visitante": 11.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204618038",
+        "partido": "Estados Unidos v Haití",
+        "local": "Estados Unidos",
+        "visitante": "Haití",
+        "fecha": "20261118000000",
+        "resultado_partido": {
+            "cuota_local": 1.083,
+            "cuota_empate": 10.0,
+            "cuota_visitante": 21.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204675402",
+        "partido": "Guayana Francesa v San Vicente y las Granadinas",
+        "local": "Guayana Francesa",
+        "visitante": "San Vicente y las Granadinas",
+        "fecha": "20261118000000",
+        "resultado_partido": {
+            "cuota_local": 3.0,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 2.15,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204618042",
+        "partido": "México v Jamaica",
+        "local": "México",
+        "visitante": "Jamaica",
+        "fecha": "20261118023000",
+        "resultado_partido": {
+            "cuota_local": 1.143,
+            "cuota_empate": 6.5,
+            "cuota_visitante": 15.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204625519",
+        "partido": "Grecia - Sub-21 v Islandia - Sub-21",
+        "local": "Grecia - Sub-21",
+        "visitante": "Islandia - Sub-21",
+        "fecha": "20261116170000",
+        "resultado_partido": {
+            "cuota_local": 1.727,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 4.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186203",
+        "partido": "Coritiba v Santos",
+        "local": "Coritiba",
+        "visitante": "Santos",
+        "fecha": "20261118223000",
+        "resultado_partido": {
+            "cuota_local": 3.4,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 2.1,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186226",
+        "partido": "Remo v Chapecoense",
+        "local": "Remo",
+        "visitante": "Chapecoense",
+        "fecha": "20261118230000",
+        "resultado_partido": {
+            "cuota_local": 1.65,
+            "cuota_empate": 3.9,
+            "cuota_visitante": 5.25,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186205",
+        "partido": "Cruzeiro v Palmeiras",
+        "local": "Cruzeiro",
+        "visitante": "Palmeiras",
+        "fecha": "20261118233000",
+        "resultado_partido": {
+            "cuota_local": 2.75,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 2.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186207",
+        "partido": "Flamengo v Athletico Paranaense",
+        "local": "Flamengo",
+        "visitante": "Athletico Paranaense",
+        "fecha": "20261118233000",
+        "resultado_partido": {
+            "cuota_local": 1.25,
+            "cuota_empate": 6.25,
+            "cuota_visitante": 11.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186199",
+        "partido": "Corinthians v Botafogo",
+        "local": "Corinthians",
+        "visitante": "Botafogo",
+        "fecha": "20261119003000",
+        "resultado_partido": {
+            "cuota_local": 1.8,
+            "cuota_empate": 3.6,
+            "cuota_visitante": 4.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186218",
+        "partido": "Grêmio v Bahia",
+        "local": "Grêmio",
+        "visitante": "Bahia",
+        "fecha": "20261119003000",
+        "resultado_partido": {
+            "cuota_local": 2.25,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 3.1,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186231",
+        "partido": "Vasco da Gama v Internacional",
+        "local": "Vasco da Gama",
+        "visitante": "Internacional",
+        "fecha": "20261119223000",
+        "resultado_partido": {
+            "cuota_local": 1.667,
+            "cuota_empate": 4.0,
+            "cuota_visitante": 5.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186233",
+        "partido": "Vitória v Bragantiño",
+        "local": "Vitória",
+        "visitante": "Bragantiño",
+        "fecha": "20261119223000",
+        "resultado_partido": {
+            "cuota_local": 2.7,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 2.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "203186229",
+        "partido": "São Paulo v Fluminense",
+        "local": "São Paulo",
+        "visitante": "Fluminense",
+        "fecha": "20261120003000",
+        "resultado_partido": {
+            "cuota_local": 2.375,
+            "cuota_empate": 3.2,
+            "cuota_visitante": 3.1,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
+    },
+    {
+        "FI": "204672449",
+        "partido": "Alcoyano v Mallorca",
+        "local": "Alcoyano",
+        "visitante": "Mallorca",
+        "fecha": "20261118190000",
+        "resultado_partido": {
+            "cuota_local": 6.5,
+            "cuota_empate": 4.0,
+            "cuota_visitante": 1.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": []
     }
-  }
 ]
