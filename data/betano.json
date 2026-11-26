@@ -1,0 +1,1524 @@
+[
+  {
+    "event_id": "95566179",
+    "partido": "Boca Juniors vs Independiente Rivadavia",
+    "equipos": {
+      "local": "Boca Juniors",
+      "visitante": "Independiente Rivadavia"
+    },
+    "liga": "Argentina - Liga Profesional",
+    "fecha_hora_texto": "25/11 19:00",
+    "fecha_inicio": "2026-11-25T19:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/boca-juniors-independiente-rivadavia/95566179/",
+    "resultado_partido": [
+      {
+        "selection_id": "10812549433",
+        "nombre": "1",
+        "cuota": 1.47
+      },
+      {
+        "selection_id": "10812549434",
+        "nombre": "X",
+        "cuota": 4.2
+      },
+      {
+        "selection_id": "10812549435",
+        "nombre": "2",
+        "cuota": 7.4
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10812549433",
+        "nombre": "",
+        "cuota": 1.47
+      },
+      {
+        "selection_id": "10812549434",
+        "nombre": "",
+        "cuota": 4.2
+      },
+      {
+        "selection_id": "10812549435",
+        "nombre": "",
+        "cuota": 7.4
+      },
+      {
+        "selection_id": "10812580893",
+        "nombre": "",
+        "cuota": 2.05
+      },
+      {
+        "selection_id": "10812580894",
+        "nombre": "",
+        "cuota": 1.78
+      },
+      {
+        "selection_id": "10812549460",
+        "nombre": "",
+        "cuota": 2.22
+      },
+      {
+        "selection_id": "10812549461",
+        "nombre": "",
+        "cuota": 1.62
+      }
+    ]
+  },
+  {
+    "event_id": "91652096",
+    "partido": "Juventus FC vs AC Omonia Nicosia",
+    "equipos": {
+      "local": "Juventus FC",
+      "visitante": "AC Omonia Nicosia"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/juventus-fc-ac-omonia-nicosia/91652096/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900206886",
+        "nombre": "1",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10900206887",
+        "nombre": "X",
+        "cuota": 7.7
+      },
+      {
+        "selection_id": "10900206888",
+        "nombre": "2",
+        "cuota": 17.5
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309296203",
+        "nombre": "1X",
+        "cuota": 1.04
+      },
+      {
+        "selection_id": "10309296205",
+        "nombre": "12",
+        "cuota": 1.1
+      },
+      {
+        "selection_id": "10309296204",
+        "nombre": "2X",
+        "cuota": 5.1
+      }
+    ]
+  },
+  {
+    "event_id": "91652647",
+    "partido": "Brighton & Hove Albion vs Universitatea Craiova",
+    "equipos": {
+      "local": "Brighton & Hove Albion",
+      "visitante": "Universitatea Craiova"
+    },
+    "liga": "UEFA Conference League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/brighton-hove-albion-universitatea-craiova/91652647/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900203734",
+        "nombre": "1",
+        "cuota": 1.14
+      },
+      {
+        "selection_id": "10900203735",
+        "nombre": "X",
+        "cuota": 9.0
+      },
+      {
+        "selection_id": "10900203736",
+        "nombre": "2",
+        "cuota": 27.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309429793",
+        "nombre": "1X",
+        "cuota": 1.02
+      },
+      {
+        "selection_id": "10309429795",
+        "nombre": "12",
+        "cuota": 1.07
+      },
+      {
+        "selection_id": "10309429794",
+        "nombre": "2X",
+        "cuota": 6.5
+      }
+    ]
+  },
+  {
+    "event_id": "91652070",
+    "partido": "Besiktas JK vs Hapoel Beer Sheva",
+    "equipos": {
+      "local": "Besiktas JK",
+      "visitante": "Hapoel Beer Sheva"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/besiktas-jk-hapoel-beer-sheva/91652070/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900202133",
+        "nombre": "1",
+        "cuota": 1.27
+      },
+      {
+        "selection_id": "10900202134",
+        "nombre": "X",
+        "cuota": 6.5
+      },
+      {
+        "selection_id": "10900202135",
+        "nombre": "2",
+        "cuota": 11.75
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309288510",
+        "nombre": "1X",
+        "cuota": 1.07
+      },
+      {
+        "selection_id": "10309288512",
+        "nombre": "12",
+        "cuota": 1.12
+      },
+      {
+        "selection_id": "10309288511",
+        "nombre": "2X",
+        "cuota": 4.05
+      }
+    ]
+  },
+  {
+    "event_id": "91652073",
+    "partido": "Olympique Lyonnais vs Lillestrom SK",
+    "equipos": {
+      "local": "Olympique Lyonnais",
+      "visitante": "Lillestrom SK"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/olympique-lyonnais-lillestrom-sk/91652073/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900206991",
+        "nombre": "1",
+        "cuota": 1.22
+      },
+      {
+        "selection_id": "10900206992",
+        "nombre": "X",
+        "cuota": 7.6
+      },
+      {
+        "selection_id": "10900206993",
+        "nombre": "2",
+        "cuota": 14.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309290988",
+        "nombre": "1X",
+        "cuota": 1.05
+      },
+      {
+        "selection_id": "10309290990",
+        "nombre": "12",
+        "cuota": 1.1
+      },
+      {
+        "selection_id": "10309290989",
+        "nombre": "2X",
+        "cuota": 4.75
+      }
+    ]
+  },
+  {
+    "event_id": "91652679",
+    "partido": "AFC Ajax vs FC Thun",
+    "equipos": {
+      "local": "AFC Ajax",
+      "visitante": "FC Thun"
+    },
+    "liga": "UEFA Conference League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/afc-ajax-fc-thun/91652679/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900204696",
+        "nombre": "1",
+        "cuota": 1.2
+      },
+      {
+        "selection_id": "10900204697",
+        "nombre": "X",
+        "cuota": 8.0
+      },
+      {
+        "selection_id": "10900204698",
+        "nombre": "2",
+        "cuota": 15.5
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309443368",
+        "nombre": "1X",
+        "cuota": 1.05
+      },
+      {
+        "selection_id": "10309443370",
+        "nombre": "12",
+        "cuota": 1.09
+      },
+      {
+        "selection_id": "10309443369",
+        "nombre": "2X",
+        "cuota": 5.1
+      }
+    ]
+  },
+  {
+    "event_id": "91652074",
+    "partido": "Olympique Marseille vs PFC Levski Sofia",
+    "equipos": {
+      "local": "Olympique Marseille",
+      "visitante": "PFC Levski Sofia"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/olympique-marseille-pfc-levski-sofia/91652074/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900203383",
+        "nombre": "1",
+        "cuota": 1.38
+      },
+      {
+        "selection_id": "10900203384",
+        "nombre": "X",
+        "cuota": 5.4
+      },
+      {
+        "selection_id": "10900203385",
+        "nombre": "2",
+        "cuota": 8.75
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309291776",
+        "nombre": "1X",
+        "cuota": 1.1
+      },
+      {
+        "selection_id": "10309291778",
+        "nombre": "12",
+        "cuota": 1.16
+      },
+      {
+        "selection_id": "10309291777",
+        "nombre": "2X",
+        "cuota": 3.2
+      }
+    ]
+  },
+  {
+    "event_id": "95411005",
+    "partido": "Clube Atletico MG vs Corinthians SP",
+    "equipos": {
+      "local": "Clube Atletico MG",
+      "visitante": "Corinthians SP"
+    },
+    "liga": "Brasil - Brasileirao - Serie A",
+    "fecha_hora_texto": "25/11 18:00",
+    "fecha_inicio": "2026-11-25T18:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/clube-atletico-mg-corinthians-sp/95411005/",
+    "resultado_partido": [
+      {
+        "selection_id": "10792932694",
+        "nombre": "1",
+        "cuota": 2.65
+      },
+      {
+        "selection_id": "10792932695",
+        "nombre": "X",
+        "cuota": 3.35
+      },
+      {
+        "selection_id": "10792932696",
+        "nombre": "2",
+        "cuota": 2.7
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10792932694",
+        "nombre": "",
+        "cuota": 2.65
+      },
+      {
+        "selection_id": "10792932695",
+        "nombre": "",
+        "cuota": 3.35
+      },
+      {
+        "selection_id": "10792932696",
+        "nombre": "",
+        "cuota": 2.7
+      },
+      {
+        "selection_id": "10858567888",
+        "nombre": "",
+        "cuota": 2.07
+      },
+      {
+        "selection_id": "10858567889",
+        "nombre": "",
+        "cuota": 1.75
+      },
+      {
+        "selection_id": "10792932721",
+        "nombre": "",
+        "cuota": 1.78
+      },
+      {
+        "selection_id": "10792932722",
+        "nombre": "",
+        "cuota": 1.98
+      }
+    ]
+  },
+  {
+    "event_id": "91652102",
+    "partido": "Union Saint-Gilloise vs Lech Poznan",
+    "equipos": {
+      "local": "Union Saint-Gilloise",
+      "visitante": "Lech Poznan"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/union-saint-gilloise-lech-poznan/91652102/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900203250",
+        "nombre": "1",
+        "cuota": 1.38
+      },
+      {
+        "selection_id": "10900203251",
+        "nombre": "X",
+        "cuota": 5.7
+      },
+      {
+        "selection_id": "10900203252",
+        "nombre": "2",
+        "cuota": 8.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309301436",
+        "nombre": "1X",
+        "cuota": 1.11
+      },
+      {
+        "selection_id": "10309301438",
+        "nombre": "12",
+        "cuota": 1.15
+      },
+      {
+        "selection_id": "10309301437",
+        "nombre": "2X",
+        "cuota": 3.2
+      }
+    ]
+  },
+  {
+    "event_id": "95845964",
+    "partido": "Atletico Nacional vs Independiente Medellín",
+    "equipos": {
+      "local": "Atletico Nacional",
+      "visitante": "Independiente Medellín"
+    },
+    "liga": "Colombia - Categoría Primera A",
+    "fecha_hora_texto": "25/11 20:30",
+    "fecha_inicio": "2026-11-25T20:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/atletico-nacional-independiente-medellin/95845964/",
+    "resultado_partido": [
+      {
+        "selection_id": "10848433390",
+        "nombre": "1",
+        "cuota": 1.82
+      },
+      {
+        "selection_id": "10848433391",
+        "nombre": "X",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10848433392",
+        "nombre": "2",
+        "cuota": 4.35
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10848433404",
+        "nombre": "1X",
+        "cuota": 1.23
+      },
+      {
+        "selection_id": "10848433406",
+        "nombre": "12",
+        "cuota": 1.29
+      },
+      {
+        "selection_id": "10848433405",
+        "nombre": "2X",
+        "cuota": 2.02
+      }
+    ]
+  },
+  {
+    "event_id": "91652072",
+    "partido": "FC Red Bull Salzburg vs FC Ararat-Armenia",
+    "equipos": {
+      "local": "FC Red Bull Salzburg",
+      "visitante": "FC Ararat-Armenia"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/fc-red-bull-salzburg-fc-ararat-armenia/91652072/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900202381",
+        "nombre": "1",
+        "cuota": 1.17
+      },
+      {
+        "selection_id": "10900202382",
+        "nombre": "X",
+        "cuota": 8.5
+      },
+      {
+        "selection_id": "10900202383",
+        "nombre": "2",
+        "cuota": 18.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309290115",
+        "nombre": "1X",
+        "cuota": 1.04
+      },
+      {
+        "selection_id": "10309290117",
+        "nombre": "12",
+        "cuota": 1.08
+      },
+      {
+        "selection_id": "10309290116",
+        "nombre": "2X",
+        "cuota": 5.5
+      }
+    ]
+  },
+  {
+    "event_id": "91652071",
+    "partido": "FC Viktoria Plzen vs SL Benfica",
+    "equipos": {
+      "local": "FC Viktoria Plzen",
+      "visitante": "SL Benfica"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/fc-viktoria-plzen-sl-benfica/91652071/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900203599",
+        "nombre": "1",
+        "cuota": 6.0
+      },
+      {
+        "selection_id": "10900203600",
+        "nombre": "X",
+        "cuota": 5.1
+      },
+      {
+        "selection_id": "10900203601",
+        "nombre": "2",
+        "cuota": 1.52
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309289342",
+        "nombre": "1X",
+        "cuota": 2.67
+      },
+      {
+        "selection_id": "10309289344",
+        "nombre": "12",
+        "cuota": 1.18
+      },
+      {
+        "selection_id": "10309289343",
+        "nombre": "2X",
+        "cuota": 1.16
+      }
+    ]
+  },
+  {
+    "event_id": "91652069",
+    "partido": "Ferencvarosi TC vs NK Celje",
+    "equipos": {
+      "local": "Ferencvarosi TC",
+      "visitante": "NK Celje"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/ferencvarosi-tc-nk-celje/91652069/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900213332",
+        "nombre": "1",
+        "cuota": 1.4
+      },
+      {
+        "selection_id": "10900213333",
+        "nombre": "X",
+        "cuota": 5.4
+      },
+      {
+        "selection_id": "10900213334",
+        "nombre": "2",
+        "cuota": 8.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309287724",
+        "nombre": "1X",
+        "cuota": 1.11
+      },
+      {
+        "selection_id": "10309287726",
+        "nombre": "12",
+        "cuota": 1.16
+      },
+      {
+        "selection_id": "10309287725",
+        "nombre": "2X",
+        "cuota": 3.15
+      }
+    ]
+  },
+  {
+    "event_id": "91652106",
+    "partido": "Sunderland vs Jagiellonia Bialystok",
+    "equipos": {
+      "local": "Sunderland",
+      "visitante": "Jagiellonia Bialystok"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/sunderland-jagiellonia-bialystok/91652106/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900206737",
+        "nombre": "1",
+        "cuota": 1.27
+      },
+      {
+        "selection_id": "10900206738",
+        "nombre": "X",
+        "cuota": 6.2
+      },
+      {
+        "selection_id": "10900206739",
+        "nombre": "2",
+        "cuota": 13.5
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309304825",
+        "nombre": "1X",
+        "cuota": 1.06
+      },
+      {
+        "selection_id": "10309304827",
+        "nombre": "12",
+        "cuota": 1.13
+      },
+      {
+        "selection_id": "10309304826",
+        "nombre": "2X",
+        "cuota": 4.05
+      }
+    ]
+  },
+  {
+    "event_id": "96155861",
+    "partido": "Deportivo Toluca FC vs Atlas FC",
+    "equipos": {
+      "local": "Deportivo Toluca FC",
+      "visitante": "Atlas FC"
+    },
+    "liga": "México - Liga MX",
+    "fecha_hora_texto": "25/11 20:00",
+    "fecha_inicio": "2026-11-25T20:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/deportivo-toluca-fc-atlas-fc/96155861/",
+    "resultado_partido": [
+      {
+        "selection_id": "10888949288",
+        "nombre": "1",
+        "cuota": 1.45
+      },
+      {
+        "selection_id": "10888949289",
+        "nombre": "X",
+        "cuota": 4.7
+      },
+      {
+        "selection_id": "10888949290",
+        "nombre": "2",
+        "cuota": 6.3
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10888949288",
+        "nombre": "",
+        "cuota": 1.45
+      },
+      {
+        "selection_id": "10888949289",
+        "nombre": "",
+        "cuota": 4.7
+      },
+      {
+        "selection_id": "10888949290",
+        "nombre": "",
+        "cuota": 6.3
+      },
+      {
+        "selection_id": "10889194209",
+        "nombre": "",
+        "cuota": 2.3
+      },
+      {
+        "selection_id": "10889194210",
+        "nombre": "",
+        "cuota": 1.62
+      },
+      {
+        "selection_id": "10888949315",
+        "nombre": "",
+        "cuota": 1.67
+      },
+      {
+        "selection_id": "10888949316",
+        "nombre": "",
+        "cuota": 2.1
+      }
+    ]
+  },
+  {
+    "event_id": "91652675",
+    "partido": "SC Braga vs Kuopio PS",
+    "equipos": {
+      "local": "SC Braga",
+      "visitante": "Kuopio PS"
+    },
+    "liga": "UEFA Conference League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/sc-braga-kuopio-ps/91652675/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900216194",
+        "nombre": "1",
+        "cuota": 1.15
+      },
+      {
+        "selection_id": "10900216195",
+        "nombre": "X",
+        "cuota": 9.0
+      },
+      {
+        "selection_id": "10900216196",
+        "nombre": "2",
+        "cuota": 22.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309441750",
+        "nombre": "1X",
+        "cuota": 1.03
+      },
+      {
+        "selection_id": "10309441752",
+        "nombre": "12",
+        "cuota": 1.08
+      },
+      {
+        "selection_id": "10309441751",
+        "nombre": "2X",
+        "cuota": 6.1
+      }
+    ]
+  },
+  {
+    "event_id": "91652098",
+    "partido": "RC Celta de Vigo vs AFC Bournemouth",
+    "equipos": {
+      "local": "RC Celta de Vigo",
+      "visitante": "AFC Bournemouth"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/rc-celta-de-vigo-afc-bournemouth/91652098/",
+    "resultado_partido": [
+      {
+        "selection_id": "10309297916",
+        "nombre": "1",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10309297917",
+        "nombre": "X",
+        "cuota": 3.5
+      },
+      {
+        "selection_id": "10309297918",
+        "nombre": "2",
+        "cuota": 2.1
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309297932",
+        "nombre": "1X",
+        "cuota": 1.75
+      },
+      {
+        "selection_id": "10309297934",
+        "nombre": "12",
+        "cuota": 1.29
+      },
+      {
+        "selection_id": "10309297933",
+        "nombre": "2X",
+        "cuota": 1.33
+      }
+    ]
+  },
+  {
+    "event_id": "91652101",
+    "partido": "TSG 1899 Hoffenheim vs SK Sturm Graz",
+    "equipos": {
+      "local": "TSG 1899 Hoffenheim",
+      "visitante": "SK Sturm Graz"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 15:00",
+    "fecha_inicio": "2026-11-26T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/tsg-1899-hoffenheim-sk-sturm-graz/91652101/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900206299",
+        "nombre": "1",
+        "cuota": 1.36
+      },
+      {
+        "selection_id": "10900206300",
+        "nombre": "X",
+        "cuota": 5.5
+      },
+      {
+        "selection_id": "10900206301",
+        "nombre": "2",
+        "cuota": 9.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309300646",
+        "nombre": "1X",
+        "cuota": 1.09
+      },
+      {
+        "selection_id": "10309300648",
+        "nombre": "12",
+        "cuota": 1.16
+      },
+      {
+        "selection_id": "10309300647",
+        "nombre": "2X",
+        "cuota": 3.3
+      }
+    ]
+  },
+  {
+    "event_id": "91652097",
+    "partido": "GNK Dinamo Zagreb vs Bayer 04 Leverkusen",
+    "equipos": {
+      "local": "GNK Dinamo Zagreb",
+      "visitante": "Bayer 04 Leverkusen"
+    },
+    "liga": "UEFA Europa League",
+    "fecha_hora_texto": "26/11 12:45",
+    "fecha_inicio": "2026-11-26T12:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/gnk-dinamo-zagreb-bayer-04-leverkusen/91652097/",
+    "resultado_partido": [
+      {
+        "selection_id": "10900202521",
+        "nombre": "1",
+        "cuota": 4.5
+      },
+      {
+        "selection_id": "10900202522",
+        "nombre": "X",
+        "cuota": 4.55
+      },
+      {
+        "selection_id": "10900202523",
+        "nombre": "2",
+        "cuota": 1.72
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10309297159",
+        "nombre": "1X",
+        "cuota": 2.2
+      },
+      {
+        "selection_id": "10309297161",
+        "nombre": "12",
+        "cuota": 1.21
+      },
+      {
+        "selection_id": "10309297160",
+        "nombre": "2X",
+        "cuota": 1.24
+      }
+    ]
+  },
+  {
+    "event_id": "95845965",
+    "partido": "Independiente Santa Fe vs Once Calda",
+    "equipos": {
+      "local": "Independiente Santa Fe",
+      "visitante": "Once Caldas"
+    },
+    "liga": "Colombia - Categoría Primera A",
+    "fecha_hora_texto": "25/11 18:20",
+    "fecha_inicio": "2026-11-25T18:20:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/independiente-santa-fe-once-caldas/95845965/",
+    "resultado_partido": [
+      {
+        "selection_id": "10848434111",
+        "nombre": "1",
+        "cuota": 2.25
+      },
+      {
+        "selection_id": "10848434112",
+        "nombre": "X",
+        "cuota": 3.0
+      },
+      {
+        "selection_id": "10848434113",
+        "nombre": "2",
+        "cuota": 3.4
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10848434111",
+        "nombre": "",
+        "cuota": 2.25
+      },
+      {
+        "selection_id": "10848434112",
+        "nombre": "",
+        "cuota": 3.0
+      },
+      {
+        "selection_id": "10848434113",
+        "nombre": "",
+        "cuota": 3.4
+      },
+      {
+        "selection_id": "10878496095",
+        "nombre": "",
+        "cuota": 1.5
+      },
+      {
+        "selection_id": "10878496096",
+        "nombre": "",
+        "cuota": 2.45
+      },
+      {
+        "selection_id": "10848434136",
+        "nombre": "",
+        "cuota": 2.07
+      },
+      {
+        "selection_id": "10848434137",
+        "nombre": "",
+        "cuota": 1.67
+      }
+    ]
+  },
+  {
+    "event_id": "96201086",
+    "partido": "Serra Branca EC PB vs Campinense PB",
+    "equipos": {
+      "local": "Serra Branca EC PB",
+      "visitante": "Campinense PB"
+    },
+    "liga": "Brasil - Copa Paraiba",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/serra-branca-ec-pb-campinense-pb/96201086/",
+    "resultado_partido": [
+      {
+        "selection_id": "10894555460",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10894555461",
+        "nombre": "",
+        "cuota": 3.15
+      },
+      {
+        "selection_id": "10894555462",
+        "nombre": "",
+        "cuota": 3.05
+      },
+      {
+        "selection_id": "10900135884",
+        "nombre": "",
+        "cuota": 2.1
+      },
+      {
+        "selection_id": "10900135885",
+        "nombre": "",
+        "cuota": 1.6
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10894555460",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10894555461",
+        "nombre": "",
+        "cuota": 3.15
+      },
+      {
+        "selection_id": "10894555462",
+        "nombre": "",
+        "cuota": 3.05
+      },
+      {
+        "selection_id": "10900135884",
+        "nombre": "",
+        "cuota": 2.1
+      },
+      {
+        "selection_id": "10900135885",
+        "nombre": "",
+        "cuota": 1.6
+      }
+    ]
+  },
+  {
+    "event_id": "96183690",
+    "partido": "Universidad de El Salvador vs CD Olimpico Litoral",
+    "equipos": {
+      "local": "Universidad de El Salvador",
+      "visitante": "CD Olimpico Litoral"
+    },
+    "liga": "El Salvador - Segunda División",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/universidad-de-el-salvador-cd-olimpico-litoral/96183690/",
+    "resultado_partido": [
+      {
+        "selection_id": "10892441639",
+        "nombre": "",
+        "cuota": 2.32
+      },
+      {
+        "selection_id": "10892441640",
+        "nombre": "",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10892441641",
+        "nombre": "",
+        "cuota": 2.57
+      },
+      {
+        "selection_id": "10898541166",
+        "nombre": "",
+        "cuota": 1.6
+      },
+      {
+        "selection_id": "10898541167",
+        "nombre": "",
+        "cuota": 2.1
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10892441639",
+        "nombre": "",
+        "cuota": 2.32
+      },
+      {
+        "selection_id": "10892441640",
+        "nombre": "",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10892441641",
+        "nombre": "",
+        "cuota": 2.57
+      },
+      {
+        "selection_id": "10898541166",
+        "nombre": "",
+        "cuota": 1.6
+      },
+      {
+        "selection_id": "10898541167",
+        "nombre": "",
+        "cuota": 2.1
+      }
+    ]
+  },
+  {
+    "event_id": "96218206",
+    "partido": "Queretaro FC Sub-19 vs CF Tigres UANL Sub-19",
+    "equipos": {
+      "local": "Queretaro FC Sub-19",
+      "visitante": "CF Tigres UANL Sub-19"
+    },
+    "liga": "México - Liga MX Sub-19",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/queretaro-fc-sub-19-cf-tigres-uanl-sub-19/96218206/",
+    "resultado_partido": [
+      {
+        "selection_id": "10896980208",
+        "nombre": "",
+        "cuota": 2.77
+      },
+      {
+        "selection_id": "10896980209",
+        "nombre": "",
+        "cuota": 3.55
+      },
+      {
+        "selection_id": "10896980210",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10901752853",
+        "nombre": "",
+        "cuota": 1.57
+      },
+      {
+        "selection_id": "10901752854",
+        "nombre": "",
+        "cuota": 2.18
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10896980208",
+        "nombre": "",
+        "cuota": 2.77
+      },
+      {
+        "selection_id": "10896980209",
+        "nombre": "",
+        "cuota": 3.55
+      },
+      {
+        "selection_id": "10896980210",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10901752853",
+        "nombre": "",
+        "cuota": 1.57
+      },
+      {
+        "selection_id": "10901752854",
+        "nombre": "",
+        "cuota": 2.18
+      }
+    ]
+  },
+  {
+    "event_id": "96215554",
+    "partido": "Club Real Potosi vs Always Ready",
+    "equipos": {
+      "local": "Club Real Potosi",
+      "visitante": "Always Ready"
+    },
+    "liga": "Bolivia - Copa Division Profesional",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/club-real-potosi-always-ready/96215554/",
+    "resultado_partido": [
+      {
+        "selection_id": "10896632223",
+        "nombre": "",
+        "cuota": 2.25
+      },
+      {
+        "selection_id": "10896632224",
+        "nombre": "",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10896632225",
+        "nombre": "",
+        "cuota": 2.85
+      },
+      {
+        "selection_id": "10896645991",
+        "nombre": "",
+        "cuota": 1.6
+      },
+      {
+        "selection_id": "10896645992",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10896632287",
+        "nombre": "",
+        "cuota": 1.5
+      },
+      {
+        "selection_id": "10896632288",
+        "nombre": "",
+        "cuota": 2.37
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10896632223",
+        "nombre": "",
+        "cuota": 2.25
+      },
+      {
+        "selection_id": "10896632224",
+        "nombre": "",
+        "cuota": 3.45
+      },
+      {
+        "selection_id": "10896632225",
+        "nombre": "",
+        "cuota": 2.85
+      },
+      {
+        "selection_id": "10896645991",
+        "nombre": "",
+        "cuota": 1.6
+      },
+      {
+        "selection_id": "10896645992",
+        "nombre": "",
+        "cuota": 2.15
+      },
+      {
+        "selection_id": "10896632287",
+        "nombre": "",
+        "cuota": 1.5
+      },
+      {
+        "selection_id": "10896632288",
+        "nombre": "",
+        "cuota": 2.37
+      }
+    ]
+  },
+  {
+    "event_id": "96121128",
+    "partido": "Barcelona SC vs Independiente del Valle",
+    "equipos": {
+      "local": "Barcelona SC",
+      "visitante": "Independiente del Valle"
+    },
+    "liga": "Ecuador - Liga Pro Serie A",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/barcelona-sc-independiente-del-valle/96121128/",
+    "resultado_partido": [
+      {
+        "selection_id": "10884595436",
+        "nombre": "",
+        "cuota": 2.82
+      },
+      {
+        "selection_id": "10884595437",
+        "nombre": "",
+        "cuota": 3.3
+      },
+      {
+        "selection_id": "10884595438",
+        "nombre": "",
+        "cuota": 2.45
+      },
+      {
+        "selection_id": "10884596989",
+        "nombre": "",
+        "cuota": 2.05
+      },
+      {
+        "selection_id": "10884596990",
+        "nombre": "",
+        "cuota": 1.72
+      },
+      {
+        "selection_id": "10884595461",
+        "nombre": "",
+        "cuota": 1.8
+      },
+      {
+        "selection_id": "10884595462",
+        "nombre": "",
+        "cuota": 1.91
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10884595436",
+        "nombre": "",
+        "cuota": 2.82
+      },
+      {
+        "selection_id": "10884595437",
+        "nombre": "",
+        "cuota": 3.3
+      },
+      {
+        "selection_id": "10884595438",
+        "nombre": "",
+        "cuota": 2.45
+      },
+      {
+        "selection_id": "10884596989",
+        "nombre": "",
+        "cuota": 2.05
+      },
+      {
+        "selection_id": "10884596990",
+        "nombre": "",
+        "cuota": 1.72
+      },
+      {
+        "selection_id": "10884595461",
+        "nombre": "",
+        "cuota": 1.8
+      },
+      {
+        "selection_id": "10884595462",
+        "nombre": "",
+        "cuota": 1.91
+      }
+    ]
+  },
+  {
+    "event_id": "96202003",
+    "partido": "Botafogo RJ (F) Sub-20 vs SC Internacional (F) Sub-20",
+    "equipos": {
+      "local": "Botafogo RJ (F) Sub-20",
+      "visitante": "SC Internacional (F) Sub-20"
+    },
+    "liga": "Brasil - Ladies Cup (F) Sub-20",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/botafogo-rj-f-sub-20-sc-internacional-f-sub-20/96202003/",
+    "resultado_partido": [
+      {
+        "selection_id": "10894675107",
+        "nombre": "",
+        "cuota": 2.62
+      },
+      {
+        "selection_id": "10894675108",
+        "nombre": "",
+        "cuota": 3.35
+      },
+      {
+        "selection_id": "10894675109",
+        "nombre": "",
+        "cuota": 2.32
+      },
+      {
+        "selection_id": "10900135268",
+        "nombre": "",
+        "cuota": 2.02
+      },
+      {
+        "selection_id": "10900135269",
+        "nombre": "",
+        "cuota": 1.65
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10894675107",
+        "nombre": "",
+        "cuota": 2.62
+      },
+      {
+        "selection_id": "10894675108",
+        "nombre": "",
+        "cuota": 3.35
+      },
+      {
+        "selection_id": "10894675109",
+        "nombre": "",
+        "cuota": 2.32
+      },
+      {
+        "selection_id": "10900135268",
+        "nombre": "",
+        "cuota": 2.02
+      },
+      {
+        "selection_id": "10900135269",
+        "nombre": "",
+        "cuota": 1.65
+      }
+    ]
+  },
+  {
+    "event_id": "96183058",
+    "partido": "CD Platense Zacatecoluca vs CD FAS",
+    "equipos": {
+      "local": "CD Platense Zacatecoluca",
+      "visitante": "CD FAS"
+    },
+    "liga": "El Salvador - Primera División",
+    "fecha_hora_texto": "",
+    "fecha_inicio": null,
+    "url": "https://www.betano.pe/cuotas-de-partido/cd-platense-zacatecoluca-cd-fas/96183058/",
+    "resultado_partido": [
+      {
+        "selection_id": "10892352487",
+        "nombre": "",
+        "cuota": 3.85
+      },
+      {
+        "selection_id": "10892352488",
+        "nombre": "",
+        "cuota": 3.2
+      },
+      {
+        "selection_id": "10892352489",
+        "nombre": "",
+        "cuota": 1.93
+      },
+      {
+        "selection_id": "10896194725",
+        "nombre": "",
+        "cuota": 2.05
+      },
+      {
+        "selection_id": "10896194726",
+        "nombre": "",
+        "cuota": 1.67
+      },
+      {
+        "selection_id": "10892352551",
+        "nombre": "",
+        "cuota": 1.87
+      },
+      {
+        "selection_id": "10892352552",
+        "nombre": "",
+        "cuota": 1.8
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10892352487",
+        "nombre": "",
+        "cuota": 3.85
+      },
+      {
+        "selection_id": "10892352488",
+        "nombre": "",
+        "cuota": 3.2
+      },
+      {
+        "selection_id": "10892352489",
+        "nombre": "",
+        "cuota": 1.93
+      },
+      {
+        "selection_id": "10896194725",
+        "nombre": "",
+        "cuota": 2.05
+      },
+      {
+        "selection_id": "10896194726",
+        "nombre": "",
+        "cuota": 1.67
+      },
+      {
+        "selection_id": "10892352551",
+        "nombre": "",
+        "cuota": 1.87
+      },
+      {
+        "selection_id": "10892352552",
+        "nombre": "",
+        "cuota": 1.8
+      }
+    ]
+  }
+]

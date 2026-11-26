@@ -14,7 +14,13 @@ from browser_manager import BrowserManager
 # CONFIGURACION
 # ==========================================
 
-URL = (
+URL_TODAY = (
+    "https://www.apuestatotal.com/"
+    "apuestas-deportivas/?fpath=/es-pe/spbkv3/sports/1"
+)
+
+
+URL_TOMORROW = (
     "https://www.apuestatotal.com/"
     "apuestas-deportivas/?fpath=/es-pe/spbkv3/sports/1/tomorrow"
 )
@@ -129,7 +135,7 @@ def parse_event_date(value):
 # FILTRAR EVENTOS
 # ==========================================
 
-def valid_event(event, now):
+def valid_event(event, now, target_date):
 
     # Solo fútbol
     if str(event.get("SportId")) != "1":
@@ -149,7 +155,6 @@ def valid_event(event, now):
     if event.get("IsSuspended") is True:
         return False
 
-    # Obtener fecha del partido
     event_date = parse_event_date(
         event.get("StartEventDate")
     )
@@ -157,11 +162,8 @@ def valid_event(event, now):
     if event_date is None:
         return False
 
-    # Fechas permitidas: hoy y mañana (hora de Perú)
-    today = now.date()
-    tomorrow = today + timedelta(days=1)
-
-    if event_date.date() not in (today, tomorrow):
+    # Exclusivamente la fecha solicitada
+    if event_date.date() != target_date:
         return False
 
     # Excluir partidos que ya comenzaron
@@ -169,8 +171,6 @@ def valid_event(event, now):
         return False
 
     return True
-
-
 # NORMALIZAR NOMBRES
 # ==========================================
 
@@ -349,7 +349,7 @@ async def get_event_detail(page, event, semaphore):
                 endpoint,
                 headers={
                     "Accept": "application/json",
-                    "Referer": URL
+                    "Referer": URL_TODAY
                 },
                 timeout=30000
             )
@@ -423,21 +423,106 @@ async def get_event_detail(page, event, semaphore):
 # PROCESAMIENTO PRINCIPAL
 # ==========================================
 
-async def process_events(page, events):
+async def process_events(page, today_events, tomorrow_events):
 
     now = datetime.now(TIMEZONE)
 
-    selected = [
+    today = now.date()
+    tomorrow = today + timedelta(days=1)
+
+    # ==========================================
+    # PARTIDOS DE HOY: TODOS LOS NO COMENZADOS
+    # ==========================================
+
+    selected_today = [
         event
-        for event in events
-        if valid_event(event, now)
+        for event in today_events
+        if valid_event(event, now, today)
     ]
+
+    # ==========================================
+    # PARTIDOS DE MAÑANA: PRIMEROS 40
+    # ==========================================
+
+    selected_tomorrow = [
+        event
+        for event in tomorrow_events
+        if valid_event(event, now, tomorrow)
+    ]
+
+    # Ordenar por horario
+    selected_tomorrow.sort(
+        key=lambda event: parse_event_date(
+            event.get("StartEventDate")
+        )
+    )
+
+    # Limitar a 40
+    selected_tomorrow = selected_tomorrow[:120]
+
+    # ==========================================
+    # UNIFICAR PARTIDOS
+    # ==========================================
+
+    selected = selected_today + selected_tomorrow
+
+    # Orden cronológico general
+    selected.sort(
+        key=lambda event: parse_event_date(
+            event.get("StartEventDate")
+        )
+    )
+
+    # Eliminar posibles duplicados por ID
+    unique_events = {}
+
+    for event in selected:
+        unique_events[str(event["_id"])] = event
+
+    selected = list(unique_events.values())
 
     print("\n========== PROCESAMIENTO ==========")
 
-    print("Eventos recibidos:", len(events))
+    print("Eventos recibidos hoy:", len(today_events))
+    print("Eventos recibidos mañana:", len(tomorrow_events))
 
-    print("Partidos válidos de hoy:", len(selected))
+    print("Partidos válidos de hoy:", len(selected_today))
+    print("Partidos seleccionados de mañana:", len(selected_tomorrow))
+
+    print("TOTAL DE PARTIDOS:", len(selected))
+
+    # ==========================================
+    # MOSTRAR PARTIDOS SELECCIONADOS
+    # ==========================================
+
+    print("\n========== PARTIDOS SELECCIONADOS ==========")
+
+    for i, event in enumerate(selected, start=1):
+
+        participants = event.get("Participants", [])
+
+        team_a = (
+            participants[0].get("Name", "")
+            if len(participants) > 0 else ""
+        )
+
+        team_b = (
+            participants[1].get("Name", "")
+            if len(participants) > 1 else ""
+        )
+
+        event_date = parse_event_date(
+            event.get("StartEventDate")
+        )
+
+        print(
+            f"{i}. {team_a} vs {team_b} | "
+            f"{event_date.strftime('%d/%m %H:%M')}"
+        )
+
+    # ==========================================
+    # CONSULTAR MERCADOS
+    # ==========================================
 
     semaphore = asyncio.Semaphore(
         MAX_CONCURRENT_REQUESTS
@@ -480,6 +565,10 @@ async def process_events(page, events):
         if r.get("doble_oportunidad")
     )
 
+    # ==========================================
+    # GUARDAR JSON
+    # ==========================================
+
     with open(
         OUTPUT_FILE,
         "w",
@@ -508,7 +597,6 @@ async def process_events(page, events):
     print("\nJSON generado:", OUTPUT_FILE)
 
     return results
-
 
 # ==========================================
 # MAIN
@@ -549,47 +637,93 @@ async def main():
         # Registrar listener antes de navegar
         page.on("response", schedule_response)
 
-        await page.goto(
-            URL,
-            wait_until="domcontentloaded"
-        )
+        # ==========================================
+        # FUNCION PARA CAPTURAR CADA ENLACE
+        # ==========================================
 
-        print("Esperando snapshot de eventos...")
+        async def load_events(target_url):
 
-        deadline = perf_counter() + 30
+            global captured_events
 
-        while (
-            captured_events is None
-            and perf_counter() < deadline
-        ):
+            captured_events = None
 
-            await asyncio.sleep(0.25)
-
-        if response_tasks:
-
-            await asyncio.gather(
-                *list(response_tasks),
-                return_exceptions=True
+            await page.goto(
+                target_url,
+                wait_until="domcontentloaded"
             )
 
-        if captured_events is None:
+            print("Esperando snapshot de eventos...")
 
-            print("ERROR: No se recibió snapshot.")
+            deadline = perf_counter() + 30
 
+            while (
+                captured_events is None
+                and perf_counter() < deadline
+            ):
+
+                await asyncio.sleep(0.25)
+
+            if response_tasks:
+
+                await asyncio.gather(
+                    *list(response_tasks),
+                    return_exceptions=True
+                )
+
+            if captured_events is None:
+
+                print("ERROR: No se recibió snapshot.")
+
+                return None
+
+            events = find_event_list(captured_events)
+
+            if events is None:
+
+                print("ERROR: No se encontró la lista de eventos.")
+
+                return None
+
+            print("Snapshot recibido correctamente.")
+            print("Eventos identificados:", len(events))
+
+            return events
+
+        # ==========================================
+        # PRIMER ENLACE: PARTIDOS DE HOY
+        # ==========================================
+
+        print("\n===================================")
+        print("CAPTURANDO PARTIDOS DE HOY")
+        print("===================================")
+
+        today_events = await load_events(URL_TODAY)
+
+        if today_events is None:
             return
 
-        events = find_event_list(captured_events)
+        # ==========================================
+        # SEGUNDO ENLACE: PARTIDOS DE MAÑANA
+        # ==========================================
 
-        if events is None:
+        print("\n===================================")
+        print("CAPTURANDO PARTIDOS DE MAÑANA")
+        print("===================================")
 
-            print("ERROR: No se encontró la lista de eventos.")
+        tomorrow_events = await load_events(URL_TOMORROW)
 
+        if tomorrow_events is None:
             return
 
-        print("Snapshot recibido correctamente.")
-        print("Eventos identificados:", len(events))
+        # ==========================================
+        # PROCESAR AMBAS LISTAS
+        # ==========================================
 
-        await process_events(page, events)
+        await process_events(
+            page,
+            today_events,
+            tomorrow_events
+        )
 
         print(
             "\nTiempo total:",

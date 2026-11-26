@@ -4,25 +4,44 @@ import unicodedata
 from collections import defaultdict
 
 
+STOP_WORDS = {
+    "fc", "cf", "cd", "ca", "ac", "as", "sc", "sd", "ud", "rc", "rcd",
+    "fk", "sk", "bk", "nk", "ssc", "us", "ss", "afc", "cfc", "club", "de", "del", "la", "el", "los", "las"
+}
+
+TEAM_ALIASES = {
+    "psg": "paris saint germain",
+    "paris sg": "paris saint germain",
+    "man utd": "manchester united",
+    "man united": "manchester united",
+    "man city": "manchester city",
+    "inter milan": "internazionale",
+    "inter": "internazionale",
+    "atletico madrid": "atletico de madrid",
+    "atletico": "atletico de madrid",
+}
+
 def normalize_team(name):
     """
     Normaliza nombres para comparar equipos.
-    Ignora tildes, mayúsculas y puntuación.
+    Ignora tildes, mayúsculas, puntuación y siglas/prefijos comunes.
     """
     if not name:
         return ""
 
-    name = str(name).lower().strip()
+    text = str(name).lower().strip()
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    text = " ".join(text.split())
 
-    name = unicodedata.normalize("NFKD", name)
-    name = "".join(
-        char for char in name
-        if not unicodedata.combining(char)
-    )
+    if text in TEAM_ALIASES:
+        text = TEAM_ALIASES[text]
 
-    name = re.sub(r"[^a-z0-9]+", " ", name)
+    tokens = [tok for tok in text.split() if tok not in STOP_WORDS]
+    cleaned = " ".join(tokens) if tokens else text
 
-    return " ".join(name.split())
+    return TEAM_ALIASES.get(cleaned, cleaned)
 
 
 def event_key(home, away):

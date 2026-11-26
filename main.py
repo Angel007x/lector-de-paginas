@@ -194,6 +194,13 @@ async def background_scanner():
                 subprocess.run, [sys.executable, "scraper_apuesta_total.py"], check=False
             )
 
+            print("[RADAR] Ejecutando scraper de Betano...")
+            await asyncio.to_thread(
+                subprocess.run, [sys.executable, "scraper_betano.py"], check=False
+            )
+
+
+
             await actualizar_estado_escaner("Analizando cuotas y buscando surebets...")
 
             events = normalize_files()

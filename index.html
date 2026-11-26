@@ -108,6 +108,11 @@
                         <span class="font-semibold text-emerald-400">Bet365</span>
                         <input type="checkbox" id="filter-b365" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
                     </label>
+                    <label class="flex items-center justify-between text-slate-300 hover:bg-slate-800/50 p-1.5 rounded cursor-pointer">
+                        <span class="font-semibold text-sky-400">Betano</span>
+                        <input type="checkbox" id="filter-betano" checked onchange="renderGeneralFeed()" class="rounded border-slate-700 text-blue-600 bg-slate-950">
+                    </label>        
+
                 </div>
             </div>
 
@@ -443,6 +448,7 @@
             const showSC = document.getElementById("filter-sc").checked;
             const showAT = document.getElementById("filter-at").checked;
             const showB365 = document.getElementById("filter-b365").checked;
+            const showBetano = document.getElementById("filter-betano").checked;
 
             container.innerHTML = allMatches.map(match => {
                 const bookmakers = match.bookmakers || {};
@@ -454,6 +460,7 @@
 
                 const at = bookmakers["Apuesta Total"] || emptyData;
                 const b365 = bookmakers["Bet365"] || emptyData;
+                const betano = bookmakers["Betano"] || emptyData;
 
                 function marketRow(title, data, keys) {
                     return `
@@ -466,9 +473,9 @@
                             `).join("")}
                         </div>
                     `;
-                }
+                }  
 
-                function bookmakerCard(name, data, color, titleSc) {
+            function bookmakerCard(name, data, color, titleSc) {
                     return `
                         <div class="bg-slate-900/80 p-2 rounded border border-slate-800 space-y-2">
                             <div class="font-bold ${color}">${name}</div>
@@ -479,7 +486,12 @@
                     `;
                 }
 
-                const cols = (showAT && showB365) ? "grid-cols-2" : "grid-cols-1";
+                const visibleCount = [showAT, showB365, showBetano].filter(Boolean).length;
+                const cols = visibleCount >= 3
+                    ? "grid-cols-3"
+                    : visibleCount === 2
+                        ? "grid-cols-2"
+                        : "grid-cols-1";
 
                 return `
                     <div class="p-3 border-b border-slate-800">
@@ -490,6 +502,7 @@
                         <div class="grid ${cols} gap-2">
                             ${showAT ? bookmakerCard("Apuesta Total", at, "text-amber-400", "⚡ Supercuota (AT)") : ""}
                             ${showB365 ? bookmakerCard("Bet365", b365, "text-emerald-400", "⚡ Mejorada (Bet365)") : ""}
+                            ${showBetano ? bookmakerCard("Betano", betano, "text-sky-400", "⚡ Supercuota (Betano)") : ""}
                         </div>
                     </div>
                 `;
