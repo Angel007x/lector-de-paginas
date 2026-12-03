@@ -1,0 +1,605 @@
+{
+  "total_ligas_futbol": 230,
+  "total_top_leagues": 17,
+  "top_leagues": [
+    {
+      "league_id": "717757464334123008",
+      "league": "Serie A",
+      "country": "Italia",
+      "country_code": "IT",
+      "master_league_id": "74",
+      "league_group_id": "901010581040201729",
+      "is_top_league": true,
+      "matches": 25
+    },
+    {
+      "league_id": "794096624711544832",
+      "league": "Liga Profesional",
+      "country": "Argentina",
+      "country_code": "AR",
+      "master_league_id": "150",
+      "league_group_id": "888088631410266112",
+      "is_top_league": true,
+      "matches": 3
+    },
+    {
+      "league_id": "861592292203692032",
+      "league": "Liga MX",
+      "country": "México",
+      "country_code": "MX",
+      "master_league_id": "632",
+      "league_group_id": "896967711987691520",
+      "is_top_league": true,
+      "matches": 1
+    },
+    {
+      "league_id": "799381725670277120",
+      "league": "Liga 1",
+      "country": "Perú",
+      "country_code": "PE",
+      "master_league_id": "203110137349808128",
+      "league_group_id": "725631908461178881",
+      "is_top_league": true,
+      "matches": 1
+    },
+    {
+      "league_id": "864839750111199232",
+      "league": "Primeira Liga",
+      "country": "Portugal",
+      "country_code": "PT",
+      "master_league_id": "32",
+      "league_group_id": "802578202991321088",
+      "is_top_league": true,
+      "matches": 10
+    },
+    {
+      "league_id": "873816495317446656",
+      "league": "Liga Profesional Saudí",
+      "country": "Arabia Saudita",
+      "country_code": "SA",
+      "master_league_id": "492",
+      "league_group_id": "802578202991321088",
+      "is_top_league": true,
+      "matches": 10
+    },
+    {
+      "league_id": "803254019161419776",
+      "league": "MLS",
+      "country": "Estados Unidos",
+      "country_code": "US",
+      "master_league_id": "224",
+      "league_group_id": "896967711987691520",
+      "is_top_league": true,
+      "matches": 3
+    },
+    {
+      "league_id": "834499339492843520",
+      "league": "UEFA Liga de Naciones A",
+      "country": "Europa",
+      "country_code": "EU",
+      "master_league_id": "328205254497980416",
+      "league_group_id": "888088631410266112",
+      "is_top_league": true,
+      "matches": 8
+    },
+    {
+      "league_id": "834499559383441408",
+      "league": "UEFA Liga de Naciones B",
+      "country": "Europa",
+      "country_code": "EU",
+      "master_league_id": "328205637022699520",
+      "league_group_id": "307",
+      "is_top_league": true,
+      "matches": 1
+    },
+    {
+      "league_id": "848658948377878528",
+      "league": "Champions League",
+      "country": "Europa",
+      "country_code": "EU",
+      "master_league_id": "125",
+      "league_group_id": "889240042462261248",
+      "is_top_league": true,
+      "matches": 58
+    },
+    {
+      "league_id": "881823267017822208",
+      "league": "Europa League",
+      "country": "Europa",
+      "country_code": "EU",
+      "master_league_id": "2719",
+      "league_group_id": "889241597555085312",
+      "is_top_league": true,
+      "matches": 19
+    },
+    {
+      "league_id": "882498744229400576",
+      "league": "Conference League",
+      "country": "Europa",
+      "country_code": "EU",
+      "master_league_id": "203553622255214592",
+      "league_group_id": "761592544613429248",
+      "is_top_league": true,
+      "matches": 19
+    },
+    {
+      "league_id": "740557258543472640",
+      "league": "Premier League",
+      "country": "Inglaterra",
+      "country_code": "EN",
+      "master_league_id": "24",
+      "league_group_id": "901010581040201729",
+      "is_top_league": true,
+      "matches": 25
+    },
+    {
+      "league_id": "797221423424012288",
+      "league": "Primera A",
+      "country": "Colombia",
+      "country_code": "CO",
+      "master_league_id": "1070",
+      "league_group_id": "896974945471782912",
+      "is_top_league": true,
+      "matches": 7
+    },
+    {
+      "league_id": "849590199511166976",
+      "league": "Bundesliga",
+      "country": "Alemania",
+      "country_code": "DE",
+      "master_league_id": "110",
+      "league_group_id": "901010581040201729",
+      "is_top_league": true,
+      "matches": 21
+    },
+    {
+      "league_id": "860235927002570752",
+      "league": "La Liga",
+      "country": "España",
+      "country_code": "ES",
+      "master_league_id": "38",
+      "league_group_id": "889240042462261248",
+      "is_top_league": true,
+      "matches": 21
+    },
+    {
+      "league_id": "725635248888770560",
+      "league": "Ligue 1",
+      "country": "Francia",
+      "country_code": "FR",
+      "master_league_id": "25",
+      "league_group_id": "901010581040201729",
+      "is_top_league": true,
+      "matches": 22
+    }
+  ],
+  "countries": {
+    "Andorra": [
+      "Primera División"
+    ],
+    "Israel": [
+      "Israel - Liga U19",
+      "Israel - Liga Premier",
+      "Israel - Liga Alef"
+    ],
+    "India": [
+      "India - Super División de Bangalore",
+      "India - Super Liga",
+      "India - Liga Premier de Delhi"
+    ],
+    "Irak": [
+      "Iraq - Stars League"
+    ],
+    "Italia": [
+      "Serie A",
+      "Serie B",
+      "Copa Italia",
+      "Serie C",
+      "Primavera 2",
+      "Serie D",
+      "Primavera 3",
+      "Copa Super de Italia"
+    ],
+    "Argentina": [
+      "Liga Profesional",
+      "Argentina - Liga de Reserva",
+      "Primera Nacional",
+      "Primera B",
+      "Argentina - Primera C",
+      "Argentina - Torneo Federal A"
+    ],
+    "Jordania": [
+      "Jordania - Premier",
+      "Jordania - 1ra Div",
+      "Jordan Shield Cup U21"
+    ],
+    "Japón": [
+      "Japón - J-League 1",
+      "Japón - J-League 2",
+      "Japón - J-League 3",
+      "Japón - Liga de Fútbol",
+      "Japón - Campeonato Universitario"
+    ],
+    "Escocia": [
+      "Escocia - Copa de la Liga",
+      "Escocia - Premiership",
+      "Escocia - Campeonato",
+      "Escocia - Liga Uno"
+    ],
+    "Corea del Sur": [
+      "Corea - K-League 1",
+      "Corea - K-League 2"
+    ],
+    "Kuwait": [
+      "Kuwait - División 1"
+    ],
+    "Líbano": [
+      "Líbano - Premier"
+    ],
+    "Liberia": [
+      "Primera División de Liberia",
+      "Liberia - Segunda División"
+    ],
+    "Austria": [
+      "Bundesliga",
+      "2ª Liga"
+    ],
+    "Luxemburgo": [
+      "Luxemburgo - División Nacional"
+    ],
+    "Marruecos": [
+      "Marruecos - Botola",
+      "Marruecos - Botola 2"
+    ],
+    "Australia": [
+      "Liga A",
+      "Australia - Championship"
+    ],
+    "Macedonia del Norte": [
+      "Macedonia del Norte - Liga U19"
+    ],
+    "Mali": [
+      "Mali - División Premier"
+    ],
+    "Myanmar": [
+      "Myanmar - Liga Nacional",
+      "Myanmar - Liga Nacional 2"
+    ],
+    "Mauritania": [
+      "Mauritania - División 1"
+    ],
+    "Malta": [
+      "Malta - Premier League"
+    ],
+    "Maldivas": [
+      "Maldivas - Liga Premier"
+    ],
+    "México": [
+      "Liga MX",
+      "México - Liga MX Femenina"
+    ],
+    "Azerbaiyán": [
+      "Liga Premier"
+    ],
+    "Nicaragua": [
+      "Nicaragua - Primera División"
+    ],
+    "Países Bajos": [
+      "Países Bajos - Tweede Divisie",
+      "Eredivisie",
+      "Eerste Divisie",
+      "Copa Países Bajos"
+    ],
+    "Noruega": [
+      "Noruega - Eliteserien",
+      "Noruega - 1ª División"
+    ],
+    "Nueva Zelanda": [
+      "Nueva Zelanda - Campeonato Nacional de Liga"
+    ],
+    "Omán": [
+      "Omán - Liga"
+    ],
+    "Bosnia y Herzegovina": [
+      "Bosnia y Herzegovina - Liga Premier"
+    ],
+    "Perú": [
+      "Liga 1"
+    ],
+    "Polonia": [
+      "Polonia - 1 Liga",
+      "Polonia - Ekstraklasa",
+      "Polonia - 2 Liga",
+      "Copa de Polonia"
+    ],
+    "Portugal": [
+      "Primeira Liga",
+      "Segunda Liga",
+      "Liga Portugal 3",
+      "Portugal - Campeonato de Portugal"
+    ],
+    "Paraguay": [
+      "Primera Division",
+      "Liga de Reserva"
+    ],
+    "Catar": [
+      "Qatar - Liga de Estrellas"
+    ],
+    "Rumania": [
+      "Rumania - Liga 1",
+      "Copa de Rumania",
+      "Rumania - Liga 2"
+    ],
+    "Rusia": [
+      "Copa de Rusia",
+      "Rusia - FNL",
+      "Rusia - Liga Premier"
+    ],
+    "Arabia Saudita": [
+      "Liga Profesional Saudí",
+      "División 1",
+      "Arabia Saudita - Liga U21",
+      "Arabia Saudita - 2ª Div"
+    ],
+    "Bangladesh": [
+      "Bangladesh - Liga Premier"
+    ],
+    "Seychelles": [
+      "Seychelles - Premier League"
+    ],
+    "Suecia": [
+      "Suecia - Allsvenskan"
+    ],
+    "Eslovenia": [
+      "Eslovenia - Prva Liga"
+    ],
+    "Eslovaquia": [
+      "Eslovaquia - Nike Liga",
+      "Liga U19 de Eslovaquia"
+    ],
+    "Sierra Leona": [
+      "Sierra Leona - Premier League"
+    ],
+    "Emiratos Árabes Unidos": [
+      "Liga del Golfo Árabe",
+      "EAU - 1ra División",
+      "EAU - Liga U21"
+    ],
+    "Bélgica": [
+      "First Division A",
+      "Liga Profesional Challenger",
+      "Copa de Bélgica",
+      "Liga Pro Reserva"
+    ],
+    "Surinam": [
+      "Surinam - Liga Mayor"
+    ],
+    "El Salvador": [
+      "El Salvador - Primera División",
+      "El Salvador - Segunda División"
+    ],
+    "Burkina Faso": [
+      "Burkina Faso - Premier League"
+    ],
+    "Tailandia": [
+      "Tailandia - Liga tailandesa 1",
+      "Tailandia - 2da División",
+      "Tailandia - Campeonato Sub-21"
+    ],
+    "Túnez": [
+      "Túnez - Ligue 1"
+    ],
+    "Turquía": [
+      "Super Lig",
+      "1ª Liga",
+      "Turquía - Liga U19",
+      "Turquía - 3. Lig",
+      "Turquía - 2. Lig",
+      "Copa de Turquía"
+    ],
+    "Bulgaria": [
+      "Primera Liga Profesional",
+      "Bulgaria - Segunda Liga"
+    ],
+    "Tanzania": [
+      "Tanzania - Liga Premier",
+      "Zanzíbar - Premier League"
+    ],
+    "Ucrania": [
+      "Ucrania - Persha Liga",
+      "Ucrania - Liga Premier"
+    ],
+    "Uganda": [
+      "Uganda - Liga Premier"
+    ],
+    "Estados Unidos": [
+      "MLS",
+      "EE.UU. - USL Super Liga Femenina"
+    ],
+    "Uruguay": [
+      "Primera División",
+      "Segunda División"
+    ],
+    "Baréin": [
+      "Baréin - Liga Premier"
+    ],
+    "Venezuela": [
+      "Primera de Venezuela"
+    ],
+    "Sudáfrica": [
+      "Sudáfrica - Premier",
+      "Sudáfrica - División Nacional 2"
+    ],
+    "Zambia": [
+      "Zambia - Super Liga",
+      "Zambia - División 1"
+    ],
+    "Internacional": [
+      "Amistoso Internacional Mujeres",
+      "Copa Internacional de la Premier League",
+      "Copa Intercontinental",
+      "Liga de Campeones de la AFC 2",
+      "Amistoso Internacional U23 Mujeres",
+      "Copa Confederación CAF",
+      "Liga de Campeones CAF",
+      "World Cup 2030",
+      "Euro 2028"
+    ],
+    "Serbia": [
+      "Superliga de Serbia",
+      "Serbia - Primera Liga"
+    ],
+    "Montenegro": [
+      "Montenegro - Prva Liga",
+      "Montenegro - Druga Liga",
+      "Montenegro - Campeonato U19"
+    ],
+    "Europa": [
+      "UEFA Liga de Naciones A",
+      "UEFA Liga de Naciones B",
+      "Champions League",
+      "Europa League",
+      "Conference League",
+      "UEFA Campeonato Europeo U19 Mujeres Clasificatorio",
+      "UEFA Nations League",
+      "Champions League Femenina"
+    ],
+    "Irlanda del Norte": [
+      "Irlanda del Norte - Premier"
+    ],
+    "Gales": [
+      "Cymru Premier • Gales",
+      "Gales - Campeonato Norte",
+      "Gales - Campeonato Sur"
+    ],
+    "Inglaterra": [
+      "League One",
+      "Championship",
+      "League Two",
+      "Premier League",
+      "Carabao Cup",
+      "Copa FA",
+      "Liga Nacional",
+      "Liga Nacional Norte",
+      "Liga Nacional Sur",
+      "Liga Premier del Sur Central",
+      "Southern Premier League South",
+      "Liga Isthmian",
+      "Inglaterra - Super Liga Mujeres"
+    ],
+    "Bolivia": [
+      "Bolivia - Primera División"
+    ],
+    "Brasil": [
+      "Copa de Brasil",
+      "Brasil - Paraense U20"
+    ],
+    "Botsuana": [
+      "Botswana - Liga Premier"
+    ],
+    "Bielorrusia": [
+      "Copa de Bielorrusia"
+    ],
+    "Suiza": [
+      "Suiza - Super Liga",
+      "Suiza - Challenge League",
+      "Copa de Suiza"
+    ],
+    "Chile": [
+      "Primera División",
+      "Copa de Chile",
+      "Chile - Primera B"
+    ],
+    "Camerún": [
+      "Camerún - Elite One",
+      "Camerún - Liga Femenina"
+    ],
+    "Colombia": [
+      "Primera A",
+      "Primera B"
+    ],
+    "Chipre": [
+      "1ª División",
+      "Chipre - 2da Div"
+    ],
+    "República Checa": [
+      "República Checa - Primera Liga"
+    ],
+    "Alemania": [
+      "Bundesliga",
+      "2ª Bundesliga",
+      "3ª Liga",
+      "Copa DFB Alemania"
+    ],
+    "Dinamarca": [
+      "Dinamarca - 1ra Div",
+      "Dinamarca - Superligaen",
+      "Copa de Dinamarca"
+    ],
+    "Argelia": [
+      "Liga 1",
+      "2da Div"
+    ],
+    "Albania": [
+      "Super Liga de Albania"
+    ],
+    "Ecuador": [
+      "LigaPro Primera A"
+    ],
+    "Egipto": [
+      "Egipto - Liga Premier",
+      "Egipto - 2ª División",
+      "Copa Liga Egipto"
+    ],
+    "España": [
+      "La Liga",
+      "Copa del Rey",
+      "Segunda División",
+      "Primera Federación",
+      "Liga Regional",
+      "España - Tercera RFEF",
+      "España - Tercera Federación Mujeres"
+    ],
+    "Etiopía": [
+      "Etiopía - Liga Premier",
+      "Etiopía - Liga Superior"
+    ],
+    "Armenia": [
+      "Liga Premier"
+    ],
+    "Francia": [
+      "Ligue 1",
+      "Ligue 2",
+      "Francia - Ligue 3",
+      "France - National 1",
+      "Coupe de France"
+    ],
+    "Georgia": [
+      "Georgia - Erovnuli Liga"
+    ],
+    "Grecia": [
+      "Grecia - Super Liga"
+    ],
+    "Guatemala": [
+      "Guatemala - Liga Nacional"
+    ],
+    "Hong Kong (SAR)": [
+      "Hong Kong - 1ª División"
+    ],
+    "Honduras": [
+      "Honduras - Liga Nacional"
+    ],
+    "Croacia": [
+      "Croacia - HNL",
+      "Croacia - 1. NL",
+      "Croacia - 2. NL"
+    ],
+    "Hungría": [
+      "Hungría - NB I"
+    ],
+    "Indonesia": [
+      "Indonesia - Superliga"
+    ]
+  },
+  "master_groups": {}
+}

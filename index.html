@@ -257,6 +257,47 @@
         let currentTab = "surebets";
         let currentSelectedId = null;
 
+
+        // ==========================================
+        // ALERTA SONORA DE SUREBET
+        // ==========================================
+
+        let firstLoadCompleted = false;
+
+        function playSurebetAlert() {
+            try {
+                const audioContext = new (
+                    window.AudioContext || window.webkitAudioContext
+                )();
+
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+
+                oscillator.type = "sine";
+                oscillator.frequency.value = 880;
+
+                gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioContext.currentTime + 0.25
+                );
+
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.25);
+
+                oscillator.onended = () => audioContext.close();
+
+            } catch (error) {
+                console.warn("No se pudo reproducir la alerta:", error);
+            }
+        }
+
+
+
+
         const bankrollInput = document.getElementById("bankroll");
 
         function connectWebSocket() {
@@ -292,6 +333,11 @@
 
                     if (message.type === "init_state") {
                         const state = message.data || {};
+                        if (firstLoadCompleted && Array.isArray(state.surebets) && state.surebets.length > 0) {
+                            playSurebetAlert();
+                        }
+
+                        firstLoadCompleted = true;
                         allMatches = Array.isArray(state.all_matches) ? state.all_matches : [];
                         activeSurebets = Array.isArray(state.surebets) ? state.surebets : [];
 

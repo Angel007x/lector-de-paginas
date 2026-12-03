@@ -1,0 +1,10 @@
+{
+    "SELECTOR_PARTIDO": ".rgl-542d6e",
+    "SELECTOR_FECHA": ".rrc-4719",
+    "SELECTOR_EQUIPOS": ".ycl-4e3329",
+    "SELECTOR_CUOTAS": "[data-content]",
+    "SELECTOR_HORARIO": ".ycl-0eff40",
+    "SELECTOR_MENU_MERCADOS": "nav.rct-c5c7e0[data-tier=\"3\"]",
+    "SELECTOR_BOTONES_MERCADO": "button.rct-351fa8",
+    "TEXTO_DOBLE_OPORTUNIDAD": "Doble oportunidad"
+}

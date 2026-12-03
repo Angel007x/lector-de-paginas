@@ -1,30 +1,14 @@
-
 import re
 import unicodedata
-from collections import defaultdict
 
 
-STOP_WORDS = {
-    "fc", "cf", "cd", "ca", "ac", "as", "sc", "sd", "ud", "rc", "rcd",
-    "fk", "sk", "bk", "nk", "ssc", "us", "ss", "afc", "cfc", "club", "de", "del", "la", "el", "los", "las"
-}
+MIN_SUBSTRING_LEN = 6
 
-TEAM_ALIASES = {
-    "psg": "paris saint germain",
-    "paris sg": "paris saint germain",
-    "man utd": "manchester united",
-    "man united": "manchester united",
-    "man city": "manchester city",
-    "inter milan": "internazionale",
-    "inter": "internazionale",
-    "atletico madrid": "atletico de madrid",
-    "atletico": "atletico de madrid",
-}
 
-def normalize_team(name):
+def team_signature(name):
     """
-    Normaliza nombres para comparar equipos.
-    Ignora tildes, mayúsculas, puntuación y siglas/prefijos comunes.
+    Genera una firma compacta en minúsculas sin tildes ni símbolos,
+    omitiendo palabras de 3 o menos caracteres cuando existan palabras más largas.
     """
     if not name:
         return ""
@@ -32,32 +16,52 @@ def normalize_team(name):
     text = str(name).lower().strip()
     text = unicodedata.normalize("NFKD", text)
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = re.sub(r"[^a-z0-9]+", " ", text)
-    text = " ".join(text.split())
+    text = re.sub(r"[^a-z0-9]+", " ", text).strip()
 
-    if text in TEAM_ALIASES:
-        text = TEAM_ALIASES[text]
+    words = text.split()
+    if not words:
+        return ""
 
-    tokens = [tok for tok in text.split() if tok not in STOP_WORDS]
-    cleaned = " ".join(tokens) if tokens else text
+    filtered = [w for w in words if len(w) > 3]
+    base_words = filtered if filtered else words
 
-    return TEAM_ALIASES.get(cleaned, cleaned)
+    return "".join(base_words)
 
 
-def event_key(home, away):
+def teams_match(sig_a, sig_b, min_len=MIN_SUBSTRING_LEN):
     """
-    Genera una clave independiente de la orientación.
+    Devuelve True si dos firmas de equipo coinciden exactamente
+    o si una está contenida dentro de la otra con longitud mínima.
     """
-    team_a = normalize_team(home)
-    team_b = normalize_team(away)
+    if not sig_a or not sig_b:
+        return False
 
-    if not team_a or not team_b:
-        return None
+    if sig_a == sig_b:
+        return True
 
-    if team_a == team_b:
-        return None
+    shorter, longer = (sig_a, sig_b) if len(sig_a) <= len(sig_b) else (sig_b, sig_a)
+    if len(shorter) >= min_len and shorter in longer:
+        return True
 
-    return tuple(sorted((team_a, team_b)))
+    return False
+
+
+def find_matching_group_key(home_sig, away_sig, groups):
+    """
+    Busca si el par (home_sig, away_sig) coincide con algún grupo ya existente,
+    en orientación directa o invertida.
+    """
+    for group_key, group in groups.items():
+        ref_home_sig = group["_home_sig"]
+        ref_away_sig = group["_away_sig"]
+
+        direct = teams_match(home_sig, ref_home_sig) and teams_match(away_sig, ref_away_sig)
+        swapped = teams_match(home_sig, ref_away_sig) and teams_match(away_sig, ref_home_sig)
+
+        if direct or swapped:
+            return group_key
+
+    return None
 
 
 def reverse_outcomes(outcomes):
@@ -71,7 +75,7 @@ def reverse_outcomes(outcomes):
     mapping = {
         "A": "B",
         "X": "X",
-        "B": "A"
+        "B": "A",
     }
 
     return [
@@ -86,13 +90,16 @@ def orient_event(event, reference_home, reference_away):
     Adapta la orientación de un evento a la del primer evento
     encontrado para ese partido.
     """
-    event_home = normalize_team(event.get("home"))
-    reference_home_norm = normalize_team(reference_home)
+    event_home_sig = team_signature(event.get("home"))
+    ref_home_sig = team_signature(reference_home)
+    ref_away_sig = team_signature(reference_away)
 
-    if event_home == reference_home_norm:
+    if teams_match(event_home_sig, ref_home_sig):
         return event
 
-    # Copiamos para no modificar el JSON original.
+    if not teams_match(event_home_sig, ref_away_sig):
+        return event
+
     oriented = dict(event)
     oriented["markets"] = []
 
@@ -102,11 +109,9 @@ def orient_event(event, reference_home, reference_away):
 
         for selection in market.get("selections", []):
             new_selection = dict(selection)
-
             new_selection["outcomes"] = reverse_outcomes(
                 selection.get("outcomes", [])
             )
-
             new_market["selections"].append(new_selection)
 
         oriented["markets"].append(new_market)
@@ -119,9 +124,8 @@ def orient_event(event, reference_home, reference_away):
 
 def match_events(events):
     """
-    Agrupa eventos de todas las casas de apuestas.
-
-    No utiliza fechas, ligas ni IDs externos.
+    Agrupa eventos de todas las casas de apuestas usando firmas de equipos
+    y coincidencia exacta o por subcadena con longitud mínima.
     """
     grouped = {}
 
@@ -129,31 +133,44 @@ def match_events(events):
         home = event.get("home", "")
         away = event.get("away", "")
 
-        key = event_key(home, away)
+        home_sig = team_signature(home)
+        away_sig = team_signature(away)
 
-        if key is None:
+        if not home_sig or not away_sig or home_sig == away_sig:
             continue
 
         bookmaker = event.get("bookmaker", "").strip()
-
         if not bookmaker:
             continue
 
-        if key not in grouped:
-            grouped[key] = {
-                "event_key": key,
+        matched_key = find_matching_group_key(home_sig, away_sig, grouped)
+
+        if matched_key is None:
+            canonical_pair = tuple(sorted((home_sig, away_sig)))
+            matched_key = canonical_pair
+
+            # Evitar colisión si dos pares distintos comparten la misma clave canónica
+            suffix = 2
+            while matched_key in grouped:
+                matched_key = (*canonical_pair, f"#{suffix}")
+                suffix += 1
+
+            grouped[matched_key] = {
+                "event_key": matched_key,
                 "sport": event.get("sport", ""),
                 "home": home,
                 "away": away,
-                "bookmakers": {}
+                "bookmakers": {},
+                "_home_sig": home_sig,
+                "_away_sig": away_sig,
             }
 
-        reference = grouped[key]
+        reference = grouped[matched_key]
 
         oriented = orient_event(
             event,
             reference["home"],
-            reference["away"]
+            reference["away"],
         )
 
         if bookmaker not in reference["bookmakers"]:
@@ -164,12 +181,11 @@ def match_events(events):
     results = []
 
     for event in grouped.values():
-
-        # Evitar partidos encontrados en una sola casa.
         if len(event["bookmakers"]) < 2:
             continue
 
-        results.append(event)
+        clean_event = {k: v for k, v in event.items() if not k.startswith("_")}
+        results.append(clean_event)
 
     return results
 
@@ -180,12 +196,9 @@ def print_matches(matches):
     print("=" * 65)
 
     for match in matches:
-        print(
-            f"\n{match['home']} vs {match['away']}"
-        )
+        print(f"\n{match['home']} vs {match['away']}")
 
         for bookmaker, events in match["bookmakers"].items():
-
             market_count = sum(
                 len(event.get("markets", []))
                 for event in events
@@ -208,7 +221,5 @@ if __name__ == "__main__":
     from normalizer import normalize_files
 
     events = normalize_files()
-
     matches = match_events(events)
-
     print_matches(matches)

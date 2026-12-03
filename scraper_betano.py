@@ -310,8 +310,16 @@ async def fetch_raw_cards(page) -> list[dict]:
             const selectionEls = Array.from(card.querySelectorAll('[data-qa="event-selection"]'));
             const selections = selectionEls.map((sel) => {
                 const selnId = sel.getAttribute("data-selnid") || "";
-                const nameEl = sel.querySelector(".s-name");
-                const selName = nameEl ? nameEl.textContent.trim() : "";
+                const nameEl = sel.querySelector(
+                    '.s-name, [data-qa*="selection-name"], [class*="selection-name"]'
+                );
+
+                const selName = (
+                    nameEl?.textContent ||
+                    sel.getAttribute("aria-label") ||
+                    sel.getAttribute("title") ||
+                    ""
+                ).trim();
 
                 const spans = Array.from(sel.querySelectorAll("span"));
                 let oddsText = "";
@@ -565,8 +573,12 @@ async def select_double_chance_tab(page) -> bool:
             after_cards = await fetch_raw_cards(page)
             changed = _selections_signature(after_cards) != before_sig
 
-        print(f"   [doble oportunidad] Clic ejecutado (cuotas cambiaron en DOM={changed}).")
-        return True
+        print(
+            f"   [doble oportunidad] "
+            f"Clic ejecutado (cuotas cambiaron en DOM={changed})."
+        )
+
+        return changed
     except Exception as err:
         print(f"   [doble oportunidad] Error al hacer clic en 'Doble oportunidad': {err}")
         return False

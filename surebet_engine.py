@@ -19,11 +19,49 @@ MONEY_PRECISION = Decimal("0.01")
 
 SOLVER_EPSILON = 1e-10
 VALIDATION_EPSILON = 1e-7
+MAX_BETS = 3
 
+EXPECTED_BOOKMAKERS = {
+    "betano",
+    "apuestatotal",
+    "bet365"
+}
 
 # ============================================================
 # UTILIDADES
 # ============================================================
+
+
+def normalize_bookmaker_name(name):
+
+    return (
+        safe_text(name)
+        .lower()
+        .replace(" ", "")
+        .replace("_", "")
+        .replace("-", "")
+    )
+
+
+def diagnose_bookmakers(match):
+
+    bookmakers = safe_dict(
+        match.get("bookmakers")
+    )
+
+    received = {
+        normalize_bookmaker_name(name)
+        for name in bookmakers
+    }
+
+    missing = EXPECTED_BOOKMAKERS - received
+
+    return {
+        "received": sorted(received),
+        "missing": sorted(missing),
+        "complete": not missing
+    }
+
 
 def to_decimal(value):
 
@@ -672,7 +710,9 @@ def find_surebets(match, total_stake=DEFAULT_STAKE):
     # Se examinan todas las parejas y ternas
     # del universo de selecciones del partido.
 
-    for number_of_bets in (2, 3):
+    MAX_BETS = 5
+
+    for number_of_bets in range(2, MAX_BETS + 1):
 
         for combination in combinations(
             selections,
@@ -884,19 +924,13 @@ def count_combinations(selections):
 
     total = len(selections)
 
-    pairs = (
-        total * (total - 1) // 2
-        if total >= 2 else 0
-    )
-
-    triples = (
-        total * (total - 1) * (total - 2) // 6
-        if total >= 3 else 0
-    )
-
-    return pairs, triples
-
-
+    return {
+        n: (
+            __import__("math").comb(total, n)
+            if total >= n else 0
+        )
+        for n in range(2, MAX_BETS + 1)
+    }
 # ============================================================
 # ANALISIS GENERAL DE PARTIDOS
 # ============================================================
@@ -907,46 +941,59 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
 
     total_selections = 0
 
-    combinations_2 = 0
-
-    combinations_3 = 0
+    combination_totals = {
+        n: 0
+        for n in range(2, MAX_BETS + 1)
+    }
 
     rejected_coverage = 0
-
     rejected_settlement = 0
-
     rejected_profit = 0
+    rejected_finalization = 0
 
     matches = safe_list(matches)
 
     print("\n" + "=" * 70)
-
     print("DIAGNOSTICO DEL MOTOR SUREBET UNIVERSAL")
-
     print("=" * 70)
 
-    print(
-        f"Partidos recibidos: {len(matches)}"
-    )
+    print(f"Partidos recibidos: {len(matches)}")
+    print(f"Maximo de apuestas por combinacion: {MAX_BETS}")
+    print(f"Capital disponible: {total_stake}")
 
-    for match_index, match in enumerate(
-        matches,
-        start=1
-    ):
+    for match_index, match in enumerate(matches, start=1):
 
         if not isinstance(match, dict):
             continue
 
         home = safe_text(match.get("home"), "?")
-
         away = safe_text(match.get("away"), "?")
 
         print("\n" + "-" * 65)
+        print(f"[{match_index}/{len(matches)}] {home} vs {away}")
+        print("-" * 65)
 
-        print(
-            f"[{match_index}/{len(matches)}] "
-            f"{home} vs {away}"
-        )
+        # ----------------------------------------------------
+        # VERIFICAR CASAS RECIBIDAS
+        # ----------------------------------------------------
+
+        bookmaker_diagnostic = diagnose_bookmakers(match)
+
+        print("\nCASAS RECIBIDAS:")
+
+        for bookmaker in bookmaker_diagnostic["received"]:
+            print(f"  OK: {bookmaker}")
+
+        if bookmaker_diagnostic["missing"]:
+
+            print("\nCASAS NO RECIBIDAS:")
+
+            for bookmaker in bookmaker_diagnostic["missing"]:
+                print(f"  FALTA: {bookmaker}")
+
+        # ----------------------------------------------------
+        # RECOPILAR SELECCIONES
+        # ----------------------------------------------------
 
         try:
 
@@ -954,17 +1001,18 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
 
         except Exception as error:
 
-            print(
-                f"Error recopilando selecciones: {error}"
-            )
-
+            print(f"Error recopilando selecciones: {error}")
             continue
 
         total_selections += len(selections)
 
         print(
-            f"Selecciones disponibles: {len(selections)}"
+            f"\nSelecciones disponibles: {len(selections)}"
         )
+
+        if not selections:
+            print("No existen selecciones validas.")
+            continue
 
         # ----------------------------------------------------
         # DISTRIBUCION POR CASA
@@ -984,9 +1032,7 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
 
         for bookmaker, count in bookmaker_counts.items():
 
-            print(
-                f"  {bookmaker}: {count} selecciones"
-            )
+            print(f"  {bookmaker}: {count} selecciones")
 
         # ----------------------------------------------------
         # DISTRIBUCION POR MERCADO
@@ -997,15 +1043,10 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
         for selection in selections:
 
             market_key = (
-
                 selection["market_name"]
-
                 + " ["
-
                 + selection["market_variant"]
-
                 + "]"
-
             )
 
             market_counts[market_key] = (
@@ -1016,44 +1057,82 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
 
         for market, count in market_counts.items():
 
-            print(
-                f"  {market}: {count} selecciones"
+            print(f"  {market}: {count} selecciones")
+
+        # ----------------------------------------------------
+        # DISTRIBUCION DE COBERTURAS
+        # ----------------------------------------------------
+
+        coverage_counts = {}
+
+        for selection in selections:
+
+            coverage = "".join(
+                sorted(selection["outcomes"])
             )
+
+            coverage_counts[coverage] = (
+                coverage_counts.get(coverage, 0) + 1
+            )
+
+        print("\nCOBERTURAS:")
+
+        for coverage, count in coverage_counts.items():
+
+            print(f"  {coverage}: {count} selecciones")
 
         # ----------------------------------------------------
         # COMBINACIONES POSIBLES
         # ----------------------------------------------------
 
-        pairs, triples = count_combinations(
-            selections
-        )
+        combination_counts = count_combinations(selections)
 
-        combinations_2 += pairs
+        print("\nCOMBINACIONES POSIBLES:")
 
-        combinations_3 += triples
+        for n, count in combination_counts.items():
+
+            combination_totals[n] += count
+
+            print(
+                f"  Combinaciones de {n}: {count:,}"
+            )
 
         # ----------------------------------------------------
-        # ESTADISTICAS DE DESCARTES
+        # ANALISIS DE TODAS LAS COMBINACIONES
         # ----------------------------------------------------
 
-        for number_of_bets in (2, 3):
+        match_opportunities = []
+
+        for number_of_bets in range(2, MAX_BETS + 1):
+
+            if len(selections) < number_of_bets:
+                continue
+
+            print(
+                f"\nAnalizando combinaciones de "
+                f"{number_of_bets} apuestas..."
+            )
 
             for combination in combinations(
                 selections,
                 number_of_bets
             ):
 
+                # Comprobar cobertura A, X y B.
+
                 if not has_complete_coverage(combination):
 
                     rejected_coverage += 1
-
                     continue
+
+                # Comprobar liquidacion compatible.
 
                 if not compatible_settlement(combination):
 
                     rejected_settlement += 1
-
                     continue
+
+                # Optimizar distribucion del capital.
 
                 result = optimize_stakes(
                     combination,
@@ -1063,31 +1142,69 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
                 if result is None:
 
                     rejected_profit += 1
-
                     continue
 
+                # Validar importes reales y redondeo.
+
+                final = finalize_opportunity(
+                    combination,
+                    result,
+                    total_stake
+                )
+
+                if final is None:
+
+                    rejected_finalization += 1
+                    continue
+
+                match_name = (
+                    home + " vs " + away
+                )
+
+                opportunity = {
+
+                    "match": match_name,
+
+                    "total_stake": round_money(total_stake),
+
+                    "number_of_bets": number_of_bets,
+
+                    "outcomes": list(combination),
+
+                    "stakes": final["stakes"],
+
+                    "returns": final["returns"],
+
+                    "guaranteed_return": (
+                        final["guaranteed_return"]
+                    ),
+
+                    "profit": final["profit"],
+
+                    "roi": final["roi"]
+
+                }
+
+                match_opportunities.append(opportunity)
+
         # ----------------------------------------------------
-        # BUSQUEDA FINAL
+        # ORDENAR OPORTUNIDADES DEL PARTIDO
         # ----------------------------------------------------
 
-        try:
+        match_opportunities.sort(
 
-            opportunities = find_surebets(
-                match,
-                total_stake
-            )
+            key=lambda item: (
+                item["profit"],
+                item["roi"]
+            ),
 
-        except Exception as error:
+            reverse=True
 
-            print(
-                f"Error analizando el partido: {error}"
-            )
-
-            continue
+        )
 
         print("\nOPORTUNIDADES ENCONTRADAS:")
 
-        if not opportunities:
+        if not match_opportunities:
 
             print(
                 "  No se encontraron arbitrajes rentables."
@@ -1096,7 +1213,7 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
         else:
 
             for index, opportunity in enumerate(
-                opportunities,
+                match_opportunities,
                 start=1
             ):
 
@@ -1105,24 +1222,22 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
                     f"  #{index} | "
 
                     f"Beneficio: "
-
                     f"{opportunity['profit']:.2f} | "
 
                     f"ROI: "
-
                     f"{opportunity['roi']:.4f}% | "
 
                     f"Apuestas: "
-
                     f"{opportunity['number_of_bets']}"
 
                 )
 
         print(
-            f"\nTotal del partido: {len(opportunities)}"
+            f"\nTotal del partido: "
+            f"{len(match_opportunities)}"
         )
 
-        all_opportunities.extend(opportunities)
+        all_opportunities.extend(match_opportunities)
 
     # ========================================================
     # ORDEN GLOBAL
@@ -1131,11 +1246,8 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
     all_opportunities.sort(
 
         key=lambda item: (
-
             item["profit"],
-
             item["roi"]
-
         ),
 
         reverse=True
@@ -1143,52 +1255,65 @@ def analyze_matches(matches, total_stake=DEFAULT_STAKE):
     )
 
     # ========================================================
-    # RESUMEN
+    # RESUMEN GENERAL
     # ========================================================
 
     print("\n" + "=" * 70)
-
     print("RESUMEN GENERAL DEL DIAGNOSTICO")
-
     print("=" * 70)
 
-    print(
-        f"Partidos analizados: {len(matches)}"
-    )
+    print(f"Partidos analizados: {len(matches)}")
 
     print(
         f"Selecciones disponibles: {total_selections}"
     )
 
+    print("\nCOMBINACIONES EXAMINADAS:")
+
+    total_combinations = 0
+
+    for n, count in combination_totals.items():
+
+        total_combinations += count
+
+        print(
+            f"  De {n} apuestas: {count:,}"
+        )
+
     print(
-        f"Combinaciones de 2: {combinations_2}"
+        f"\nTotal de combinaciones: "
+        f"{total_combinations:,}"
+    )
+
+    print("\nDESCARTES:")
+
+    print(
+        f"  Por cobertura: {rejected_coverage:,}"
     )
 
     print(
-        f"Combinaciones de 3: {combinations_3}"
+        f"  Por liquidacion: {rejected_settlement:,}"
     )
 
     print(
-        f"Descartadas por cobertura: {rejected_coverage}"
+        f"  Por optimizacion: {rejected_profit:,}"
     )
 
     print(
-        f"Descartadas por liquidacion: {rejected_settlement}"
+        f"  Por validacion final: "
+        f"{rejected_finalization:,}"
     )
 
-    print(
-        f"Sin beneficio matematico: {rejected_profit}"
-    )
+    print("\nRESULTADOS:")
 
     print(
-        f"Oportunidades rentables: {len(all_opportunities)}"
+        f"  Oportunidades rentables: "
+        f"{len(all_opportunities)}"
     )
 
     print("=" * 70)
 
     return all_opportunities
-
-
 # ============================================================
 # IMPRESION DE OPORTUNIDADES
 # ============================================================

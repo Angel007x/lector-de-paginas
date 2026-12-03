@@ -1,3 +1,4 @@
+
 from adapters.apuesta_total import (
     clean_text,
     split_match,
@@ -8,38 +9,55 @@ from adapters.apuesta_total import (
 def normalize_status(status):
     value = clean_text(status)
 
-    if value == "disponible":
+    if value in ("disponible", "available"):
         return "available"
 
-    if value in ("suspendida", "suspendido"):
+    if value in ("suspendida", "suspendido", "suspended"):
         return "suspended"
 
     return "unavailable"
 
 
-def adapt_bet365_1x2(data, home, away, variant="normal"):
-    if not isinstance(data, dict):
+def parse_odds(value):
+    try:
+        odds = float(str(value).replace(",", "."))
+        return odds if odds > 1 else None
+    except (TypeError, ValueError):
         return None
 
-    status = normalize_status(data.get("estado"))
-    if status != "available":
+
+def adapt_bet365_1x2(data, home, away, variant="normal"):
+    """
+    Admite tanto el formato antiguo como el nuevo formato.
+    """
+
+    if isinstance(data, list):
+        odds_values = data
+    elif isinstance(data, dict):
+        definitions = [
+            "cuota_local",
+            "cuota_empate",
+            "cuota_visitante"
+        ]
+        odds_values = [data.get(field) for field in definitions]
+    else:
         return None
 
     definitions = [
-        ("cuota_local", "Gana " + home, ["A"]),
-        ("cuota_empate", "Empate", ["X"]),
-        ("cuota_visitante", "Gana " + away, ["B"])
+        ("Gana " + home, ["A"]),
+        ("Empate", ["X"]),
+        ("Gana " + away, ["B"])
     ]
 
     selections = []
 
-    for field, name, outcomes in definitions:
-        try:
-            odds = float(data.get(field))
-        except (TypeError, ValueError):
+    for index, (name, outcomes) in enumerate(definitions):
+        if index >= len(odds_values):
             continue
 
-        if odds <= 1:
+        odds = parse_odds(odds_values[index])
+
+        if odds is None:
             continue
 
         selections.append({
@@ -47,25 +65,29 @@ def adapt_bet365_1x2(data, home, away, variant="normal"):
             "name": name,
             "outcomes": outcomes,
             "odds": odds,
-            "status": status
+            "status": "available"
         })
 
-    if not selections:
+    # Evitamos generar mercados incompletos
+    if len(selections) != 3:
         return None
-
-    market_name = "Supercuota" if variant == "supercuota" else "Resultado del partido"
 
     return {
         "market_type": "1X2",
         "market_variant": variant,
         "market_id": None,
-        "market_name": market_name,
+        "market_name": (
+            "Supercuota"
+            if variant == "supercuota"
+            else "Resultado del partido"
+        ),
         "settlement_period": "REGULATION_90_MIN",
         "selections": selections
     }
 
 
 def adapt_bet365_double_chance(data, home, away):
+
     if not isinstance(data, list):
         return None
 
@@ -78,35 +100,42 @@ def adapt_bet365_double_chance(data, home, away):
     selections = []
 
     for item in data:
+
         if not isinstance(item, dict):
             continue
 
-        status = normalize_status(item.get("estado", "Disponible"))
+        status = normalize_status(
+            item.get("estado", "Disponible")
+        )
+
         if status != "available":
             continue
 
-        try:
-            odds = float(
-                item.get(
-                    "cuota_decimal",
-                    item.get("odds")
-                )
+        odds = parse_odds(
+            item.get(
+                "cuota_decimal",
+                item.get("odds")
             )
-        except (TypeError, ValueError):
-            continue
+        )
 
-        if odds <= 1:
+        if odds is None:
             continue
 
         name = (
             item.get("seleccion")
             or item.get("name")
+            or item.get("etiqueta")
             or ""
         )
 
-        # Priorizamos la etiqueta exacta del JSON ("1X", "X2", "12") y usamos classify_selection como respaldo
-        etiqueta = str(item.get("etiqueta", "")).strip().upper()
-        outcomes = etiqueta_map.get(etiqueta) or classify_selection(name, home, away)
+        etiqueta = str(
+            item.get("etiqueta", "")
+        ).strip().upper()
+
+        outcomes = (
+            etiqueta_map.get(etiqueta)
+            or classify_selection(name, home, away)
+        )
 
         if len(outcomes) != 2:
             continue
@@ -133,6 +162,7 @@ def adapt_bet365_double_chance(data, home, away):
 
 
 def normalize_bet365(event):
+
     home = event.get("local", "")
     away = event.get("visitante", "")
     partido = event.get("partido", "")
@@ -142,23 +172,30 @@ def normalize_bet365(event):
 
     markets = []
 
-    # 1. Resultado normal
+    # 1. Resultado normal: formato nuevo y antiguo
+    resultado = event.get("cuotas")
+
+    if resultado is None:
+        resultado = event.get("resultado_partido")
+
     market = adapt_bet365_1x2(
-        event.get("resultado_partido"),
+        resultado,
         home,
         away,
         variant="normal"
     )
+
     if market:
         markets.append(market)
 
-    # 2. Supercuota / Cuotas mejoradas
+    # 2. Supercuotas: formato antiguo
     market = adapt_bet365_1x2(
         event.get("resultado_final_cuotas_mejoradas"),
         home,
         away,
         variant="supercuota"
     )
+
     if market:
         markets.append(market)
 
@@ -168,6 +205,7 @@ def normalize_bet365(event):
         home,
         away
     )
+
     if market:
         markets.append(market)
 
@@ -176,10 +214,10 @@ def normalize_bet365(event):
         "event_id": str(event.get("FI", "")),
         "sport": event.get("deporte", "Fútbol"),
         "league": event.get("liga", ""),
-        "match_name": partido,
+        "match_name": partido or f"{home} vs {away}",
         "home": home,
         "away": away,
-        "start_time": event.get("fecha"),
+        "start_time": event.get("horario") or event.get("fecha"),
         "event_status": "upcoming",
         "settlement_period": "REGULATION_90_MIN",
         "markets": markets

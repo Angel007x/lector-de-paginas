@@ -15,3 +15,35 @@ venv/
 # Python
 __pycache__/
 *.pyc
+
+# Perfil de Brave / Chromium
+pw_brave_cdp/
+
+# Caché y archivos temporales
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Variables sensibles
+.env
+.env.*
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Perfil del navegador Brave
+pw_brave_cdp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Archivos temporales
+*.log
