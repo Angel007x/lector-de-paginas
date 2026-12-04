@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -8,12 +7,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 
+ARCHIVO_TRIGGER = Path("./data/bet365_trigger.txt")
+ARCHIVO_DONE = Path("./data/bet365_done.txt")
+
 # ==========================================================
 # CONFIGURACION
 # ==========================================================
 
 URL_RESULTADO_PARTIDO = (
-    "https://www.bet365.pe/#/AC/B1/C1/D1002/G40/J99/Q1/F%5E2002/"
+    "https://www.bet365.pe/#/AC/B1/C1/D1002/G40/J99/Q1/F%5E2001/"
 )
 
 RUTAS_BRAVE = [
@@ -30,11 +32,12 @@ BRAVE = next(
 
 ARCHIVO_JSON_SALIDA = Path("./data/bet365.json")
 
+
 TIEMPO_CARGA = 5
 MAX_SCROLLS = 30
 
 HEADLESS = False
-
+PERFIL_BET365 = Path("./perfil_bet365")
 
 # ==========================================================
 # SELECTORES HTML
@@ -46,22 +49,25 @@ SELECTOR_EQUIPOS = ".ycl-4e3329"
 SELECTOR_CUOTAS = "[data-content]"
 SELECTOR_HORARIO = ".ycl-0eff40"
 
-# Menú de mercados
+# --- DESHABILITADO TEMPORALMENTE (DOBLE OPORTUNIDAD) ---
+ # Menú de mercados
 SELECTOR_MENU_MERCADOS = 'nav.rct-c5c7e0[data-tier="3"]'
 
-# Botón de mercado
+ # Botón de mercado
 SELECTOR_BOTONES_MERCADO = "button.rct-351fa8"
 
 TEXTOS_DOBLE_OPORTUNIDAD = [
-    "Doble oportunidad",
-    "Double chance",
-]
+     "Doble oportunidad",
+     "Double chance",
+ ]
+# -------------------------------------------------------
 
 EQUIVALENCIAS_EQUIPOS = {
     "nottm": "nottingham",
     "utd": "united",
     "ath": "atletico",
-}   
+}
+
 
 # ==========================================================
 # UTILIDADES
@@ -119,6 +125,7 @@ def normalizar_equipo(texto):
     ]
     return " ".join(palabras).strip()
 
+
 def crear_clave_partido(partido):
 
     return (
@@ -127,6 +134,8 @@ def crear_clave_partido(partido):
         normalizar_texto(partido.get("fecha")),
         normalizar_texto(partido.get("horario"))
     )
+
+
 # ==========================================================
 # EXTRACCION DEL HTML
 # ==========================================================
@@ -282,6 +291,7 @@ def extraer_partidos_html(pagina):
         "SELECTOR_HORARIO": SELECTOR_HORARIO
     })
 
+
 # ==========================================================
 # CARGAR TODOS LOS PARTIDOS
 # ==========================================================
@@ -330,6 +340,7 @@ def cargar_todos_los_partidos(pagina):
     pagina.wait_for_timeout(500)
 
     return extraer_partidos_html(pagina)
+
 
 # ==========================================================
 # PREPARAR RESULTADO DEL PARTIDO
@@ -393,182 +404,176 @@ def preparar_resultado_partido(partido):
 
 
 # ==========================================================
-# NAVEGAR A DOBLE OPORTUNIDAD
+# NAVEGAR A DOBLE OPORTUNIDAD (DESHABILITADO TEMPORALMENTE)
 # ==========================================================
-
-# ==========================================================
-# NAVEGAR A DOBLE OPORTUNIDAD
-# ==========================================================
-
 def abrir_doble_oportunidad(pagina):
 
-    print("\n[3] Cambiando a Doble oportunidad...")
+     print("\n[3] Cambiando a Doble oportunidad...")
 
-    menu = pagina.locator(SELECTOR_MENU_MERCADOS)
+     menu = pagina.locator(SELECTOR_MENU_MERCADOS)
 
-    menu.wait_for(
-        state="visible",
-        timeout=15000
-    )
+     menu.wait_for(
+         state="visible",
+         timeout=15000
+     )
 
-    pagina.wait_for_timeout(200)
+     pagina.wait_for_timeout(200)
 
-    botones = menu.locator(
-        SELECTOR_BOTONES_MERCADO
-    )
+     botones = menu.locator(
+         SELECTOR_BOTONES_MERCADO
+     )
 
-    objetivos_norm = [
-        normalizar_texto(etiqueta)
-        for etiqueta in TEXTOS_DOBLE_OPORTUNIDAD
-    ]
+     objetivos_norm = [
+         normalizar_texto(etiqueta)
+         for etiqueta in TEXTOS_DOBLE_OPORTUNIDAD
+     ]
 
-    boton_visible = None
+     boton_visible = None
 
-    for i in range(botones.count()):
+     for i in range(botones.count()):
 
-        candidato = botones.nth(i)
-        texto = candidato.inner_text().strip()
-        texto_norm = normalizar_texto(texto)
-        lineas_norm = [
-            normalizar_texto(linea)
-            for linea in texto.splitlines()
-            if linea.strip()
-        ]
+         candidato = botones.nth(i)
+         texto = candidato.inner_text().strip()
+         texto_norm = normalizar_texto(texto)
+         lineas_norm = [
+             normalizar_texto(linea)
+             for linea in texto.splitlines()
+             if linea.strip()
+         ]
 
-        coincide = any(
-            obj in lineas_norm or texto_norm == obj
-            for obj in objetivos_norm
-        )
+         coincide = any(
+             obj in lineas_norm or texto_norm == obj
+             for obj in objetivos_norm
+         )
 
-        if coincide and candidato.is_visible():
-            boton_visible = candidato
-            break
+         if coincide and candidato.is_visible():
+             boton_visible = candidato
+             break
 
-    if boton_visible is None:
+     if boton_visible is None:
 
-        raise RuntimeError(
-            f"No se encontró la pestaña para {TEXTOS_DOBLE_OPORTUNIDAD}."
-        )
+         raise RuntimeError(
+             f"No se encontró la pestaña para {TEXTOS_DOBLE_OPORTUNIDAD}."
+         )
 
-    cuotas_antes = pagina.evaluate(
-        """
-        ({ selectorPartido, selectorCuotas }) => {
-            const primero = document.querySelector(selectorPartido);
-            if (!primero) return [];
-            return [...primero.querySelectorAll(selectorCuotas)]
-                .map(el => (el.getAttribute('data-content') || '').trim());
-        }
-        """,
-        {
-            "selectorPartido": SELECTOR_PARTIDO,
-            "selectorCuotas": SELECTOR_CUOTAS,
-        },
-    )
+     cuotas_antes = pagina.evaluate(
+         """
+         ({ selectorPartido, selectorCuotas }) => {
+             const primero = document.querySelector(selectorPartido);
+             if (!primero) return [];
+             return [...primero.querySelectorAll(selectorCuotas)]
+                 .map(el => (el.getAttribute('data-content') || '').trim());
+         }
+         """,
+         {
+             "selectorPartido": SELECTOR_PARTIDO,
+             "selectorCuotas": SELECTOR_CUOTAS,
+         },
+     )
 
-    boton_visible.click()
+     boton_visible.click()
 
-    if not cuotas_antes:
-        pagina.wait_for_timeout(800)
-        return
+     if not cuotas_antes:
+         pagina.wait_for_timeout(800)
+         return
 
-    for _ in range(15):
-        pagina.wait_for_timeout(200)
+     for _ in range(15):
+         pagina.wait_for_timeout(200)
 
-        cuotas_cambiaron = pagina.evaluate(
-            """
-            ({ selectorPartido, selectorCuotas, cuotasPrevias }) => {
-                const primero = document.querySelector(selectorPartido);
-                if (!primero) return false;
-                const cuotasActuales = [...primero.querySelectorAll(selectorCuotas)]
-                    .map(el => (el.getAttribute('data-content') || '').trim());
-                return (
-                    cuotasActuales.length > 0 &&
-                    JSON.stringify(cuotasActuales) !== JSON.stringify(cuotasPrevias)
-                );
-            }
-            """,
-            {
-                "selectorPartido": SELECTOR_PARTIDO,
-                "selectorCuotas": SELECTOR_CUOTAS,
-                "cuotasPrevias": cuotas_antes,
-            },
-        )
+         cuotas_cambiaron = pagina.evaluate(
+             """
+             ({ selectorPartido, selectorCuotas, cuotasPrevias }) => {
+                 const primero = document.querySelector(selectorPartido);
+                 if (!primero) return false;
+                 const cuotasActuales = [...primero.querySelectorAll(selectorCuotas)]
+                     .map(el => (el.getAttribute('data-content') || '').trim());
+                 return (
+                     cuotasActuales.length > 0 &&
+                     JSON.stringify(cuotasActuales) !== JSON.stringify(cuotasPrevias)
+                 );
+             }
+             """,
+             {
+                 "selectorPartido": SELECTOR_PARTIDO,
+                 "selectorCuotas": SELECTOR_CUOTAS,
+                 "cuotasPrevias": cuotas_antes,
+             },
+         )
 
-        if cuotas_cambiaron:
-            pagina.wait_for_timeout(300)
-            break
+         if cuotas_cambiaron:
+             pagina.wait_for_timeout(300)
+             break
 
 
 def preparar_doble_oportunidad(partido):
 
-    cuotas = partido.get("cuotas", [])
+     cuotas = partido.get("cuotas", [])
 
-    selecciones = [
+     selecciones = [
 
-        {
-            "etiqueta": "1X",
+         {
+             "etiqueta": "1X",
 
-            "seleccion": (
-                partido.get("local", "") + " o Empate"
-            )
-        },
+             "seleccion": (
+                 partido.get("local", "") + " o Empate"
+             )
+         },
 
-        {
-            "etiqueta": "X2",
+         {
+             "etiqueta": "X2",
 
-            "seleccion": (
-                "Empate o " + partido.get("visitante", "")
-            )
-        },
+             "seleccion": (
+                 "Empate o " + partido.get("visitante", "")
+             )
+         },
 
-        {
-            "etiqueta": "12",
+         {
+             "etiqueta": "12",
 
-            "seleccion": (
-                partido.get("local", "") + " o "
-                + partido.get("visitante", "")
-            )
-        }
-    ]
+             "seleccion": (
+                 partido.get("local", "") + " o "
+                 + partido.get("visitante", "")
+             )
+         }
+     ]
 
-    resultado = []
+     resultado = []
 
-    for indice, seleccion in enumerate(selecciones):
+     for indice, seleccion in enumerate(selecciones):
 
-        cuota = (
-            convertir_cuota(cuotas[indice])
-            if indice < len(cuotas)
-            else None
-        )
+         cuota = (
+             convertir_cuota(cuotas[indice])
+             if indice < len(cuotas)
+             else None
+         )
 
-        if cuota is None:
-            continue
+         if cuota is None:
+             continue
 
-        resultado.append({
+         resultado.append({
 
-            "seleccion": seleccion["seleccion"],
+             "seleccion": seleccion["seleccion"],
 
-            "etiqueta": seleccion["etiqueta"],
+             "etiqueta": seleccion["etiqueta"],
 
-            "cuota_decimal": cuota,
+             "cuota_decimal": cuota,
 
-            "estado": "Disponible"
+             "estado": "Disponible"
 
-        })
+         })
 
-    return resultado
+     return resultado
 
-
-# ==========================================================
-# RELACIONAR LOS DOS MERCADOS
-# ==========================================================
+ #==========================================================
+ #RELACIONAR LOS DOS MERCADOS
+ #==========================================================
 
 def unificar_mercados(
     partidos_resultado,
-    partidos_doble
+    partidos_doble=None
 ):
 
-    print("\n[5] Unificando los mercados...")
+    print("\n[3] Preparando mercado Resultado del partido...")
 
     resultado_final = {}
 
@@ -583,10 +588,11 @@ def unificar_mercados(
         )
         resultado_final[identificador] = datos
 
+    #--- DESHABILITADO TEMPORALMENTE (CRUCE CON DOBLE OPORTUNIDAD) ---
     indice_partidos = {}
-
+    
     for identificador, datos in resultado_final.items():
-
+    
         clave = crear_clave_partido({
             "local": datos["local"],
             "visitante": datos["visitante"],
@@ -594,34 +600,34 @@ def unificar_mercados(
             "horario": datos["_horario"]
         })
         indice_partidos[clave] = identificador
-
+    
     encontrados = 0
-
-    for partido in partidos_doble:
-
+    
+    for partido in (partidos_doble or []):
+    
         clave = crear_clave_partido(partido)
         identificador = indice_partidos.get(clave)
-
+    
         if identificador is None:
-
+    
             clave_reducida = clave[:3]
             coincidencias = [
                 id_existente
                 for clave_existente, id_existente in indice_partidos.items()
                 if clave_existente[:3] == clave_reducida
             ]
-
+    
             if len(coincidencias) == 1:
                 identificador = coincidencias[0]
-
+    
         if identificador is None:
-
+    
             nuevo_id = (
                 "FI_" + partido.get("FI", "")
                 if partido.get("FI")
                 else "PARTIDO_DOBLE_" + "|".join(clave)
             )
-
+    
             resultado_final[nuevo_id] = {
                 "FI": partido.get("FI", ""),
                 "partido": partido.get(
@@ -640,18 +646,19 @@ def unificar_mercados(
                 "doble_oportunidad": preparar_doble_oportunidad(partido),
                 "_horario": partido.get("horario", "")
             }
-
+    
             if resultado_final[nuevo_id]["doble_oportunidad"]:
                 encontrados += 1
-
+    
             continue
-
+    
         resultado_final[identificador][
             "doble_oportunidad"
         ] = preparar_doble_oportunidad(partido)
-
+    
         if resultado_final[identificador]["doble_oportunidad"]:
             encontrados += 1
+    # -----------------------------------------------------------------
 
     partidos = list(resultado_final.values())
 
@@ -663,16 +670,12 @@ def unificar_mercados(
     print(f"[INFO] Sin doble oportunidad: {len(partidos) - encontrados}")
     print("[DEBUG HULL DOBLE]", [p for p in partidos_doble if "hull" in normalizar_texto(p.get("local"))])
 
-    
     return partidos
-
-    
 
 
 # ==========================================================
 # GUARDAR JSON
 # ==========================================================
-
 
 def guardar_json(datos):
     ARCHIVO_JSON_SALIDA.parent.mkdir(
@@ -697,157 +700,174 @@ def guardar_json(datos):
     )
 
 
-
 def main():
 
     print("=" * 65)
     print("BET365 - SCRAPER HTML")
+    print("RESULTADO DEL PARTIDO")
     print("RESULTADO DEL PARTIDO + DOBLE OPORTUNIDAD")
     print("=" * 65)
 
     tiempo_inicio = time.monotonic()
 
-    partidos_resultado = {}
-    partidos_doble_oportunidad = {}
+    partidos_resultado = []
+    partidos_doble_oportunidad = []
     partidos_json_final = []
+    PERFIL_BET365.mkdir(parents=True, exist_ok=True)
+
+    ARCHIVO_TRIGGER.parent.mkdir(parents=True, exist_ok=True)
+    if ARCHIVO_TRIGGER.exists():
+        ARCHIVO_TRIGGER.unlink(missing_ok=True)
+    if ARCHIVO_DONE.exists():
+        ARCHIVO_DONE.unlink(missing_ok=True)
 
     with sync_playwright() as p:
 
-        argumentos = {
-            "headless": False,
+        # Primera apertura visible para login manual
+        args_contexto = {
+            "user_data_dir": str(PERFIL_BET365.resolve()),
+            "headless": HEADLESS,
+            "viewport": {
+                "width": 1366,
+                "height": 768
+            },
             "args": [
-                "--disable-blink-features=AutomationControlled"
+                "--disable-blink-features=AutomationControlled",
             ]
         }
 
         if BRAVE:
-            argumentos["executable_path"] = BRAVE
+            args_contexto["executable_path"] = BRAVE
 
-        navegador = p.chromium.launch(**argumentos)
+        contexto = p.chromium.launch_persistent_context(**args_contexto)
+        pagina = contexto.pages[0] if contexto.pages else contexto.new_page()
+        for extra in contexto.pages[1:]:
+            try:
+                extra.close()
+            except Exception:
+                pass
 
-        contexto = navegador.new_context(
-            viewport={
-                "width": 1366,
-                "height": 768
-            }
-        )
+        cdp = contexto.new_cdp_session(pagina)
+        ventana_info = cdp.send("Browser.getWindowForTarget")
+        window_id = ventana_info["windowId"]
 
-        pagina = contexto.new_page()
+        def ocultar_ventana():
+            try:
+                cdp.send("Browser.setWindowBounds", {
+                    "windowId": window_id,
+                    "bounds": {
+                        "left": -2400,
+                        "top": -2400,
+                        "width": 1366,
+                        "height": 768,
+                        "windowState": "normal"
+                    }
+                })
+            except Exception as e:
+                print(f"[AVISO] No se pudo mover la ventana: {e}")
 
-        try:
+        def ejecutar_ciclo_extraccion(es_primera_vez: bool):
+            nonlocal partidos_resultado, partidos_doble_oportunidad, partidos_json_final
 
-            # ==========================================
-            # 1. ABRIR RESULTADO DEL PARTIDO
-            # ==========================================
+            if es_primera_vez:
+                print("\n[1] Abriendo Bet365 para inicio de sesión...")
+                pagina.goto(
+                    URL_RESULTADO_PARTIDO,
+                    wait_until="domcontentloaded",
+                    timeout=60000
+                )
+                pagina.locator(SELECTOR_PARTIDO).first.wait_for(
+                    state="visible",
+                    timeout=15000
+                )
+                pagina.wait_for_timeout(600)
 
-            print("\n[1] Abriendo Bet365...")
+                print("\n[LOGIN MANUAL]")
+                print("1. Inicia sesión en Bet365 si lo necesitas.")
+                print("2. Vuelve aquí y presiona ENTER para ocultar la ventana y extraer...")
+                input()
 
-            pagina.goto(
-                URL_RESULTADO_PARTIDO,
-                wait_until="domcontentloaded",
-                timeout=60000
+                ocultar_ventana()
+                pagina.wait_for_timeout(400)
+            else:
+                print("\n[1] Refrescando Bet365 en sesión activa...")
+                pagina.evaluate("window.scrollTo(0, 0)")
+                pagina.reload(
+                    wait_until="domcontentloaded",
+                    timeout=60000
+                )
+                # Si al recargar cayó en otra ruta hash y no en la URL objetivo, navegamos
+                if URL_RESULTADO_PARTIDO.split("#")[-1] not in pagina.url:
+                    pagina.goto(
+                        URL_RESULTADO_PARTIDO,
+                        wait_until="domcontentloaded",
+                        timeout=60000
+                    )
+                pagina.locator(SELECTOR_PARTIDO).first.wait_for(
+                    state="visible",
+                    timeout=20000
+                )
+                pagina.wait_for_timeout(1000)
+
+            texto_body = pagina.locator("body").inner_text()
+            hay_login = any(
+                p in texto_body.lower()
+                for p in ["iniciar sesión", "iniciar sesion", "log in", "registrarse", "join"]
             )
-            pagina.locator(SELECTOR_PARTIDO).first.wait_for(
-                state="visible",
-                timeout=15000
-            )
-            pagina.wait_for_timeout(600)
+            tiene_moneda = any(m in texto_body for m in ["S/", "$", "€"])
 
-            # ==========================================
-            # 2. EXTRAER RESULTADO DEL PARTIDO
-            # ==========================================
+            if tiene_moneda and not hay_login:
+                print("[SESION] Probablemente iniciada (se detecta moneda/saldo y sin botón de login)")
+            elif hay_login:
+                print("[SESION] NO iniciada (se ve opción de login/registro)")
+            else:
+                print("[SESION] Dudosa")
 
             print("\n[2] Extrayendo resultado del partido...")
-
             partidos_resultado = extraer_partidos_html(pagina)
-
-            print(
-                f"[OK] Partidos encontrados: "
-                f"{len(partidos_resultado)}"
-            )
-
-            # ==========================================
-            # 3. CAMBIAR A DOBLE OPORTUNIDAD
-            # ==========================================
-
+            print(f"[OK] Partidos encontrados: {len(partidos_resultado)}")
             abrir_doble_oportunidad(pagina)
 
-            # ==========================================
-            # 4. EXTRAER DOBLE OPORTUNIDAD
-            # ==========================================
-
             print("\n[4] Extrayendo doble oportunidad...")
+            partidos_doble_oportunidad = extraer_partidos_html(pagina)
+            print(f"[OK] Partidos con doble oportunidad extraídos: {len(partidos_doble_oportunidad)}")
 
-            partidos_doble_oportunidad = extraer_partidos_html(
-                pagina
-            )
+            partidos_json_final = unificar_mercados(partidos_resultado, partidos_doble_oportunidad)
 
-            print(
-                f"[OK] Partidos encontrados: "
-                f"{len(partidos_doble_oportunidad)}"
-            )
-
-            # ==========================================
-            # 5. UNIFICAR AMBOS MERCADOS
-            # ==========================================
-
-            partidos_json_final = unificar_mercados(
-                partidos_resultado,
-                partidos_doble_oportunidad
-            )
-
-            # ==========================================
-            # 6. GUARDAR JSON
-            # ==========================================
-
-            print("\n[6] Guardando archivo JSON...")
-
+            print("\n[4] Guardando archivo JSON...")
             guardar_json(partidos_json_final)
 
-            # ==========================================
-            # 7. RESUMEN FINAL
-            # ==========================================
+            ARCHIVO_DONE.write_text("done\n", encoding="utf-8")
+            print("[RESIDENTE] Ciclo listo. Esperando siguiente señal...")
 
-            tiempo_fin = time.monotonic()
+        try:
+            # Primera ejecución inmediata al arrancar
+            ejecutar_ciclo_extraccion(es_primera_vez=True)
 
-            tiempo_total = tiempo_fin - tiempo_inicio
+            # Bucle en espera con bajo consumo de CPU hasta que main.py pida otro ciclo
+            while True:
+                if ARCHIVO_TRIGGER.exists():
+                    try:
+                        ARCHIVO_TRIGGER.unlink(missing_ok=True)
+                    except Exception:
+                        pass
 
-            minutos = int(tiempo_total // 60)
-            segundos = int(tiempo_total % 60)
+                    if ARCHIVO_DONE.exists():
+                        try:
+                            ARCHIVO_DONE.unlink(missing_ok=True)
+                        except Exception:
+                            pass
 
-            print("\n" + "=" * 65)
-            print("PROCESO TERMINADO")
-            print("=" * 65)
+                    ejecutar_ciclo_extraccion(es_primera_vez=False)
 
-            print(
-                f"Partidos en resultado del partido: "
-                f"{len(partidos_resultado)}"
-            )
-
-            print(
-                f"Partidos en doble oportunidad: "
-                f"{len(partidos_doble_oportunidad)}"
-            )
-
-            print(
-                f"Partidos incluidos en JSON: "
-                f"{len(partidos_json_final)}"
-            )
-
-            print(
-                f"\n[TIEMPO TOTAL]: "
-                f"{minutos}m {segundos}s "
-                f"({tiempo_total:.2f} segundos)"
-            )
-
-            print(
-                "[ARCHIVO]",
-                ARCHIVO_JSON_SALIDA.resolve()
-            )
+                time.sleep(1)
 
         finally:
+            try:
+                contexto.close()
+            except Exception:
+                pass
 
-            navegador.close()
 
 # ==================================================
 # PUNTO DE ENTRADA

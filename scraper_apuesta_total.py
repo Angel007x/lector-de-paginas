@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 from time import perf_counter
 from urllib.parse import urlsplit
 from datetime import datetime, timezone, timedelta
-
+from pathlib import Path
 from browser_manager import BrowserManager
 
 
@@ -24,6 +24,9 @@ URL_TOMORROW = (
     "https://www.apuestatotal.com/"
     "apuestas-deportivas/?fpath=/es-pe/spbkv3/sports/1/tomorrow"
 )
+
+APUESTA_TOTAL_TRIGGER = Path("./data/apuesta_total_trigger.txt")
+APUESTA_TOTAL_DONE = Path("./data/apuesta_total_done.txt")
 
 TIMEZONE = ZoneInfo("America/Lima")
 
@@ -497,28 +500,28 @@ async def process_events(page, today_events, tomorrow_events):
 
     print("\n========== PARTIDOS SELECCIONADOS ==========")
 
-    for i, event in enumerate(selected, start=1):
+    # for i, event in enumerate(selected, start=1):
 
-        participants = event.get("Participants", [])
+    #     participants = event.get("Participants", [])
 
-        team_a = (
-            participants[0].get("Name", "")
-            if len(participants) > 0 else ""
-        )
+    #     team_a = (
+    #         participants[0].get("Name", "")
+    #         if len(participants) > 0 else ""
+    #     )
 
-        team_b = (
-            participants[1].get("Name", "")
-            if len(participants) > 1 else ""
-        )
+    #     team_b = (
+    #         participants[1].get("Name", "")
+    #         if len(participants) > 1 else ""
+    #     )
 
-        event_date = parse_event_date(
-            event.get("StartEventDate")
-        )
+    #     event_date = parse_event_date(
+    #         event.get("StartEventDate")
+    #     )
 
-        print(
-            f"{i}. {team_a} vs {team_b} | "
-            f"{event_date.strftime('%d/%m %H:%M')}"
-        )
+    #     print(
+    #         f"{i}. {team_a} vs {team_b} | "
+    #         f"{event_date.strftime('%d/%m %H:%M')}"
+    #     )
 
     # ==========================================
     # CONSULTAR MERCADOS
@@ -606,50 +609,97 @@ async def main():
 
     global captured_events
 
+    APUESTA_TOTAL_TRIGGER.parent.mkdir(parents=True, exist_ok=True)
+    if APUESTA_TOTAL_TRIGGER.exists():
+        APUESTA_TOTAL_TRIGGER.unlink(missing_ok=True)
+    if APUESTA_TOTAL_DONE.exists():
+        APUESTA_TOTAL_DONE.unlink(missing_ok=True)
+
     browser = BrowserManager()
-
-    start = perf_counter()
-
     response_tasks = set()
 
+    async def ejecutar_ciclo_apuesta_total(page, load_events):
+        ciclo_start = perf_counter()
+
+        print("\n===================================")
+        print("CAPTURANDO PARTIDOS DE HOY")
+        print("===================================")
+
+        today_events = await load_events(URL_TODAY)
+        if today_events is None:
+            print("AVISO: No se obtuvieron eventos de hoy en este ciclo.")
+            return
+
+        print("\n===================================")
+        print("CAPTURANDO PARTIDOS DE MAÑANA")
+        print("===================================")
+
+        tomorrow_events = await load_events(URL_TOMORROW)
+        if tomorrow_events is None:
+            print("AVISO: No se obtuvieron eventos de mañana en este ciclo.")
+            return
+
+        await process_events(
+            page,
+            today_events,
+            tomorrow_events
+        )
+
+        print(
+            "\nTiempo total:",
+            round(perf_counter() - ciclo_start, 2),
+            "segundos"
+        )
+
     try:
-
-        print("Iniciando navegador...")
-
+        print("Iniciando navegador residente...")
         await browser.start()
 
         page = await browser.context.new_page()
-
         browser.pages["apuesta_total"] = page
 
-        def schedule_response(response):
 
+        try:
+            cdp_at = await browser.context.new_cdp_session(page)
+            win_info = await cdp_at.send("Browser.getWindowForTarget")
+            win_id = win_info.get("windowId")
+            if win_id is not None:
+                await cdp_at.send(
+                    "Browser.setWindowBounds",
+                    {
+                        "windowId": win_id,
+                        "bounds": {
+                            "left": -2400,
+                            "top": -2400,
+                            "width": 1366,
+                            "height": 768,
+                            "windowState": "normal",
+                        },
+                    },
+                )
+        except Exception as e:
+            print(f"[AVISO] No se pudo mover ventana de Apuesta Total: {e}")
+
+        def schedule_response(response):
             task = asyncio.create_task(
                 monitor_response(response)
             )
-
             response_tasks.add(task)
-
             task.add_done_callback(
                 response_tasks.discard
             )
 
-        # Registrar listener antes de navegar
         page.on("response", schedule_response)
 
-        # ==========================================
-        # FUNCION PARA CAPTURAR CADA ENLACE
-        # ==========================================
-
         async def load_events(target_url):
-
             global captured_events
 
             captured_events = None
 
             await page.goto(
                 target_url,
-                wait_until="domcontentloaded"
+                wait_until="domcontentloaded",
+                timeout=60000
             )
 
             print("Esperando snapshot de eventos...")
@@ -660,28 +710,22 @@ async def main():
                 captured_events is None
                 and perf_counter() < deadline
             ):
-
                 await asyncio.sleep(0.25)
 
             if response_tasks:
-
                 await asyncio.gather(
                     *list(response_tasks),
                     return_exceptions=True
                 )
 
             if captured_events is None:
-
                 print("ERROR: No se recibió snapshot.")
-
                 return None
 
             events = find_event_list(captured_events)
 
             if events is None:
-
                 print("ERROR: No se encontró la lista de eventos.")
-
                 return None
 
             print("Snapshot recibido correctamente.")
@@ -689,63 +733,40 @@ async def main():
 
             return events
 
-        # ==========================================
-        # PRIMER ENLACE: PARTIDOS DE HOY
-        # ==========================================
+        # Primera extracción inmediata al arrancar
+        await ejecutar_ciclo_apuesta_total(page, load_events)
+        APUESTA_TOTAL_DONE.write_text("done\n", encoding="utf-8")
+        print("[APUESTA TOTAL RESIDENTE] Ciclo listo. Esperando siguiente señal...")
 
-        print("\n===================================")
-        print("CAPTURANDO PARTIDOS DE HOY")
-        print("===================================")
+        # Bucle en espera hasta que main.py pida otro ciclo
+        while True:
+            if APUESTA_TOTAL_TRIGGER.exists():
+                try:
+                    APUESTA_TOTAL_TRIGGER.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                if APUESTA_TOTAL_DONE.exists():
+                    try:
+                        APUESTA_TOTAL_DONE.unlink(missing_ok=True)
+                    except Exception:
+                        pass
 
-        today_events = await load_events(URL_TODAY)
+                await ejecutar_ciclo_apuesta_total(page, load_events)
+                APUESTA_TOTAL_DONE.write_text("done\n", encoding="utf-8")
+                print("[APUESTA TOTAL RESIDENTE] Ciclo listo. Esperando siguiente señal...")
 
-        if today_events is None:
-            return
-
-        # ==========================================
-        # SEGUNDO ENLACE: PARTIDOS DE MAÑANA
-        # ==========================================
-
-        print("\n===================================")
-        print("CAPTURANDO PARTIDOS DE MAÑANA")
-        print("===================================")
-
-        tomorrow_events = await load_events(URL_TOMORROW)
-
-        if tomorrow_events is None:
-            return
-
-        # ==========================================
-        # PROCESAR AMBAS LISTAS
-        # ==========================================
-
-        await process_events(
-            page,
-            today_events,
-            tomorrow_events
-        )
-
-        print(
-            "\nTiempo total:",
-            round(perf_counter() - start, 2),
-            "segundos"
-        )
+            await asyncio.sleep(1)
 
     except Exception as error:
-
         print(f"ERROR GENERAL: {error}")
 
     finally:
-
         if response_tasks:
-
             await asyncio.gather(
                 *list(response_tasks),
                 return_exceptions=True
             )
-
         await browser.close()
-
         print("Navegador cerrado.")
 
 

@@ -1,1567 +1,1046 @@
 [
   {
-    "event_id": null,
-    "partido": "Juventus FC vs US Sassuolo Calcio",
+    "event_id": "96477570",
+    "partido": "Universitario de Deportes vs Sport Huancayo",
     "equipos": {
-      "local": "Juventus FC",
-      "visitante": "US Sassuolo Calcio"
+      "local": "Universitario de Deportes",
+      "visitante": "Sport Huancayo"
     },
-    "liga": "Italia - Coppa Italia",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
+    "liga": "Perú - Liga1",
+    "fecha_hora_texto": "04/12 20:30",
+    "fecha_inicio": "2026-12-04T20:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/universitario-de-deportes-sport-huancayo/96477570/",
     "resultado_partido": [
       {
-        "selection_id": "10868654306",
+        "selection_id": "10956025427",
         "nombre": "1",
-        "cuota": 1.55
+        "cuota": 1.57
       },
       {
-        "selection_id": "10868654307",
+        "selection_id": "10956025428",
         "nombre": "X",
-        "cuota": 3.25
+        "cuota": 4.3
       },
       {
-        "selection_id": "10868654308",
+        "selection_id": "10956025429",
         "nombre": "2",
+        "cuota": 6.4
+      }
+    ],
+    "doble_oportunidad": []
+  },
+  {
+    "event_id": "92462380",
+    "partido": "FC Barcelona vs RC Celta de Vigo",
+    "equipos": {
+      "local": "FC Barcelona",
+      "visitante": "RC Celta de Vigo"
+    },
+    "liga": "España - LaLiga",
+    "fecha_hora_texto": "05/12 15:00",
+    "fecha_inicio": "2026-12-05T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/fc-barcelona-rc-celta-de-vigo/92462380/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959362471",
+        "nombre": "1",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10959362472",
+        "nombre": "X",
         "cuota": 8.25
+      },
+      {
+        "selection_id": "10959362473",
+        "nombre": "2",
+        "cuota": 17.0
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10868654322",
+        "selection_id": "10410846616",
+        "nombre": "1X",
+        "cuota": 1.04
+      },
+      {
+        "selection_id": "10410846618",
+        "nombre": "12",
+        "cuota": 1.09
+      },
+      {
+        "selection_id": "10410846617",
+        "nombre": "2X",
+        "cuota": 5.2
+      }
+    ]
+  },
+  {
+    "event_id": "95268469",
+    "partido": "Bayer 04 Leverkusen vs Borussia Monchengladbach",
+    "equipos": {
+      "local": "Bayer 04 Leverkusen",
+      "visitante": "Borussia Monchengladbach"
+    },
+    "liga": "Alemania - Bundesliga",
+    "fecha_hora_texto": "05/12 09:30",
+    "fecha_inicio": "2026-12-05T09:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/bayer-04-leverkusen-borussia-monchengladbach/95268469/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959340377",
+        "nombre": "1",
+        "cuota": 1.32
+      },
+      {
+        "selection_id": "10959340378",
+        "nombre": "X",
+        "cuota": 6.5
+      },
+      {
+        "selection_id": "10959340379",
+        "nombre": "2",
+        "cuota": 8.75
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10774259474",
+        "nombre": "1X",
+        "cuota": 1.1
+      },
+      {
+        "selection_id": "10774259476",
+        "nombre": "12",
+        "cuota": 1.13
+      },
+      {
+        "selection_id": "10774259475",
+        "nombre": "2X",
+        "cuota": 3.55
+      }
+    ]
+  },
+  {
+    "event_id": "95079504",
+    "partido": "AC Monza vs Como 1907",
+    "equipos": {
+      "local": "AC Monza",
+      "visitante": "Como 1907"
+    },
+    "liga": "Italia - Serie A",
+    "fecha_hora_texto": "05/12 09:00",
+    "fecha_inicio": "2026-12-05T09:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/ac-monza-como-1907/95079504/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959339241",
+        "nombre": "1",
+        "cuota": 7.4
+      },
+      {
+        "selection_id": "10959339242",
+        "nombre": "X",
+        "cuota": 5.1
+      },
+      {
+        "selection_id": "10959339243",
+        "nombre": "2",
+        "cuota": 1.44
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10749141841",
+        "nombre": "1X",
+        "cuota": 2.92
+      },
+      {
+        "selection_id": "10749141843",
+        "nombre": "12",
+        "cuota": 1.18
+      },
+      {
+        "selection_id": "10749141842",
+        "nombre": "2X",
+        "cuota": 1.12
+      }
+    ]
+  },
+  {
+    "event_id": "95079376",
+    "partido": "Frosinone vs Inter de Milán",
+    "equipos": {
+      "local": "Frosinone",
+      "visitante": "Inter de Milán"
+    },
+    "liga": "Italia - Serie A",
+    "fecha_hora_texto": "05/12 12:00",
+    "fecha_inicio": "2026-12-05T12:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/frosinone-inter-de-milan/95079376/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959359406",
+        "nombre": "1",
+        "cuota": 5.6
+      },
+      {
+        "selection_id": "10959359407",
+        "nombre": "X",
+        "cuota": 5.4
+      },
+      {
+        "selection_id": "10959359408",
+        "nombre": "2",
+        "cuota": 1.52
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10749114866",
+        "nombre": "1X",
+        "cuota": 2.65
+      },
+      {
+        "selection_id": "10749114868",
+        "nombre": "12",
+        "cuota": 1.17
+      },
+      {
+        "selection_id": "10749114867",
+        "nombre": "2X",
+        "cuota": 1.18
+      }
+    ]
+  },
+  {
+    "event_id": "95079279",
+    "partido": "SSC Napoli vs US Lecce",
+    "equipos": {
+      "local": "SSC Napoli",
+      "visitante": "US Lecce"
+    },
+    "liga": "Italia - Serie A",
+    "fecha_hora_texto": "05/12 14:45",
+    "fecha_inicio": "2026-12-05T14:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/ssc-napoli-us-lecce/95079279/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959361154",
+        "nombre": "1",
+        "cuota": 1.37
+      },
+      {
+        "selection_id": "10959361155",
+        "nombre": "X",
+        "cuota": 5.4
+      },
+      {
+        "selection_id": "10959361156",
+        "nombre": "2",
+        "cuota": 9.0
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10749095619",
         "nombre": "1X",
         "cuota": 1.09
       },
       {
-        "selection_id": "10868654324",
+        "selection_id": "10749095621",
         "nombre": "12",
-        "cuota": 1.32
+        "cuota": 1.16
       },
       {
-        "selection_id": "10868654323",
+        "selection_id": "10749095620",
+        "nombre": "2X",
+        "cuota": 3.3
+      }
+    ]
+  },
+  {
+    "event_id": "95268480",
+    "partido": "RB Leipzig vs FSV Mainz 05",
+    "equipos": {
+      "local": "RB Leipzig",
+      "visitante": "FSV Mainz 05"
+    },
+    "liga": "Alemania - Bundesliga",
+    "fecha_hora_texto": "05/12 09:30",
+    "fecha_inicio": "2026-12-05T09:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/rb-leipzig-fsv-mainz-05/95268480/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959339632",
+        "nombre": "1",
+        "cuota": 1.6
+      },
+      {
+        "selection_id": "10959339633",
+        "nombre": "X",
+        "cuota": 4.85
+      },
+      {
+        "selection_id": "10959339634",
+        "nombre": "2",
+        "cuota": 5.2
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10774261045",
+        "nombre": "1X",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10774261047",
+        "nombre": "12",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10774261046",
         "nombre": "2X",
         "cuota": 2.45
       }
     ]
   },
   {
-    "event_id": null,
-    "partido": "Tottenham Hotspur vs Fulham",
+    "event_id": "96143683",
+    "partido": "Chelsea FC vs Liverpool FC",
     "equipos": {
-      "local": "Tottenham Hotspur",
-      "visitante": "Fulham"
+      "local": "Chelsea FC",
+      "visitante": "Liverpool FC"
     },
     "liga": "Inglaterra - Premier League",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
+    "fecha_hora_texto": "05/12 07:30",
+    "fecha_inicio": "2026-12-05T07:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/chelsea-fc-liverpool-fc/96143683/",
     "resultado_partido": [
       {
-        "selection_id": "10856258175",
-        "nombre": "1",
-        "cuota": 4.0
-      },
-      {
-        "selection_id": "10856258176",
-        "nombre": "X",
-        "cuota": 3.35
-      },
-      {
-        "selection_id": "10856258177",
-        "nombre": "2",
-        "cuota": 1.91
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10856258191",
-        "nombre": "1X",
-        "cuota": 1.87
-      },
-      {
-        "selection_id": "10856258193",
-        "nombre": "12",
-        "cuota": 1.34
-      },
-      {
-        "selection_id": "10856258192",
-        "nombre": "2X",
-        "cuota": 1.25
-      }
-    ]
-  },
-  {
-    "event_id": null,
-    "partido": "Real Jaen CF vs Valencia CF",
-    "equipos": {
-      "local": "Real Jaen CF",
-      "visitante": "Valencia CF"
-    },
-    "liga": "España - Copa Del Rey",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10931904003",
-        "nombre": "1",
-        "cuota": 4.45
-      },
-      {
-        "selection_id": "10931904004",
-        "nombre": "X",
-        "cuota": 3.15
-      },
-      {
-        "selection_id": "10931904005",
-        "nombre": "2",
-        "cuota": 1.83
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10931904205",
-        "nombre": "1X",
-        "cuota": 1.93
-      },
-      {
-        "selection_id": "10931904207",
-        "nombre": "12",
-        "cuota": 1.33
-      },
-      {
-        "selection_id": "10931904206",
-        "nombre": "2X",
-        "cuota": 1.2
-      }
-    ]
-  },
-  {
-    "event_id": null,
-    "partido": "AFC Ajax vs FC Den Bosch",
-    "equipos": {
-      "local": "AFC Ajax",
-      "visitante": "FC Den Bosch"
-    },
-    "liga": "Países Bajos - KNVB Beker",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10947622109",
-        "nombre": "1",
-        "cuota": 1.01
-      },
-      {
-        "selection_id": "10947622110",
-        "nombre": "X",
-        "cuota": 15.0
-      },
-      {
-        "selection_id": "10947622111",
-        "nombre": "2",
-        "cuota": 40.0
-      }
-    ],
-    "doble_oportunidad": []
-  },
-  {
-    "event_id": null,
-    "partido": "SD Amorebieta vs CA Osasuna",
-    "equipos": {
-      "local": "SD Amorebieta",
-      "visitante": "CA Osasuna"
-    },
-    "liga": "España - Copa Del Rey",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10931909571",
-        "nombre": "1",
-        "cuota": 26.0
-      },
-      {
-        "selection_id": "10931909572",
-        "nombre": "X",
-        "cuota": 6.8
-      },
-      {
-        "selection_id": "10931909573",
-        "nombre": "2",
-        "cuota": 1.08
-      }
-    ],
-    "doble_oportunidad": []
-  },
-  {
-    "event_id": "96104096",
-    "partido": "Toulouse FC vs Paris Saint-Germain",
-    "equipos": {
-      "local": "Toulouse FC",
-      "visitante": "Paris Saint-Germain"
-    },
-    "liga": "Francia - Ligue 1",
-    "fecha_hora_texto": "04/12 14:45",
-    "fecha_inicio": "2026-12-04T14:45:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/toulouse-fc-paris-saint-germain/96104096/",
-    "resultado_partido": [
-      {
-        "selection_id": "10956003711",
-        "nombre": "1",
-        "cuota": 6.2
-      },
-      {
-        "selection_id": "10956003712",
-        "nombre": "X",
-        "cuota": 5.1
-      },
-      {
-        "selection_id": "10956003713",
-        "nombre": "2",
-        "cuota": 1.5
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10882189550",
-        "nombre": "1X",
-        "cuota": 2.72
-      },
-      {
-        "selection_id": "10882189552",
-        "nombre": "12",
-        "cuota": 1.18
-      },
-      {
-        "selection_id": "10882189551",
-        "nombre": "2X",
-        "cuota": 1.16
-      }
-    ]
-  },
-  {
-    "event_id": "95268485",
-    "partido": "FC Bayern Munchen vs SC Paderborn 07",
-    "equipos": {
-      "local": "FC Bayern Munchen",
-      "visitante": "SC Paderborn 07"
-    },
-    "liga": "Alemania - Bundesliga",
-    "fecha_hora_texto": "04/12 14:30",
-    "fecha_inicio": "2026-12-04T14:30:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/fc-bayern-munchen-sc-paderborn-07/95268485/",
-    "resultado_partido": [
-      {
-        "selection_id": "10955971773",
-        "nombre": "1",
-        "cuota": 1.17
-      },
-      {
-        "selection_id": "10955971774",
-        "nombre": "X",
-        "cuota": 9.0
-      },
-      {
-        "selection_id": "10955971775",
-        "nombre": "2",
-        "cuota": 17.5
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10774262301",
-        "nombre": "1X",
-        "cuota": 1.04
-      },
-      {
-        "selection_id": "10774262303",
-        "nombre": "12",
-        "cuota": 1.08
-      },
-      {
-        "selection_id": "10774262302",
-        "nombre": "2X",
-        "cuota": 5.7
-      }
-    ]
-  },
-  {
-    "event_id": null,
-    "partido": "CD Coria vs Málaga CF",
-    "equipos": {
-      "local": "CD Coria",
-      "visitante": "Málaga CF"
-    },
-    "liga": "España - Copa Del Rey",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10931910488",
+        "selection_id": "10887309436",
         "nombre": "1",
         "cuota": 3.25
       },
       {
-        "selection_id": "10931910489",
+        "selection_id": "10887309437",
         "nombre": "X",
-        "cuota": 2.62
+        "cuota": 3.7
       },
       {
-        "selection_id": "10931910490",
+        "selection_id": "10887309438",
         "nombre": "2",
-        "cuota": 2.37
+        "cuota": 2.12
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10931910549",
+        "selection_id": "10887309452",
         "nombre": "1X",
-        "cuota": 1.55
+        "cuota": 1.75
       },
       {
-        "selection_id": "10931910551",
+        "selection_id": "10887309454",
         "nombre": "12",
-        "cuota": 1.39
+        "cuota": 1.27
       },
       {
-        "selection_id": "10931910550",
+        "selection_id": "10887309453",
         "nombre": "2X",
-        "cuota": 1.28
+        "cuota": 1.36
       }
     ]
   },
   {
-    "event_id": "94159065",
-    "partido": "Bologna FC vs AS Roma",
+    "event_id": "96143681",
+    "partido": "Manchester United vs Coventry City",
     "equipos": {
-      "local": "Bologna FC",
-      "visitante": "AS Roma"
+      "local": "Manchester United",
+      "visitante": "Coventry City"
     },
-    "liga": "Italia - Serie A",
-    "fecha_hora_texto": "04/12 14:45",
-    "fecha_inicio": "2026-12-04T14:45:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/bologna-fc-as-roma/94159065/",
+    "liga": "Inglaterra - Premier League",
+    "fecha_hora_texto": "05/12 10:00",
+    "fecha_inicio": "2026-12-05T10:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/manchester-united-coventry-city/96143681/",
     "resultado_partido": [
       {
-        "selection_id": "10955994360",
+        "selection_id": "10959342165",
         "nombre": "1",
-        "cuota": 5.5
+        "cuota": 1.6
       },
       {
-        "selection_id": "10955994361",
+        "selection_id": "10959342166",
         "nombre": "X",
-        "cuota": 4.2
+        "cuota": 4.8
       },
       {
-        "selection_id": "10955994362",
+        "selection_id": "10959342167",
         "nombre": "2",
-        "cuota": 1.65
+        "cuota": 5.3
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10625760850",
+        "selection_id": "10887307609",
         "nombre": "1X",
-        "cuota": 2.32
+        "cuota": 1.19
       },
       {
-        "selection_id": "10625760852",
+        "selection_id": "10887307611",
+        "nombre": "12",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10887307610",
+        "nombre": "2X",
+        "cuota": 2.47
+      }
+    ]
+  },
+  {
+    "event_id": "96104348",
+    "partido": "AS Mónaco vs Angers SCO",
+    "equipos": {
+      "local": "AS Mónaco",
+      "visitante": "Angers SCO"
+    },
+    "liga": "Francia - Ligue 1",
+    "fecha_hora_texto": "05/12 14:45",
+    "fecha_inicio": "2026-12-05T14:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/as-monaco-angers-sco/96104348/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959362144",
+        "nombre": "1",
+        "cuota": 1.29
+      },
+      {
+        "selection_id": "10959362145",
+        "nombre": "X",
+        "cuota": 6.3
+      },
+      {
+        "selection_id": "10959362146",
+        "nombre": "2",
+        "cuota": 10.75
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10882222140",
+        "nombre": "1X",
+        "cuota": 1.08
+      },
+      {
+        "selection_id": "10882222142",
+        "nombre": "12",
+        "cuota": 1.13
+      },
+      {
+        "selection_id": "10882222141",
+        "nombre": "2X",
+        "cuota": 3.85
+      }
+    ]
+  },
+  {
+    "event_id": "96412552",
+    "partido": "AFC Bournemouth vs Hull City",
+    "equipos": {
+      "local": "AFC Bournemouth",
+      "visitante": "Hull City"
+    },
+    "liga": "Inglaterra - Premier League",
+    "fecha_hora_texto": "05/12 10:00",
+    "fecha_inicio": "2026-12-05T10:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/afc-bournemouth-hull-city/96412552/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959344631",
+        "nombre": "1",
+        "cuota": 1.42
+      },
+      {
+        "selection_id": "10959344632",
+        "nombre": "X",
+        "cuota": 5.1
+      },
+      {
+        "selection_id": "10959344633",
+        "nombre": "2",
+        "cuota": 8.25
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10922277326",
+        "nombre": "1X",
+        "cuota": 1.1
+      },
+      {
+        "selection_id": "10922277328",
+        "nombre": "12",
+        "cuota": 1.18
+      },
+      {
+        "selection_id": "10922277327",
+        "nombre": "2X",
+        "cuota": 3.05
+      }
+    ]
+  },
+  {
+    "event_id": "96143684",
+    "partido": "Brentford FC vs Manchester City",
+    "equipos": {
+      "local": "Brentford FC",
+      "visitante": "Manchester City"
+    },
+    "liga": "Inglaterra - Premier League",
+    "fecha_hora_texto": "05/12 15:00",
+    "fecha_inicio": "2026-12-05T15:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/brentford-fc-manchester-city/96143684/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959362361",
+        "nombre": "1",
+        "cuota": 3.35
+      },
+      {
+        "selection_id": "10959362362",
+        "nombre": "X",
+        "cuota": 3.9
+      },
+      {
+        "selection_id": "10959362363",
+        "nombre": "2",
+        "cuota": 2.12
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10887310228",
+        "nombre": "1X",
+        "cuota": 1.78
+      },
+      {
+        "selection_id": "10887310230",
+        "nombre": "12",
+        "cuota": 1.26
+      },
+      {
+        "selection_id": "10887310229",
+        "nombre": "2X",
+        "cuota": 1.36
+      }
+    ]
+  },
+  {
+    "event_id": "96143743",
+    "partido": "Leeds United vs Ipswich Town",
+    "equipos": {
+      "local": "Leeds United",
+      "visitante": "Ipswich Town"
+    },
+    "liga": "Inglaterra - Premier League",
+    "fecha_hora_texto": "05/12 10:00",
+    "fecha_inicio": "2026-12-05T10:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/leeds-united-ipswich-town/96143743/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959346112",
+        "nombre": "1",
+        "cuota": 1.47
+      },
+      {
+        "selection_id": "10959346113",
+        "nombre": "X",
+        "cuota": 4.9
+      },
+      {
+        "selection_id": "10959346114",
+        "nombre": "2",
+        "cuota": 7.3
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10887321513",
+        "nombre": "1X",
+        "cuota": 1.13
+      },
+      {
+        "selection_id": "10887321515",
+        "nombre": "12",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10887321514",
+        "nombre": "2X",
+        "cuota": 2.85
+      }
+    ]
+  },
+  {
+    "event_id": "96143746",
+    "partido": "Aston Villa vs Crystal Palace FC",
+    "equipos": {
+      "local": "Aston Villa",
+      "visitante": "Crystal Palace FC"
+    },
+    "liga": "Inglaterra - Premier League",
+    "fecha_hora_texto": "05/12 10:00",
+    "fecha_inicio": "2026-12-05T10:00:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/aston-villa-crystal-palace-fc/96143746/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959344115",
+        "nombre": "1",
+        "cuota": 1.67
+      },
+      {
+        "selection_id": "10959344116",
+        "nombre": "X",
+        "cuota": 4.3
+      },
+      {
+        "selection_id": "10959344117",
+        "nombre": "2",
+        "cuota": 5.2
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10887324263",
+        "nombre": "1X",
+        "cuota": 1.2
+      },
+      {
+        "selection_id": "10887324265",
         "nombre": "12",
         "cuota": 1.23
       },
       {
-        "selection_id": "10625760851",
+        "selection_id": "10887324264",
         "nombre": "2X",
-        "cuota": 1.18
+        "cuota": 2.3
       }
     ]
   },
   {
-    "event_id": "92452520",
-    "partido": "Galatasaray SK vs Caykur Rizespor",
+    "event_id": "95268461",
+    "partido": "SC Friburgo vs TSG 1899 Hoffenheim",
     "equipos": {
-      "local": "Galatasaray SK",
-      "visitante": "Caykur Rizespor"
+      "local": "SC Friburgo",
+      "visitante": "TSG 1899 Hoffenheim"
     },
-    "liga": "Turquía - Super Lig",
-    "fecha_hora_texto": "04/12 12:00",
-    "fecha_inicio": "2026-12-04T12:00:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/galatasaray-sk-caykur-rizespor/92452520/",
+    "liga": "Alemania - Bundesliga",
+    "fecha_hora_texto": "05/12 09:30",
+    "fecha_inicio": "2026-12-05T09:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/sc-friburgo-tsg-1899-hoffenheim/95268461/",
     "resultado_partido": [
       {
-        "selection_id": "10955962662",
+        "selection_id": "10959339780",
         "nombre": "1",
-        "cuota": 1.4
+        "cuota": 1.9
       },
       {
-        "selection_id": "10955962663",
+        "selection_id": "10959339781",
         "nombre": "X",
-        "cuota": 5.5
+        "cuota": 4.05
       },
       {
-        "selection_id": "10955962664",
+        "selection_id": "10959339782",
         "nombre": "2",
-        "cuota": 7.7
+        "cuota": 4.0
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10409499985",
+        "selection_id": "10774255131",
+        "nombre": "1X",
+        "cuota": 1.28
+      },
+      {
+        "selection_id": "10774255133",
+        "nombre": "12",
+        "cuota": 1.25
+      },
+      {
+        "selection_id": "10774255132",
+        "nombre": "2X",
+        "cuota": 1.98
+      }
+    ]
+  },
+  {
+    "event_id": "96104347",
+    "partido": "Paris FC vs Le Mans UC 72",
+    "equipos": {
+      "local": "Paris FC",
+      "visitante": "Le Mans UC 72"
+    },
+    "liga": "Francia - Ligue 1",
+    "fecha_hora_texto": "05/12 14:45",
+    "fecha_inicio": "2026-12-05T14:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/paris-fc-le-mans-uc-72/96104347/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959361824",
+        "nombre": "1",
+        "cuota": 1.5
+      },
+      {
+        "selection_id": "10959361825",
+        "nombre": "X",
+        "cuota": 4.8
+      },
+      {
+        "selection_id": "10959361826",
+        "nombre": "2",
+        "cuota": 6.8
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10882220920",
+        "nombre": "1X",
+        "cuota": 1.14
+      },
+      {
+        "selection_id": "10882220922",
+        "nombre": "12",
+        "cuota": 1.19
+      },
+      {
+        "selection_id": "10882220921",
+        "nombre": "2X",
+        "cuota": 2.77
+      }
+    ]
+  },
+  {
+    "event_id": "96104359",
+    "partido": "RC Lens vs Le Havre AC",
+    "equipos": {
+      "local": "RC Lens",
+      "visitante": "Le Havre AC"
+    },
+    "liga": "Francia - Ligue 1",
+    "fecha_hora_texto": "05/12 14:45",
+    "fecha_inicio": "2026-12-05T14:45:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/rc-lens-le-havre-ac/96104359/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959361545",
+        "nombre": "1",
+        "cuota": 1.37
+      },
+      {
+        "selection_id": "10959361546",
+        "nombre": "X",
+        "cuota": 5.7
+      },
+      {
+        "selection_id": "10959361547",
+        "nombre": "2",
+        "cuota": 8.25
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10882224455",
+        "nombre": "1X",
+        "cuota": 1.11
+      },
+      {
+        "selection_id": "10882224457",
+        "nombre": "12",
+        "cuota": 1.15
+      },
+      {
+        "selection_id": "10882224456",
+        "nombre": "2X",
+        "cuota": 3.3
+      }
+    ]
+  },
+  {
+    "event_id": "96104365",
+    "partido": "Lille OSC vs Auxerre AJ",
+    "equipos": {
+      "local": "Lille OSC",
+      "visitante": "Auxerre AJ"
+    },
+    "liga": "Francia - Ligue 1",
+    "fecha_hora_texto": "05/12 11:15",
+    "fecha_inicio": "2026-12-05T11:15:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/lille-osc-auxerre-aj/96104365/",
+    "resultado_partido": [
+      {
+        "selection_id": "10959359248",
+        "nombre": "1",
+        "cuota": 1.47
+      },
+      {
+        "selection_id": "10959359249",
+        "nombre": "X",
+        "cuota": 4.7
+      },
+      {
+        "selection_id": "10959359250",
+        "nombre": "2",
+        "cuota": 7.8
+      }
+    ],
+    "doble_oportunidad": [
+      {
+        "selection_id": "10882225788",
         "nombre": "1X",
         "cuota": 1.12
       },
       {
-        "selection_id": "10409499987",
+        "selection_id": "10882225790",
         "nombre": "12",
-        "cuota": 1.16
+        "cuota": 1.2
       },
       {
-        "selection_id": "10409499986",
+        "selection_id": "10882225789",
         "nombre": "2X",
-        "cuota": 3.1
+        "cuota": 2.85
       }
     ]
   },
   {
-    "event_id": "96230854",
-    "partido": "Coquimbo Unido vs Universidad de Chile",
+    "event_id": "96439023",
+    "partido": "CD Nacional Madeira vs SL Benfica",
     "equipos": {
-      "local": "Coquimbo Unido",
-      "visitante": "Universidad de Chile"
-    },
-    "liga": "Chile - Copa Chile",
-    "fecha_hora_texto": "03/12 16:00",
-    "fecha_inicio": "2026-12-03T16:00:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/coquimbo-unido-universidad-de-chile/96230854/",
-    "resultado_partido": [
-      {
-        "selection_id": "10898674177",
-        "nombre": "1",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10898674178",
-        "nombre": "X",
-        "cuota": 3.3
-      },
-      {
-        "selection_id": "10898674179",
-        "nombre": "2",
-        "cuota": 2.42
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10898674177",
-        "nombre": "Bet on 1 with odds 3.",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10898674178",
-        "nombre": "Bet on X with odds 3.3.",
-        "cuota": 3.3
-      },
-      {
-        "selection_id": "10898674179",
-        "nombre": "Bet on 2 with odds 2.42.",
-        "cuota": 2.42
-      },
-      {
-        "selection_id": "10898684625",
-        "nombre": "Bet on Más de 2.5 with odds 2.02.",
-        "cuota": 2.02
-      },
-      {
-        "selection_id": "10898684626",
-        "nombre": "Bet on Menos 2.5 with odds 1.8.",
-        "cuota": 1.8
-      },
-      {
-        "selection_id": "10898674204",
-        "nombre": "Bet on Sí with odds 1.75.",
-        "cuota": 1.75
-      },
-      {
-        "selection_id": "10898674205",
-        "nombre": "Bet on No with odds 2.",
-        "cuota": 2.0
-      }
-    ]
-  },
-  {
-    "event_id": "96503024",
-    "partido": "CF Monterrey vs Guadalajara Chiva",
-    "equipos": {
-      "local": "CF Monterrey",
-      "visitante": "Guadalajara Chivas"
-    },
-    "liga": "México - Liga MX",
-    "fecha_hora_texto": "03/12 22:00",
-    "fecha_inicio": "2026-12-03T22:00:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/cf-monterrey-guadalajara-chivas/96503024/",
-    "resultado_partido": [
-      {
-        "selection_id": "10934055585",
-        "nombre": "1",
-        "cuota": 2.72
-      },
-      {
-        "selection_id": "10934055586",
-        "nombre": "X",
-        "cuota": 3.15
-      },
-      {
-        "selection_id": "10934055587",
-        "nombre": "2",
-        "cuota": 2.67
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10934055601",
-        "nombre": "1X",
-        "cuota": 1.5
-      },
-      {
-        "selection_id": "10934055603",
-        "nombre": "12",
-        "cuota": 1.34
-      },
-      {
-        "selection_id": "10934055602",
-        "nombre": "2X",
-        "cuota": 1.47
-      }
-    ]
-  },
-  {
-    "event_id": null,
-    "partido": "Real Zaragoza vs Burgos CF",
-    "equipos": {
-      "local": "Real Zaragoza",
-      "visitante": "Burgos CF"
-    },
-    "liga": "España - Copa Del Rey",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10931910877",
-        "nombre": "1",
-        "cuota": 1.008
-      },
-      {
-        "selection_id": "10931910878",
-        "nombre": "X",
-        "cuota": 11.5
-      },
-      {
-        "selection_id": "10931910879",
-        "nombre": "2",
-        "cuota": 32.0
-      }
-    ],
-    "doble_oportunidad": []
-  },
-  {
-    "event_id": "96341476",
-    "partido": "Sporting CP vs CS Marítimo",
-    "equipos": {
-      "local": "Sporting CP",
-      "visitante": "CS Marítimo"
+      "local": "CD Nacional Madeira",
+      "visitante": "SL Benfica"
     },
     "liga": "Portugal - Primeira Liga",
-    "fecha_hora_texto": "04/12 15:15",
-    "fecha_inicio": "2026-12-04T15:15:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/sporting-cp-cs-maritimo/96341476/",
+    "fecha_hora_texto": "05/12 10:30",
+    "fecha_inicio": "2026-12-05T10:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/cd-nacional-madeira-sl-benfica/96439023/",
     "resultado_partido": [
       {
-        "selection_id": "10956024261",
+        "selection_id": "10959358219",
         "nombre": "1",
-        "cuota": 1.18
-      },
-      {
-        "selection_id": "10956024262",
-        "nombre": "X",
-        "cuota": 8.25
-      },
-      {
-        "selection_id": "10956024263",
-        "nombre": "2",
         "cuota": 18.0
+      },
+      {
+        "selection_id": "10959358220",
+        "nombre": "X",
+        "cuota": 8.5
+      },
+      {
+        "selection_id": "10959358221",
+        "nombre": "2",
+        "cuota": 1.18
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10912952444",
+        "selection_id": "10925640653",
         "nombre": "1X",
-        "cuota": 1.04
+        "cuota": 5.5
       },
       {
-        "selection_id": "10912952446",
+        "selection_id": "10925640655",
         "nombre": "12",
         "cuota": 1.09
       },
       {
-        "selection_id": "10912952445",
+        "selection_id": "10925640654",
         "nombre": "2X",
-        "cuota": 5.5
+        "cuota": 1.04
       }
     ]
   },
   {
-    "event_id": "95454705",
-    "partido": "Al-Ahli SFC vs Al Faisaly",
+    "event_id": "92462228",
+    "partido": "Villarreal CF vs Real Sociedad",
     "equipos": {
-      "local": "Al-Ahli SFC",
-      "visitante": "Al Faisaly"
+      "local": "Villarreal CF",
+      "visitante": "Real Sociedad"
     },
-    "liga": "Arabia Saudita - Professional League",
-    "fecha_hora_texto": "04/12 10:15",
-    "fecha_inicio": "2026-12-04T10:15:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/al-ahli-sfc-al-faisaly/95454705/",
+    "liga": "España - LaLiga",
+    "fecha_hora_texto": "05/12 12:30",
+    "fecha_inicio": "2026-12-05T12:30:00-05:00",
+    "url": "https://www.betano.pe/cuotas-de-partido/villarreal-cf-real-sociedad/92462228/",
     "resultado_partido": [
       {
-        "selection_id": "10798351449",
+        "selection_id": "10959360085",
         "nombre": "1",
-        "cuota": 1.26
+        "cuota": 1.95
       },
       {
-        "selection_id": "10798351450",
+        "selection_id": "10959360086",
         "nombre": "X",
-        "cuota": 6.2
+        "cuota": 4.2
       },
       {
-        "selection_id": "10798351451",
+        "selection_id": "10959360087",
         "nombre": "2",
-        "cuota": 10.25
+        "cuota": 3.65
       }
     ],
     "doble_oportunidad": [
       {
-        "selection_id": "10798351465",
+        "selection_id": "10410826843",
         "nombre": "1X",
-        "cuota": 1.07
+        "cuota": 1.32
       },
       {
-        "selection_id": "10798351467",
+        "selection_id": "10410826845",
         "nombre": "12",
-        "cuota": 1.12
+        "cuota": 1.24
       },
       {
-        "selection_id": "10798351466",
+        "selection_id": "10410826844",
         "nombre": "2X",
-        "cuota": 4.0
+        "cuota": 1.91
       }
     ]
   },
   {
-    "event_id": null,
-    "partido": "Lyngby BK vs Nordsjælland",
+    "event_id": "96663339",
+    "partido": "Defence Force FC vs San Juan Jabloteh",
     "equipos": {
-      "local": "Lyngby BK",
-      "visitante": "Nordsjælland"
+      "local": "Defence Force FC",
+      "visitante": "San Juan Jabloteh"
     },
-    "liga": "Dinamarca - Betano Pokalen",
+    "liga": "Trinidad y Tobago - TT Pro League",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10905043524",
-        "nombre": "Más de",
-        "cuota": 2.12
-      },
-      {
-        "selection_id": "10905043525",
-        "nombre": "Menos",
-        "cuota": 1.65
-      }
-    ],
+    "url": "https://www.betano.pe/cuotas-de-partido/defence-force-fc-san-juan-jabloteh/96663339/",
+    "resultado_partido": [],
     "doble_oportunidad": []
   },
   {
-    "event_id": "96381550",
-    "partido": "Liverpool Montevideo vs CA Peñarol Montevideo",
+    "event_id": "96663340",
+    "partido": "Central FC vs Point Fortin FC",
     "equipos": {
-      "local": "Liverpool Montevideo",
-      "visitante": "CA Peñarol Montevideo"
+      "local": "Central FC",
+      "visitante": "Point Fortin FC"
     },
-    "liga": "Uruguay - Liga AUF Uruguaya",
-    "fecha_hora_texto": "03/12 18:00",
-    "fecha_inicio": "2026-12-03T18:00:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/liverpool-montevideo-ca-penarol-montevideo/96381550/",
-    "resultado_partido": [
-      {
-        "selection_id": "10918095725",
-        "nombre": "1",
-        "cuota": 3.05
-      },
-      {
-        "selection_id": "10918095726",
-        "nombre": "X",
-        "cuota": 2.85
-      },
-      {
-        "selection_id": "10918095727",
-        "nombre": "2",
-        "cuota": 2.37
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10918095725",
-        "nombre": "Bet on 1 with odds 3.05.",
-        "cuota": 3.05
-      },
-      {
-        "selection_id": "10918095726",
-        "nombre": "Bet on X with odds 2.85.",
-        "cuota": 2.85
-      },
-      {
-        "selection_id": "10918095727",
-        "nombre": "Bet on 2 with odds 2.37.",
-        "cuota": 2.37
-      },
-      {
-        "selection_id": "10925755250",
-        "nombre": "Bet on Más de 1.5 with odds 1.55.",
-        "cuota": 1.55
-      },
-      {
-        "selection_id": "10925755251",
-        "nombre": "Bet on Menos 1.5 with odds 2.35.",
-        "cuota": 2.35
-      },
-      {
-        "selection_id": "10918095750",
-        "nombre": "Bet on Sí with odds 2.12.",
-        "cuota": 2.12
-      },
-      {
-        "selection_id": "10918095751",
-        "nombre": "Bet on No with odds 1.65.",
-        "cuota": 1.65
-      }
-    ]
-  },
-  {
-    "event_id": "92462315",
-    "partido": "Deportivo Alavés vs RCD Espanyol",
-    "equipos": {
-      "local": "Deportivo Alavés",
-      "visitante": "RCD Espanyol"
-    },
-    "liga": "España - LaLiga",
-    "fecha_hora_texto": "04/12 15:00",
-    "fecha_inicio": "2026-12-04T15:00:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/deportivo-alaves-rcd-espanyol/92462315/",
-    "resultado_partido": [
-      {
-        "selection_id": "10956014325",
-        "nombre": "1",
-        "cuota": 2.0
-      },
-      {
-        "selection_id": "10956014326",
-        "nombre": "X",
-        "cuota": 3.55
-      },
-      {
-        "selection_id": "10956014327",
-        "nombre": "2",
-        "cuota": 4.15
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10410840252",
-        "nombre": "1X",
-        "cuota": 1.27
-      },
-      {
-        "selection_id": "10410840254",
-        "nombre": "12",
-        "cuota": 1.3
-      },
-      {
-        "selection_id": "10410840253",
-        "nombre": "2X",
-        "cuota": 1.87
-      }
-    ]
-  },
-  {
-    "event_id": "95454535",
-    "partido": "Al-Nassr FC vs Al-Qadsiah FC",
-    "equipos": {
-      "local": "Al-Nassr FC",
-      "visitante": "Al-Qadsiah FC"
-    },
-    "liga": "Arabia Saudita - Professional League",
-    "fecha_hora_texto": "04/12 12:30",
-    "fecha_inicio": "2026-12-04T12:30:00-05:00",
-    "url": "https://www.betano.pe/cuotas-de-partido/al-nassr-fc-al-qadsiah-fc/95454535/",
-    "resultado_partido": [
-      {
-        "selection_id": "10798319093",
-        "nombre": "1",
-        "cuota": 2.32
-      },
-      {
-        "selection_id": "10798319094",
-        "nombre": "X",
-        "cuota": 3.85
-      },
-      {
-        "selection_id": "10798319095",
-        "nombre": "2",
-        "cuota": 2.77
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10798319109",
-        "nombre": "1X",
-        "cuota": 1.47
-      },
-      {
-        "selection_id": "10798319111",
-        "nombre": "12",
-        "cuota": 1.26
-      },
-      {
-        "selection_id": "10798319110",
-        "nombre": "2X",
-        "cuota": 1.62
-      }
-    ]
-  },
-  {
-    "event_id": null,
-    "partido": "San Antonio Bulo Bulo vs Club San José",
-    "equipos": {
-      "local": "San Antonio Bulo Bulo",
-      "visitante": "Club San José"
-    },
-    "liga": "Bolivia - Division Profesional",
+    "liga": "Trinidad y Tobago - TT Pro League",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": null,
-    "resultado_partido": [
-      {
-        "selection_id": "10861787232",
-        "nombre": "1",
-        "cuota": 1.85
-      },
-      {
-        "selection_id": "10861787233",
-        "nombre": "X",
-        "cuota": 2.15
-      },
-      {
-        "selection_id": "10861787234",
-        "nombre": "2",
-        "cuota": 9.25
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10861787376",
-        "nombre": "1X",
-        "cuota": 1.07
-      },
-      {
-        "selection_id": "10861787378",
-        "nombre": "12",
-        "cuota": 1.52
-      },
-      {
-        "selection_id": "10861787377",
-        "nombre": "2X",
-        "cuota": 1.87
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/central-fc-point-fortin-fc/96663340/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96488077",
-    "partido": "Deportivo San Pedro vs CSyD Mixco",
+    "event_id": "96663802",
+    "partido": "Ferroviaria (F) Sub-20 vs Sao Paulo SP (F) Sub-20",
     "equipos": {
-      "local": "Deportivo San Pedro",
-      "visitante": "CSyD Mixco"
+      "local": "Ferroviaria (F) Sub-20",
+      "visitante": "Sao Paulo SP (F) Sub-20"
     },
-    "liga": "Guatemala - Liga Nacional",
+    "liga": "Brasil - Copinha (F) Sub-20",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/deportivo-san-pedro-csyd-mixco/96488077/",
-    "resultado_partido": [
-      {
-        "selection_id": "10932174527",
-        "nombre": "Bet on 1 with odds 1.6.",
-        "cuota": 1.6
-      },
-      {
-        "selection_id": "10932174528",
-        "nombre": "Bet on X with odds 3.65.",
-        "cuota": 3.65
-      },
-      {
-        "selection_id": "10932174529",
-        "nombre": "Bet on 2 with odds 5.3.",
-        "cuota": 5.3
-      },
-      {
-        "selection_id": "10946298276",
-        "nombre": "Bet on Más de 2.5 with odds 2.05.",
-        "cuota": 2.05
-      },
-      {
-        "selection_id": "10946298277",
-        "nombre": "Bet on Menos 2.5 with odds 1.65.",
-        "cuota": 1.65
-      },
-      {
-        "selection_id": "10932174591",
-        "nombre": "Bet on Sí with odds 2.07.",
-        "cuota": 2.07
-      },
-      {
-        "selection_id": "10932174592",
-        "nombre": "Bet on No with odds 1.65.",
-        "cuota": 1.65
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10932174527",
-        "nombre": "Bet on 1 with odds 1.6.",
-        "cuota": 1.6
-      },
-      {
-        "selection_id": "10932174528",
-        "nombre": "Bet on X with odds 3.65.",
-        "cuota": 3.65
-      },
-      {
-        "selection_id": "10932174529",
-        "nombre": "Bet on 2 with odds 5.3.",
-        "cuota": 5.3
-      },
-      {
-        "selection_id": "10946298276",
-        "nombre": "Bet on Más de 2.5 with odds 2.05.",
-        "cuota": 2.05
-      },
-      {
-        "selection_id": "10946298277",
-        "nombre": "Bet on Menos 2.5 with odds 1.65.",
-        "cuota": 1.65
-      },
-      {
-        "selection_id": "10932174591",
-        "nombre": "Bet on Sí with odds 2.07.",
-        "cuota": 2.07
-      },
-      {
-        "selection_id": "10932174592",
-        "nombre": "Bet on No with odds 1.65.",
-        "cuota": 1.65
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/ferroviaria-f-sub-20-sao-paulo-sp-f-sub-20/96663802/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96588772",
-    "partido": "Club Puebla Sub-21 vs Deportivo Toluca FC Sub-21",
+    "event_id": "96488246",
+    "partido": "Carolina Ascent FC (F) vs Lexington SC (F)",
     "equipos": {
-      "local": "Club Puebla Sub-21",
-      "visitante": "Deportivo Toluca FC Sub-21"
+      "local": "Carolina Ascent FC (F)",
+      "visitante": "Lexington SC (F)"
     },
-    "liga": "México - Liga MX Sub-21",
+    "liga": "EE. UU. - USL Super League (F)",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/club-puebla-sub-21-deportivo-toluca-fc-sub-21/96588772/",
-    "resultado_partido": [
-      {
-        "selection_id": "10944915932",
-        "nombre": "Bet on 1 with odds 3.6.",
-        "cuota": 3.6
-      },
-      {
-        "selection_id": "10944915933",
-        "nombre": "Bet on X with odds 2.82.",
-        "cuota": 2.82
-      },
-      {
-        "selection_id": "10944915934",
-        "nombre": "Bet on 2 with odds 2.1.",
-        "cuota": 2.1
-      },
-      {
-        "selection_id": "10954922028",
-        "nombre": "Bet on Más de 2.5 with odds 1.7.",
-        "cuota": 1.7
-      },
-      {
-        "selection_id": "10954922029",
-        "nombre": "Bet on Menos 2.5 with odds 1.95.",
-        "cuota": 1.95
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10944915932",
-        "nombre": "Bet on 1 with odds 3.6.",
-        "cuota": 3.6
-      },
-      {
-        "selection_id": "10944915933",
-        "nombre": "Bet on X with odds 2.82.",
-        "cuota": 2.82
-      },
-      {
-        "selection_id": "10944915934",
-        "nombre": "Bet on 2 with odds 2.1.",
-        "cuota": 2.1
-      },
-      {
-        "selection_id": "10954922028",
-        "nombre": "Bet on Más de 2.5 with odds 1.7.",
-        "cuota": 1.7
-      },
-      {
-        "selection_id": "10954922029",
-        "nombre": "Bet on Menos 2.5 with odds 1.95.",
-        "cuota": 1.95
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/carolina-ascent-fc-f-lexington-sc-f/96488246/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96538888",
-    "partido": "Once Deportivo de Ahuachapan vs AD Izalco",
+    "event_id": "96688117",
+    "partido": "Bubali SC vs Deportivo Nacional",
     "equipos": {
-      "local": "Once Deportivo de Ahuachapan",
-      "visitante": "AD Izalco"
+      "local": "Bubali SC",
+      "visitante": "Deportivo Nacional"
     },
-    "liga": "El Salvador - Segunda División",
+    "liga": "Aruba - Division di Honor",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/once-deportivo-de-ahuachapan-ad-izalco/96538888/",
-    "resultado_partido": [
-      {
-        "selection_id": "10938531608",
-        "nombre": "Bet on 1 with odds 2.07.",
-        "cuota": 2.07
-      },
-      {
-        "selection_id": "10938531609",
-        "nombre": "Bet on X with odds 3.15.",
-        "cuota": 3.15
-      },
-      {
-        "selection_id": "10938531610",
-        "nombre": "Bet on 2 with odds 3.2.",
-        "cuota": 3.2
-      },
-      {
-        "selection_id": "10952919947",
-        "nombre": "Bet on Más de 2.5 with odds 1.98.",
-        "cuota": 1.98
-      },
-      {
-        "selection_id": "10952919948",
-        "nombre": "Bet on Menos 2.5 with odds 1.67.",
-        "cuota": 1.67
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10938531608",
-        "nombre": "Bet on 1 with odds 2.07.",
-        "cuota": 2.07
-      },
-      {
-        "selection_id": "10938531609",
-        "nombre": "Bet on X with odds 3.15.",
-        "cuota": 3.15
-      },
-      {
-        "selection_id": "10938531610",
-        "nombre": "Bet on 2 with odds 3.2.",
-        "cuota": 3.2
-      },
-      {
-        "selection_id": "10952919947",
-        "nombre": "Bet on Más de 2.5 with odds 1.98.",
-        "cuota": 1.98
-      },
-      {
-        "selection_id": "10952919948",
-        "nombre": "Bet on Menos 2.5 with odds 1.67.",
-        "cuota": 1.67
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/bubali-sc-deportivo-nacional/96688117/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96486933",
-    "partido": "Rubio Nu vs Cerro Porteno",
+    "event_id": "96720209",
+    "partido": "North Village vs Devonshire Colt",
     "equipos": {
-      "local": "Rubio Nu",
-      "visitante": "Cerro Porteno"
+      "local": "North Village",
+      "visitante": "Devonshire Colts"
     },
-    "liga": "Paraguay - Primera División",
+    "liga": "Bermuda - Premier League",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/rubio-nu-cerro-porteno/96486933/",
-    "resultado_partido": [
-      {
-        "selection_id": "10932015728",
-        "nombre": "Bet on 1 with odds 4.85.",
-        "cuota": 4.85
-      },
-      {
-        "selection_id": "10932015729",
-        "nombre": "Bet on X with odds 3.95.",
-        "cuota": 3.95
-      },
-      {
-        "selection_id": "10932015730",
-        "nombre": "Bet on 2 with odds 1.53.",
-        "cuota": 1.53
-      },
-      {
-        "selection_id": "10934033645",
-        "nombre": "Bet on Más de 2.5 with odds 1.72.",
-        "cuota": 1.72
-      },
-      {
-        "selection_id": "10934033646",
-        "nombre": "Bet on Menos 2.5 with odds 2.05.",
-        "cuota": 2.05
-      },
-      {
-        "selection_id": "10932015753",
-        "nombre": "Bet on Sí with odds 1.8.",
-        "cuota": 1.8
-      },
-      {
-        "selection_id": "10932015754",
-        "nombre": "Bet on No with odds 1.91.",
-        "cuota": 1.91
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10932015728",
-        "nombre": "Bet on 1 with odds 4.85.",
-        "cuota": 4.85
-      },
-      {
-        "selection_id": "10932015729",
-        "nombre": "Bet on X with odds 3.95.",
-        "cuota": 3.95
-      },
-      {
-        "selection_id": "10932015730",
-        "nombre": "Bet on 2 with odds 1.53.",
-        "cuota": 1.53
-      },
-      {
-        "selection_id": "10934033645",
-        "nombre": "Bet on Más de 2.5 with odds 1.72.",
-        "cuota": 1.72
-      },
-      {
-        "selection_id": "10934033646",
-        "nombre": "Bet on Menos 2.5 with odds 2.05.",
-        "cuota": 2.05
-      },
-      {
-        "selection_id": "10932015753",
-        "nombre": "Bet on Sí with odds 1.8.",
-        "cuota": 1.8
-      },
-      {
-        "selection_id": "10932015754",
-        "nombre": "Bet on No with odds 1.91.",
-        "cuota": 1.91
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/north-village-devonshire-colts/96720209/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96547022",
-    "partido": "SV Broki vs Inter Moengotapoe",
+    "event_id": "95122094",
+    "partido": "JEF United Chiba vs Kashima Antler",
     "equipos": {
-      "local": "SV Broki",
-      "visitante": "Inter Moengotapoe"
+      "local": "JEF United Chiba",
+      "visitante": "Kashima Antlers"
     },
-    "liga": "Surinam - Hoofdklasse",
+    "liga": "Japón - J1 League",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/sv-broki-inter-moengotapoe/96547022/",
-    "resultado_partido": [
-      {
-        "selection_id": "10939445934",
-        "nombre": "Bet on 1 with odds 7.5.",
-        "cuota": 7.5
-      },
-      {
-        "selection_id": "10939445935",
-        "nombre": "Bet on X with odds 4.65.",
-        "cuota": 4.65
-      },
-      {
-        "selection_id": "10939445936",
-        "nombre": "Bet on 2 with odds 1.32.",
-        "cuota": 1.32
-      },
-      {
-        "selection_id": "10952921961",
-        "nombre": "Bet on Más de 3.5 with odds 2.02.",
-        "cuota": 2.02
-      },
-      {
-        "selection_id": "10952921962",
-        "nombre": "Bet on Menos 3.5 with odds 1.65.",
-        "cuota": 1.65
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10939445934",
-        "nombre": "Bet on 1 with odds 7.5.",
-        "cuota": 7.5
-      },
-      {
-        "selection_id": "10939445935",
-        "nombre": "Bet on X with odds 4.65.",
-        "cuota": 4.65
-      },
-      {
-        "selection_id": "10939445936",
-        "nombre": "Bet on 2 with odds 1.32.",
-        "cuota": 1.32
-      },
-      {
-        "selection_id": "10952921961",
-        "nombre": "Bet on Más de 3.5 with odds 2.02.",
-        "cuota": 2.02
-      },
-      {
-        "selection_id": "10952921962",
-        "nombre": "Bet on Menos 3.5 with odds 1.65.",
-        "cuota": 1.65
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/jef-united-chiba-kashima-antlers/95122094/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96101345",
-    "partido": "Club Aurora vs Independiente Petrolero",
+    "event_id": "96438386",
+    "partido": "Grulla Morioka vs Briobecca Urayasu",
     "equipos": {
-      "local": "Club Aurora",
-      "visitante": "Independiente Petrolero"
+      "local": "Grulla Morioka",
+      "visitante": "Briobecca Urayasu"
     },
-    "liga": "Bolivia - Division Profesional",
+    "liga": "Japón - Liga de Fútbol",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/club-aurora-independiente-petrolero/96101345/",
-    "resultado_partido": [
-      {
-        "selection_id": "10881763836",
-        "nombre": "Bet on 1 with odds 1.5.",
-        "cuota": 1.5
-      },
-      {
-        "selection_id": "10881763837",
-        "nombre": "Bet on X with odds 4.25.",
-        "cuota": 4.25
-      },
-      {
-        "selection_id": "10881763838",
-        "nombre": "Bet on 2 with odds 5.2.",
-        "cuota": 5.2
-      },
-      {
-        "selection_id": "10934309068",
-        "nombre": "Bet on Más de 3.5 with odds 2.12.",
-        "cuota": 2.12
-      },
-      {
-        "selection_id": "10934309069",
-        "nombre": "Bet on Menos 3.5 with odds 1.62.",
-        "cuota": 1.62
-      },
-      {
-        "selection_id": "10881763983",
-        "nombre": "Bet on Sí with odds 1.57.",
-        "cuota": 1.57
-      },
-      {
-        "selection_id": "10881763984",
-        "nombre": "Bet on No with odds 2.22.",
-        "cuota": 2.22
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10881763836",
-        "nombre": "Bet on 1 with odds 1.5.",
-        "cuota": 1.5
-      },
-      {
-        "selection_id": "10881763837",
-        "nombre": "Bet on X with odds 4.25.",
-        "cuota": 4.25
-      },
-      {
-        "selection_id": "10881763838",
-        "nombre": "Bet on 2 with odds 5.2.",
-        "cuota": 5.2
-      },
-      {
-        "selection_id": "10934309068",
-        "nombre": "Bet on Más de 3.5 with odds 2.12.",
-        "cuota": 2.12
-      },
-      {
-        "selection_id": "10934309069",
-        "nombre": "Bet on Menos 3.5 with odds 1.62.",
-        "cuota": 1.62
-      },
-      {
-        "selection_id": "10881763983",
-        "nombre": "Bet on Sí with odds 1.57.",
-        "cuota": 1.57
-      },
-      {
-        "selection_id": "10881763984",
-        "nombre": "Bet on No with odds 2.22.",
-        "cuota": 2.22
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/grulla-morioka-briobecca-urayasu/96438386/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96436752",
-    "partido": "CA Talleres de Cordoba II vs River Plate II",
+    "event_id": "96439067",
+    "partido": "Vonds Ichihara FC vs Verspah Oita",
     "equipos": {
-      "local": "CA Talleres de Cordoba II",
-      "visitante": "River Plate II"
+      "local": "Vonds Ichihara FC",
+      "visitante": "Verspah Oita"
     },
-    "liga": "Argentina - Liga Profesional - Torneo de Reserva",
+    "liga": "Japón - Liga de Fútbol",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/ca-talleres-de-cordoba-ii-river-plate-ii/96436752/",
-    "resultado_partido": [
-      {
-        "selection_id": "10925417675",
-        "nombre": "Bet on 1 with odds 2.02.",
-        "cuota": 2.02
-      },
-      {
-        "selection_id": "10925417676",
-        "nombre": "Bet on X with odds 3.3.",
-        "cuota": 3.3
-      },
-      {
-        "selection_id": "10925417677",
-        "nombre": "Bet on 2 with odds 3.2.",
-        "cuota": 3.2
-      },
-      {
-        "selection_id": "10941422776",
-        "nombre": "Bet on Más de 2.5 with odds 1.8.",
-        "cuota": 1.8
-      },
-      {
-        "selection_id": "10941422777",
-        "nombre": "Bet on Menos 2.5 with odds 1.83.",
-        "cuota": 1.83
-      },
-      {
-        "selection_id": "10925417659",
-        "nombre": "Bet on Sí with odds 1.67.",
-        "cuota": 1.67
-      },
-      {
-        "selection_id": "10925417660",
-        "nombre": "Bet on No with odds 2.",
-        "cuota": 2.0
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10925417675",
-        "nombre": "Bet on 1 with odds 2.02.",
-        "cuota": 2.02
-      },
-      {
-        "selection_id": "10925417676",
-        "nombre": "Bet on X with odds 3.3.",
-        "cuota": 3.3
-      },
-      {
-        "selection_id": "10925417677",
-        "nombre": "Bet on 2 with odds 3.2.",
-        "cuota": 3.2
-      },
-      {
-        "selection_id": "10941422776",
-        "nombre": "Bet on Más de 2.5 with odds 1.8.",
-        "cuota": 1.8
-      },
-      {
-        "selection_id": "10941422777",
-        "nombre": "Bet on Menos 2.5 with odds 1.83.",
-        "cuota": 1.83
-      },
-      {
-        "selection_id": "10925417659",
-        "nombre": "Bet on Sí with odds 1.67.",
-        "cuota": 1.67
-      },
-      {
-        "selection_id": "10925417660",
-        "nombre": "Bet on No with odds 2.",
-        "cuota": 2.0
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/vonds-ichihara-fc-verspah-oita/96439067/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   },
   {
-    "event_id": "96538974",
-    "partido": "Estrella Roja vs Real España",
+    "event_id": "96537761",
+    "partido": "Broadmeadow Magic vs South Melbourne FC",
     "equipos": {
-      "local": "Estrella Roja",
-      "visitante": "Real España"
+      "local": "Broadmeadow Magic",
+      "visitante": "South Melbourne FC"
     },
-    "liga": "Honduras - Liga Nacional",
+    "liga": "Australia - Australian Championship",
     "fecha_hora_texto": "",
     "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/estrella-roja-real-espana/96538974/",
-    "resultado_partido": [
-      {
-        "selection_id": "10938543720",
-        "nombre": "Bet on 1 with odds 3.",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10938543721",
-        "nombre": "Bet on X with odds 3.",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10938543722",
-        "nombre": "Bet on 2 with odds 2.27.",
-        "cuota": 2.27
-      },
-      {
-        "selection_id": "10952785452",
-        "nombre": "Bet on Más de 2.5 with odds 1.88.",
-        "cuota": 1.88
-      },
-      {
-        "selection_id": "10952785453",
-        "nombre": "Bet on Menos 2.5 with odds 1.75.",
-        "cuota": 1.75
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10938543720",
-        "nombre": "Bet on 1 with odds 3.",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10938543721",
-        "nombre": "Bet on X with odds 3.",
-        "cuota": 3.0
-      },
-      {
-        "selection_id": "10938543722",
-        "nombre": "Bet on 2 with odds 2.27.",
-        "cuota": 2.27
-      },
-      {
-        "selection_id": "10952785452",
-        "nombre": "Bet on Más de 2.5 with odds 1.88.",
-        "cuota": 1.88
-      },
-      {
-        "selection_id": "10952785453",
-        "nombre": "Bet on Menos 2.5 with odds 1.75.",
-        "cuota": 1.75
-      }
-    ]
-  },
-  {
-    "event_id": "96615028",
-    "partido": "Kwansei Gakuin University vs Meiji University",
-    "equipos": {
-      "local": "Kwansei Gakuin University",
-      "visitante": "Meiji University"
-    },
-    "liga": "Japón - University Championship",
-    "fecha_hora_texto": "",
-    "fecha_inicio": null,
-    "url": "https://www.betano.pe/cuotas-de-partido/kwansei-gakuin-university-meiji-university/96615028/",
-    "resultado_partido": [
-      {
-        "selection_id": "10948581523",
-        "nombre": "Bet on 1 with odds 2.77.",
-        "cuota": 2.77
-      },
-      {
-        "selection_id": "10948581524",
-        "nombre": "Bet on X with odds 3.35.",
-        "cuota": 3.35
-      },
-      {
-        "selection_id": "10948581525",
-        "nombre": "Bet on 2 with odds 2.22.",
-        "cuota": 2.22
-      },
-      {
-        "selection_id": "10951597702",
-        "nombre": "Bet on Más de 2.5 with odds 1.72.",
-        "cuota": 1.72
-      },
-      {
-        "selection_id": "10951597703",
-        "nombre": "Bet on Menos 2.5 with odds 1.91.",
-        "cuota": 1.91
-      }
-    ],
-    "doble_oportunidad": [
-      {
-        "selection_id": "10948581523",
-        "nombre": "Bet on 1 with odds 2.77.",
-        "cuota": 2.77
-      },
-      {
-        "selection_id": "10948581524",
-        "nombre": "Bet on X with odds 3.35.",
-        "cuota": 3.35
-      },
-      {
-        "selection_id": "10948581525",
-        "nombre": "Bet on 2 with odds 2.22.",
-        "cuota": 2.22
-      },
-      {
-        "selection_id": "10951597702",
-        "nombre": "Bet on Más de 2.5 with odds 1.72.",
-        "cuota": 1.72
-      },
-      {
-        "selection_id": "10951597703",
-        "nombre": "Bet on Menos 2.5 with odds 1.91.",
-        "cuota": 1.91
-      }
-    ]
+    "url": "https://www.betano.pe/cuotas-de-partido/broadmeadow-magic-south-melbourne-fc/96537761/",
+    "resultado_partido": [],
+    "doble_oportunidad": []
   }
 ]

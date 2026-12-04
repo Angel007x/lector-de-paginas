@@ -1,33 +1,132 @@
 [
     {
         "FI": "",
-        "partido": "Monterrey v Chivas de Guadalajara",
-        "local": "Monterrey",
-        "visitante": "Chivas de Guadalajara",
+        "partido": "River Plate v Independiente",
+        "local": "River Plate",
+        "visitante": "Independiente",
         "fecha": "",
         "resultado_partido": {
-            "cuota_local": 2.7,
-            "cuota_empate": 3.2,
-            "cuota_visitante": 2.7,
+            "cuota_local": 1.49,
+            "cuota_empate": 4.1,
+            "cuota_visitante": 7.0,
             "estado": "Disponible"
         },
         "doble_oportunidad": [
             {
-                "seleccion": "Monterrey o Empate",
+                "seleccion": "River Plate o Empate",
                 "etiqueta": "1X",
-                "cuota_decimal": 1.43,
+                "cuota_decimal": 1.09,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Empate o Chivas de Guadalajara",
+                "seleccion": "Empate o Independiente",
                 "etiqueta": "X2",
-                "cuota_decimal": 1.43,
+                "cuota_decimal": 2.5,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Monterrey o Chivas de Guadalajara",
+                "seleccion": "River Plate o Independiente",
+                "etiqueta": "12",
+                "cuota_decimal": 1.21,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Rosario Central v Boca Juniors",
+        "local": "Rosario Central",
+        "visitante": "Boca Juniors",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 3.1,
+            "cuota_empate": 3.0,
+            "cuota_visitante": 2.55,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Rosario Central o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.49,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Boca Juniors",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.35,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Rosario Central o Boca Juniors",
                 "etiqueta": "12",
                 "cuota_decimal": 1.35,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Cruz Azul v Toluca",
+        "local": "Cruz Azul",
+        "visitante": "Toluca",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.47,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 6.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Cruz Azul o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.11,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Toluca",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.62,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Cruz Azul o Toluca",
+                "etiqueta": "12",
+                "cuota_decimal": 1.17,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Chivas de Guadalajara v Monterrey",
+        "local": "Chivas de Guadalajara",
+        "visitante": "Monterrey",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 2.0,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 3.4,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Chivas de Guadalajara o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.29,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Monterrey",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.8,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Chivas de Guadalajara o Monterrey",
+                "etiqueta": "12",
+                "cuota_decimal": 1.27,
                 "estado": "Disponible"
             }
         ]
@@ -39,22 +138,22 @@
         "visitante": "Sport Huancayo",
         "fecha": "",
         "resultado_partido": {
-            "cuota_local": 1.43,
-            "cuota_empate": 4.1,
-            "cuota_visitante": 7.5,
+            "cuota_local": 1.49,
+            "cuota_empate": 4.2,
+            "cuota_visitante": 5.75,
             "estado": "Disponible"
         },
         "doble_oportunidad": [
             {
                 "seleccion": "Universitario de Deportes o Empate",
                 "etiqueta": "1X",
-                "cuota_decimal": 1.09,
+                "cuota_decimal": 1.13,
                 "estado": "Disponible"
             },
             {
                 "seleccion": "Empate o Sport Huancayo",
                 "etiqueta": "X2",
-                "cuota_decimal": 2.62,
+                "cuota_decimal": 2.5,
                 "estado": "Disponible"
             },
             {
@@ -67,64 +166,493 @@
     },
     {
         "FI": "",
-        "partido": "Tottenham v Fulham",
-        "local": "Tottenham",
+        "partido": "Chelsea v Liverpool",
+        "local": "Chelsea",
+        "visitante": "Liverpool",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 3.4,
+            "cuota_empate": 3.75,
+            "cuota_visitante": 2.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Chelsea o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.8,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Liverpool",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.29,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Chelsea o Liverpool",
+                "etiqueta": "12",
+                "cuota_decimal": 1.24,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Aston Villa v Crystal Palace",
+        "local": "Aston Villa",
+        "visitante": "Crystal Palace",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.64,
+            "cuota_empate": 4.2,
+            "cuota_visitante": 5.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Aston Villa o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.15,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Crystal Palace",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.2,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Aston Villa o Crystal Palace",
+                "etiqueta": "12",
+                "cuota_decimal": 1.21,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Bournemouth v Hull",
+        "local": "Bournemouth",
+        "visitante": "Hull",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.37,
+            "cuota_empate": 5.0,
+            "cuota_visitante": 7.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Bournemouth o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.09,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Hull",
+                "etiqueta": "X2",
+                "cuota_decimal": 3.0,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Bournemouth o Hull",
+                "etiqueta": "12",
+                "cuota_decimal": 1.15,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Leeds v Ipswich",
+        "local": "Leeds",
+        "visitante": "Ipswich",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.41,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 7.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Leeds o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.09,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Ipswich",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.75,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Leeds o Ipswich",
+                "etiqueta": "12",
+                "cuota_decimal": 1.17,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Man Utd v Coventry",
+        "local": "Man Utd",
+        "visitante": "Coventry",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.56,
+            "cuota_empate": 4.5,
+            "cuota_visitante": 5.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Man Utd o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.15,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Coventry",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.3,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Man Utd o Coventry",
+                "etiqueta": "12",
+                "cuota_decimal": 1.17,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Nottingham Forest v Brighton",
+        "local": "Nottingham Forest",
+        "visitante": "Brighton",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 3.0,
+            "cuota_empate": 3.4,
+            "cuota_visitante": 2.37,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Nottingham Forest o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.52,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Brighton",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.35,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Nottingham Forest o Brighton",
+                "etiqueta": "12",
+                "cuota_decimal": 1.29,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Brentford v Man City",
+        "local": "Brentford",
+        "visitante": "Man City",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 3.3,
+            "cuota_empate": 3.9,
+            "cuota_visitante": 2.0,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Brentford o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.8,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Man City",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.32,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Brentford o Man City",
+                "etiqueta": "12",
+                "cuota_decimal": 1.24,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Everton v Fulham",
+        "local": "Everton",
         "visitante": "Fulham",
         "fecha": "",
         "resultado_partido": {
-            "cuota_local": 4.33,
-            "cuota_empate": 3.4,
-            "cuota_visitante": 1.9,
+            "cuota_local": 2.35,
+            "cuota_empate": 3.3,
+            "cuota_visitante": 3.1,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Everton o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.35,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Fulham",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.56,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Everton o Fulham",
+                "etiqueta": "12",
+                "cuota_decimal": 1.32,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Newcastle v Sunderland",
+        "local": "Newcastle",
+        "visitante": "Sunderland",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.8,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 4.2,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Newcastle o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.21,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Sunderland",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.95,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Newcastle o Sunderland",
+                "etiqueta": "12",
+                "cuota_decimal": 1.24,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Tottenham v Arsenal",
+        "local": "Tottenham",
+        "visitante": "Arsenal",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 4.0,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 1.95,
             "estado": "Disponible"
         },
         "doble_oportunidad": [
             {
                 "seleccion": "Tottenham o Empate",
                 "etiqueta": "1X",
+                "cuota_decimal": 1.8,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Arsenal",
+                "etiqueta": "X2",
                 "cuota_decimal": 1.21,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Empate o Fulham",
+                "seleccion": "Tottenham o Arsenal",
+                "etiqueta": "12",
+                "cuota_decimal": 1.27,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Racing Santander v Deportivo de A Coruña",
+        "local": "Racing Santander",
+        "visitante": "Deportivo de A Coruña",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 2.35,
+            "cuota_empate": 3.7,
+            "cuota_visitante": 2.8,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Racing Santander o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.39,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Deportivo de A Coruña",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.56,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Racing Santander o Deportivo de A Coruña",
+                "etiqueta": "12",
+                "cuota_decimal": 1.27,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Rayo Vallecano v Levante",
+        "local": "Rayo Vallecano",
+        "visitante": "Levante",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.74,
+            "cuota_empate": 3.8,
+            "cuota_visitante": 4.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Rayo Vallecano o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.17,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Levante",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.0,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Rayo Vallecano o Levante",
+                "etiqueta": "12",
+                "cuota_decimal": 1.24,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Villarreal v Real Sociedad",
+        "local": "Villarreal",
+        "visitante": "Real Sociedad",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.9,
+            "cuota_empate": 4.2,
+            "cuota_visitante": 3.6,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Villarreal o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.27,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Real Sociedad",
                 "etiqueta": "X2",
                 "cuota_decimal": 1.9,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Tottenham o Fulham",
+                "seleccion": "Villarreal o Real Sociedad",
                 "etiqueta": "12",
-                "cuota_decimal": 1.27,
+                "cuota_decimal": 1.21,
                 "estado": "Disponible"
             }
         ]
     },
     {
         "FI": "",
-        "partido": "Alavés v Espanyol",
-        "local": "Alavés",
-        "visitante": "Espanyol",
+        "partido": "Barcelona v Celta de Vigo",
+        "local": "Barcelona",
+        "visitante": "Celta de Vigo",
         "fecha": "",
         "resultado_partido": {
-            "cuota_local": 1.9,
-            "cuota_empate": 3.5,
-            "cuota_visitante": 4.1,
+            "cuota_local": 1.11,
+            "cuota_empate": 9.0,
+            "cuota_visitante": 15.0,
             "estado": "Disponible"
         },
         "doble_oportunidad": [
             {
-                "seleccion": "Alavés o Empate",
+                "seleccion": "Barcelona o Empate",
                 "etiqueta": "1X",
-                "cuota_decimal": 1.21,
+                "cuota_decimal": 1.02,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Empate o Espanyol",
+                "seleccion": "Empate o Celta de Vigo",
+                "etiqueta": "X2",
+                "cuota_decimal": 6.0,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Barcelona o Celta de Vigo",
+                "etiqueta": "12",
+                "cuota_decimal": 1.061,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Osasuna v Elche",
+        "local": "Osasuna",
+        "visitante": "Elche",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.95,
+            "cuota_empate": 3.5,
+            "cuota_visitante": 3.75,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Osasuna o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.24,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Elche",
                 "etiqueta": "X2",
                 "cuota_decimal": 1.8,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Alavés o Espanyol",
+                "seleccion": "Osasuna o Elche",
                 "etiqueta": "12",
                 "cuota_decimal": 1.27,
                 "estado": "Disponible"
@@ -133,33 +661,132 @@
     },
     {
         "FI": "",
-        "partido": "Bologna v Roma",
-        "local": "Bologna",
-        "visitante": "Roma",
+        "partido": "Athletic Club v Real Madrid",
+        "local": "Athletic Club",
+        "visitante": "Real Madrid",
         "fecha": "",
         "resultado_partido": {
-            "cuota_local": 4.75,
-            "cuota_empate": 4.0,
-            "cuota_visitante": 1.69,
+            "cuota_local": 5.0,
+            "cuota_empate": 4.75,
+            "cuota_visitante": 1.54,
             "estado": "Disponible"
         },
         "doble_oportunidad": [
             {
-                "seleccion": "Bologna o Empate",
+                "seleccion": "Athletic Club o Empate",
                 "etiqueta": "1X",
-                "cuota_decimal": 2.1,
+                "cuota_decimal": 2.37,
                 "estado": "Disponible"
             },
             {
-                "seleccion": "Empate o Roma",
+                "seleccion": "Empate o Real Madrid",
                 "etiqueta": "X2",
+                "cuota_decimal": 1.15,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Athletic Club o Real Madrid",
+                "etiqueta": "12",
                 "cuota_decimal": 1.17,
                 "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Getafe v Valencia",
+        "local": "Getafe",
+        "visitante": "Valencia",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 2.45,
+            "cuota_empate": 2.9,
+            "cuota_visitante": 3.25,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Getafe o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.32,
+                "estado": "Disponible"
             },
             {
-                "seleccion": "Bologna o Roma",
+                "seleccion": "Empate o Valencia",
+                "etiqueta": "X2",
+                "cuota_decimal": 1.52,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Getafe o Valencia",
                 "etiqueta": "12",
-                "cuota_decimal": 1.21,
+                "cuota_decimal": 1.39,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Atlético de Madrid v Real Betis",
+        "local": "Atlético de Madrid",
+        "visitante": "Real Betis",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.56,
+            "cuota_empate": 4.33,
+            "cuota_visitante": 5.25,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Atlético de Madrid o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.15,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Real Betis",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.3,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Atlético de Madrid o Real Betis",
+                "etiqueta": "12",
+                "cuota_decimal": 1.19,
+                "estado": "Disponible"
+            }
+        ]
+    },
+    {
+        "FI": "",
+        "partido": "Sevilla v Málaga C.F.",
+        "local": "Sevilla",
+        "visitante": "Málaga C.F.",
+        "fecha": "",
+        "resultado_partido": {
+            "cuota_local": 1.41,
+            "cuota_empate": 4.5,
+            "cuota_visitante": 7.5,
+            "estado": "Disponible"
+        },
+        "doble_oportunidad": [
+            {
+                "seleccion": "Sevilla o Empate",
+                "etiqueta": "1X",
+                "cuota_decimal": 1.09,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Empate o Málaga C.F.",
+                "etiqueta": "X2",
+                "cuota_decimal": 2.75,
+                "estado": "Disponible"
+            },
+            {
+                "seleccion": "Sevilla o Málaga C.F.",
+                "etiqueta": "12",
+                "cuota_decimal": 1.17,
                 "estado": "Disponible"
             }
         ]

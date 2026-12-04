@@ -8,9 +8,17 @@ from fastapi.responses import HTMLResponse
 from normalizer import normalize_files
 from matcher import match_events
 from surebet_engine import find_surebets_for_match
+from pathlib import Path
+
+BET365_TRIGGER = Path("./data/bet365_trigger.txt")
+BET365_DONE = Path("./data/bet365_done.txt")
+BETANO_TRIGGER = Path("./data/betano_trigger.txt")
+BETANO_DONE = Path("./data/betano_done.txt")
+APUESTA_TOTAL_TRIGGER = Path("./data/apuesta_total_trigger.txt")
+APUESTA_TOTAL_DONE = Path("./data/apuesta_total_done.txt")
 
 if sys.platform == 'win32':
-    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+    asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
 
 app = FastAPI()
 
@@ -176,30 +184,58 @@ async def background_scanner():
 
     await asyncio.sleep(3)
 
+    proceso_bet365 = subprocess.Popen([sys.executable, "scraper_bet365.py"])
+    proceso_betano = subprocess.Popen([sys.executable, "scraper_betano.py"])
+    proceso_apuesta_total = subprocess.Popen([sys.executable, "scraper_apuesta_total.py"])
+
     while True:
         try:
             print("\n" + "=" * 50)
             print("[RADAR] Iniciando nuevo ciclo de escaneo automático...")
             print("=" * 50)
 
-            await actualizar_estado_escaner("Escaneando Bet365 y Apuesta Total...")
+            await actualizar_estado_escaner("Escaneando Bet365, Betano y Apuesta Total...")
 
-            print("[RADAR] Ejecutando scraper de Bet365...")
-            await asyncio.to_thread(
-                subprocess.run, [sys.executable, "scraper_bet365.py"], check=False
-            )
+            print("[RADAR] Disparando ciclos en paralelo (Bet365, Betano, Apuesta Total)...")
 
-            print("[RADAR] Ejecutando scraper de Apuesta Total...")
-            await asyncio.to_thread(
-                subprocess.run, [sys.executable, "scraper_apuesta_total.py"], check=False
-            )
+            BET365_TRIGGER.parent.mkdir(parents=True, exist_ok=True)
 
-            print("[RADAR] Ejecutando scraper de Betano...")
-            await asyncio.to_thread(
-                subprocess.run, [sys.executable, "scraper_betano.py"], check=False
-            )
+            for trigger_path, done_path in [
+                (BET365_TRIGGER, BET365_DONE),
+                (BETANO_TRIGGER, BETANO_DONE),
+                (APUESTA_TOTAL_TRIGGER, APUESTA_TOTAL_DONE),
+            ]:
+                if done_path.exists():
+                    done_path.unlink(missing_ok=True)
+                trigger_path.write_text("run\n", encoding="utf-8")
 
+            async def esperar_residente(nombre: str, proc: subprocess.Popen, done_path: Path):
+                print(f"[RADAR] [{nombre}] Esperando ciclo residente...")
+                inicio = asyncio.get_running_loop().time()
+                timeout_seg = 150
+                while not done_path.exists():
+                    if proc.poll() is not None:
+                        print(f"[RADAR] [{nombre}] El proceso residente terminó con código {proc.returncode}")
+                        return (nombre, proc.returncode)
+                    if asyncio.get_running_loop().time() - inicio > timeout_seg:
+                        print(f"[RADAR] [{nombre}] Tiempo de espera agotado en este ciclo.")
+                        return (nombre, 1)
+                    await asyncio.sleep(1)
+                try:
+                    done_path.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                print(f"[RADAR] [{nombre}] Terminó con código 0")
+                return (nombre, 0)
 
+            tareas = [
+                esperar_residente("Bet365", proceso_bet365, BET365_DONE),
+                esperar_residente("Betano", proceso_betano, BETANO_DONE),
+                esperar_residente("Apuesta Total", proceso_apuesta_total, APUESTA_TOTAL_DONE),
+            ]
+
+            resultados = await asyncio.gather(*tareas, return_exceptions=True)
+            print(f"[RADAR] Resultados paralelo: {resultados}")
 
             await actualizar_estado_escaner("Analizando cuotas y buscando surebets...")
 
@@ -234,9 +270,8 @@ async def background_scanner():
             print(f"[ERROR EN WORKER]: {error}")
             await actualizar_estado_escaner("Error en ciclo. Reintentando en 3m...")
 
-        print("[RADAR] En espera... Próximo escaneo en 3 minutos.")
-        await asyncio.sleep(180)
-
+        print("[RADAR] En espera... Próximo escaneo en 1 minutos.")
+        await asyncio.sleep(60)
 
 @app.on_event("startup")
 async def startup_event():

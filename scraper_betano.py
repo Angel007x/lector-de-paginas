@@ -19,12 +19,14 @@ from browser_manager import BrowserManager
 URL = "https://www.betano.pe/"
 TIMEZONE = ZoneInfo("America/Lima")
 OUTPUT_FILE = Path("./data/betano.json")
-
+BETANO_TRIGGER = Path("./data/betano_trigger.txt")
+BETANO_DONE = Path("./data/betano_done.txt")
+OCULTAR_VENTANA_BETANO = True  # Ponlo en False si quieres ver la ventana un rato
 FOOTBALL_TAB_SELECTOR = '[data-qa="TopEventsV2-sport-picker-FOOT"]'
 DOUBLE_CHANCE_TAB_SELECTOR = '[data-qa="TopEventsV2-market-tab-4"]'
 EVENT_CARD_SELECTOR = 'div[data-qa="event-card"]'
 SHOW_MORE_BUTTON_SELECTOR = 'button[data-qa="TopEventsV2-show-more-button"]'
-
+VALID_SELECTION_LABELS = {"1", "X", "2", "1X", "12", "2X", "X2"}
 MAX_SHOW_MORE_CLICKS = 25
 RUTAS_BRAVE = [
     r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe",
@@ -81,11 +83,12 @@ def clean_selections(raw_selections: list[dict] | None) -> list[dict]:
     cuotas_limpias = []
     for s in raw_selections or []:
         odds = parse_odds(s.get("cuota_raw", ""))
-        if odds is not None:
+        nombre = re.sub(r"\s+", " ", (s.get("nombre") or "").strip()).upper()
+        if odds is not None and nombre in VALID_SELECTION_LABELS:
             cuotas_limpias.append({
                 "selection_id": s.get("selection_id"),
-                "nombre": s.get("nombre"),
-                "cuota": odds
+                "nombre": nombre,
+                "cuota": odds,
             })
     return cuotas_limpias
 
@@ -310,22 +313,14 @@ async def fetch_raw_cards(page) -> list[dict]:
             const selectionEls = Array.from(card.querySelectorAll('[data-qa="event-selection"]'));
             const selections = selectionEls.map((sel) => {
                 const selnId = sel.getAttribute("data-selnid") || "";
-                const nameEl = sel.querySelector(
-                    '.s-name, [data-qa*="selection-name"], [class*="selection-name"]'
-                );
-
-                const selName = (
-                    nameEl?.textContent ||
-                    sel.getAttribute("aria-label") ||
-                    sel.getAttribute("title") ||
-                    ""
-                ).trim();
+                const nameEl = sel.querySelector('.s-name');
+                const selName = (nameEl?.textContent || "").trim();
 
                 const spans = Array.from(sel.querySelectorAll("span"));
                 let oddsText = "";
                 for (let i = spans.length - 1; i >= 0; i--) {
                     const t = (spans[i].textContent || "").trim();
-                    if (/^\\d+(?:[.,]\\d+)?$/.test(t)) {
+                    if (/^\d+(?:[.,]\d+)?$/.test(t)) {
                         oddsText = t;
                         break;
                     }

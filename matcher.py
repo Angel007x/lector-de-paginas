@@ -22,7 +22,7 @@ def team_signature(name):
     if not words:
         return ""
 
-    filtered = [w for w in words if len(w) > 3]
+    filtered = [w for w in words if len(w) > 3 or any(ch.isdigit() for ch in w)]
     base_words = filtered if filtered else words
 
     return "".join(base_words)
